@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Muhasibu - Michango</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,-apple-system}
+body{background:#0B0B0F;color:#fff;min-height:100vh}
+.top{background:#111;border-bottom:1px solid #222;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;flex-wrap:wrap;gap:8px}
+.top b{font-size:17px}.top button{background:#222;color:#fff;border:0;padding:8px 14px;border-radius:999px;font-weight:700;cursor:pointer}
+.wrap{max-width:1000px;margin:auto;padding:16px 12px 40px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.stat{background:linear-gradient(135deg,#FFD400,#FFAA00);color:#000;border-radius:16px;padding:16px;text-align:center}
+.stat small{font-size:12px;font-weight:700}.stat b{font-size:20px;display:block}
+.stat2{background:#151515;color:#fff;border:1px solid #2A2A2A}
+.card-form{background:#151515;border:1px solid #2A2A2A;border-radius:20px;padding:18px;margin-bottom:16px}
+h3{margin:0 0 8px;font-size:17px} p.info{color:#999;font-size:13px;margin-bottom:12px}
+label{font-size:12px;color:#aaa;font-weight:700;display:block;margin-top:12px}
+input,select{width:100%;padding:14px;border:1px solid #333;border-radius:14px;margin:6px 0 0;background:#111;color:#fff;font-size:15px;outline:none}
+input:focus,select:focus{border-color:#FFD400}
+.btn{width:100%;padding:15px;border:none;border-radius:999px;background:linear-gradient(135deg,#FFD400,#FFAA00);font-weight:800;margin-top:14px;cursor:pointer;font-size:15px}
+#msg{text-align:center;margin-top:10px;color:#22c55e;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+.item{background:#151515;border:1px solid #2A2A2A;border-radius:14px;padding:12px}
+.item b{font-size:14px}.item small{color:#999;font-size:12px}
+.empty{text-align:center;color:#666;padding:20px;font-size:13px}
+/* TABLET */
+@media(min-width:600px){
+  .wrap{padding:20px 16px}
+  .grid{grid-template-columns:1fr 1fr}
+  .form2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  .form2 .full{grid-column:1/3}
+}
+/* DESKTOP */
+@media(min-width:900px){
+  .grid{grid-template-columns:1fr 1fr 1fr}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+}
+</style>
+</head>
+<body>
+<div class="top"><b>💰 Muhasibu - Michango</b><button onclick="localStorage.clear();location.href='/login.html'">Toka →</button></div>
+<div class="wrap">
+<p class="info" id="info"></p>
+<div class="stats">
+<div class="stat"><small>JUMBLA YA MICHANGO</small><b id="total">0 Tsh</b></div>
+<div class="stat stat2"><small>MIAMALA</small><b id="count">0</b></div>
+</div>
+
+<div class="two-col">
+<div class="card-form">
+<h3>1️⃣ SAJILI AINA YA MCHANGO</h3>
+<label>JINA LA MCHANGO</label><input id="tName" placeholder="Mfano: Ada ya Mwaka">
+<label>KIASI</label><input id="tAmount" type="number" inputmode="numeric" placeholder="50000">
+<label>MARA NGAPI KWA MWAKA</label><input id="tTimes" type="number" inputmode="numeric" placeholder="1">
+<button class="btn" onclick="addType()">SAJILI AINA YA MCHANGO →</button>
+<div class="grid" id="types"></div>
+</div>
+
+<div class="card-form">
+<h3>2️⃣ SAJILI MCHANGO WA MWANACHAMA</h3>
+<label>CHAGUA JINA LA MWANACHAMA</label><select id="memberId"></select>
+<label>CHAGUA AINA YA MCHANGO</label><select id="typeId"></select>
+<label>KIWANGO ALICHOTOA</label><input id="amountPaid" type="number" inputmode="numeric" placeholder="50000">
+<button class="btn" onclick="addContrib()">SAJILI MCHANGO →</button>
+<p id="msg"></p>
+</div>
+</div>
+
+<h3 style="margin-top:10px">📋 Michango Yote</h3>
+<div class="grid" id="list"></div>
+</div>
+<script>
+const API='https://gym-groups.onrender.com'; const token=localStorage.getItem('token'); const user=JSON.parse(localStorage.getItem('user')||'{}');
+if(!token) location.href='/login.html';
+document.getElementById('info').innerText=user.fullName+' • '+user.groupName+' • '+user.role;
+const H={'Authorization':'Bearer '+token,'Content-Type':'application/json'};
+async function addType(){ const name=document.getElementById('tName').value.trim(), amount=document.getElementById('tAmount').value, timesPerYear=document.getElementById('tTimes').value;
+ if(!name||!amount){document.getElementById('msg').innerText='Jaza jina na kiasi';document.getElementById('msg').style.color='#ff6b6b';return;}
+ const r=await fetch(API+'/api/contributions/types',{method:'POST',headers:H,body:JSON.stringify({name,amount,timesPerYear})}); const d=await r.json(); document.getElementById('msg').innerText=d.message; document.getElementById('msg').style.color='#22c55e'; loadAll(); }
+async function addContrib(){ const r=await fetch(API+'/api/contributions',{method:'POST',headers:H,body:JSON.stringify({memberId:document.getElementById('memberId').value, contributionTypeId:document.getElementById('typeId').value, amountPaid:document.getElementById('amountPaid').value})}); const d=await r.json(); document.getElementById('msg').innerText=d.message; document.getElementById('msg').style.color='#22c55e'; loadAll(); }
+async function loadAll(){
+ let r=await fetch(API+'/api/contributions/types',{headers:H}); let types=await r.json();
+ document.getElementById('types').innerHTML=types.length?types.map(t=>`<div class="item"><b>${t.name}</b><br><small>${t.amount} Tsh • Mara ${t.timesPerYear} / mwaka</small></div>`).join(''):'<div class="empty">Hakuna aina ya mchango bado.</div>';
+ document.getElementById('typeId').innerHTML=types.map(t=>`<option value="${t.id}">${t.name} - ${t.amount}</option>`).join('');
+ r=await fetch(API+'/api/members',{headers:H}); let members=await r.json();
+ document.getElementById('memberId').innerHTML=members.map(m=>`<option value="${m.id}">${m.fullName}</option>`).join('');
+ r=await fetch(API+'/api/contributions',{headers:H}); let list=await r.json();
+ document.getElementById('list').innerHTML=list.length?list.map(c=>`<div class="item"><b>${c.memberName}</b><br>${c.contributionTypeName} - ${c.amountPaid} Tsh<br><small>${c.datePaid}</small></div>`).join(''):'<div class="empty">Hakuna mchango bado.</div>';
+ r=await fetch(API+'/api/contributions/total',{headers:H}); let tot=await r.json(); document.getElementById('total').innerText=tot.total+' Tsh'; document.getElementById('count').innerText=tot.count;
+}
+loadAll();
+</script>
+</body>
+</html>
