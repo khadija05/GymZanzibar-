@@ -27,12 +27,10 @@ button.main:disabled{opacity:.6}
 <body>
 <div class="box">
 <div class="logo">💪 GYM <span>ZANZIBAR</span></div><p class="sub">Karibu tena — Ingia au jisajili kuendelea</p>
-
 <div class="wake">
 <small id="wakeText">🔄 Backend status: <b id="wakeStatus">Inaangaliwa...</b><br>Render ya bure inalala baada ya dakika 15. Kama ni mara ya kwanza leo, bonyeza hapa kuamsha.</small>
 <button id="wakeBtn" onclick="wakeBackend()">Amsha Backend ☕</button>
 </div>
-
 <div class="tabs"><button id="tLogin" class="active" onclick="show('login')">Ingia</button><button id="tReg" onclick="show('reg')">Jisajili</button></div>
 <div id="loginForm">
 <label>Namba ya Simu</label><input id="lPhone" placeholder="0712345678" inputmode="numeric">
@@ -50,15 +48,13 @@ button.main:disabled{opacity:.6}
 <div id="msg"></div><a class="back" href="index.html">← Rudi Nyumbani</a>
 </div>
 <script>
-const API = window.location.origin;
+const API = 'https://gymzanzibar-3.onrender.com';
 function show(t){document.getElementById('loginForm').classList.toggle('hidden',t!=='login');document.getElementById('regForm').classList.toggle('hidden',t!=='reg');document.getElementById('tLogin').classList.toggle('active',t==='login');document.getElementById('tReg').classList.toggle('active',t==='reg');document.getElementById('msg').textContent='';}
 function msg(t,c){const m=document.getElementById('msg');m.textContent=t;m.style.color=c||'#dc2626'}
 function setWake(t,c){document.getElementById('wakeStatus').textContent=t;document.getElementById('wakeStatus').style.color=c||'#0891b2'}
-
 async function wakeBackend(){
   const btn=document.getElementById('wakeBtn'); btn.disabled=true; btn.textContent='Inaamka... subiri sek 50';
   setWake('Inaamka... subiri','#f59e0b');
-  // Jaribu mara 10, kila sekunde 6 = sekunde 60
   for(let i=1;i<=10;i++){
     try{
       const r=await fetch(API+'/api/auth/ping',{cache:'no-store'});
@@ -70,15 +66,12 @@ async function wakeBackend(){
   setWake('❌ Bado haijaamka. Angalia Render → Logs','#dc2626');
   btn.textContent='Jaribu Tena'; btn.disabled=false; return false;
 }
-// Angalia moja kwa moja ukifungua ukurasa
 wakeBackend();
-
 async function fetchWithTimeout(url,opts,timeoutMs){
   const ctrl=new AbortController(); const t=setTimeout(()=>ctrl.abort(),timeoutMs||70000);
   try{ const r=await fetch(url,{...opts,signal:ctrl.signal}); clearTimeout(t); return r; }catch(e){ clearTimeout(t); throw e; }
 }
 async function readJson(res){const text=await res.text();if(!text||!text.trim()) throw new Error('Backend haijajibu chochote. Bonyeza "Amsha Backend" kwanza, subiri iseme Iko LIVE, halafu jaribu tena.');try{return JSON.parse(text)}catch(e){throw new Error('Backend imerudisha si JSON: '+text.substring(0,100))}}
-
 async function doLogin(btn){
   const phone=document.getElementById('lPhone').value.trim(); const pass=document.getElementById('lPass').value;
   if(!phone||!pass){msg('Weka simu na password');return}
@@ -97,7 +90,6 @@ async function doLogin(btn){
   }
   btn.disabled=false; btn.textContent='Ingia →';
 }
-
 async function doReg(btn){
   const body={fullName:document.getElementById('rName').value.trim(),phone:document.getElementById('rPhone').value.trim(),groupName:document.getElementById('rGroup').value.trim(),role:document.getElementById('rRole').value,password:document.getElementById('rPass').value};
   if(!body.fullName||!body.phone||!body.groupName||!body.password){msg('Jaza sehemu zote');return}
