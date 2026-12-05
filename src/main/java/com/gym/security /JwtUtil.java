@@ -49,6 +49,22 @@ public class JwtUtil {
       .compact();
   }
 
+  // MPYA: kwa ajili ya createdBy + fullName — haitavunja za zamani
+  public String generate(String phone, String groupName, String role, Long userId, String fullName) {
+    Map<String, Object> claims = new HashMap<>();
+    claims.put("groupName", groupName == null ? "" : groupName);
+    claims.put("role", role == null ? "" : role);
+    claims.put("userId", userId);
+    claims.put("fullName", fullName == null ? "" : fullName);
+    return Jwts.builder()
+      .claims(claims)
+      .subject(phone)
+      .issuedAt(new Date())
+      .expiration(new Date(System.currentTimeMillis() + expiration))
+      .signWith(key())
+      .compact();
+  }
+
   public String generateToken(String phone) { return generate(phone); }
   public String generateToken(String phone, String groupName, String role) { return generate(phone, groupName, role); }
   public String createToken(String phone) { return generate(phone); }
@@ -70,6 +86,20 @@ public class JwtUtil {
   public String getRole(String token) {
     try {
       Object v = allClaims(token).get("role");
+      return v == null ? "" : v.toString();
+    } catch (Exception e) { return ""; }
+  }
+
+  public Long getUserId(String token) {
+    try {
+      Object v = allClaims(token).get("userId");
+      return v == null ? null : Long.valueOf(v.toString());
+    } catch (Exception e) { return null; }
+  }
+
+  public String getFullName(String token) {
+    try {
+      Object v = allClaims(token).get("fullName");
       return v == null ? "" : v.toString();
     } catch (Exception e) { return ""; }
   }
