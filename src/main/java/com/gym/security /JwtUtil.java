@@ -1,5 +1,6 @@
 package com.gym.security;
 
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
@@ -7,6 +8,8 @@ import org.springframework.stereotype.Component;
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
 
 @Component
 public class JwtUtil {
@@ -21,9 +24,24 @@ public class JwtUtil {
     return Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
   }
 
-  // Hii ndio AuthController inaita
+  private Claims allClaims(String token) {
+    return Jwts.parser()
+      .verifyWith(key())
+      .build()
+      .parseSignedClaims(token)
+      .getPayload();
+  }
+
   public String generate(String phone) {
+    return generate(phone, "", "");
+  }
+
+  public String generate(String phone, String groupName, String role) {
+    Map<String, Object> claims = new HashMap<>();
+    claims.put("groupName", groupName == null ? "" : groupName);
+    claims.put("role", role == null ? "" : role);
     return Jwts.builder()
+      .claims(claims)
       .subject(phone)
       .issuedAt(new Date())
       .expiration(new Date(System.currentTimeMillis() + expiration))
@@ -31,44 +49,35 @@ public class JwtUtil {
       .compact();
   }
 
-  // Alias — kama sehemu nyingine inaita generateToken, pia itafanya kazi
-  public String generateToken(String phone) {
-    return generate(phone);
-  }
-
-  // Alias nyingine
-  public String createToken(String phone) {
-    return generate(phone);
-  }
+  public String generateToken(String phone) { return generate(phone); }
+  public String generateToken(String phone, String groupName, String role) { return generate(phone, groupName, role); }
+  public String createToken(String phone) { return generate(phone); }
 
   public String extractPhone(String token) {
-    return Jwts.parser()
-      .verifyWith(key())
-      .build()
-      .parseSignedClaims(token)
-      .getPayload()
-      .getSubject();
+    return allClaims(token).getSubject();
   }
 
-  // Alias — kama sehemu nyingine inaita getPhone / extractUsername
-  public String getPhone(String token) {
-    return extractPhone(token);
+  public String getPhone(String token) { return extractPhone(token); }
+  public String extractUsername(String token) { return extractPhone(token); }
+
+  public String getGroupName(String token) {
+    try {
+      Object v = allClaims(token).get("groupName");
+      return v == null ? "" : v.toString();
+    } catch (Exception e) { return ""; }
   }
 
-  public String extractUsername(String token) {
-    return extractPhone(token);
+  public String getRole(String token) {
+    try {
+      Object v = allClaims(token).get("role");
+      return v == null ? "" : v.toString();
+    } catch (Exception e) { return ""; }
   }
 
   public boolean isValid(String token) {
-    try {
-      extractPhone(token);
-      return true;
-    } catch (Exception e) {
-      return false;
-    }
+    try { allClaims(token); return true; } catch (Exception e) { return false; }
   }
 
-  public boolean validateToken(String token) {
-    return isValid(token);
-  }
+  public boolean validate(String token) { return isValid(token); }
+  public boolean validateToken(String token) { return isValid(token); }
 }
