@@ -1,5 +1,5 @@
 package com.gym.controller;
-import com.gym.config.JwtUtil; import com.gym.model.User; import com.gym.repository.UserRepository;
+import import com.gym.security.JwtUtil; import com.gym.model.User; import com.gym.repository.UserRepository;
 import org.springframework.http.ResponseEntity; import org.springframework.security.crypto.password.PasswordEncoder; import org.springframework.web.bind.annotation.*;
 import java.util.*;
 @RestController @RequestMapping("/api/auth") @CrossOrigin(origins="*")
