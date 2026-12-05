@@ -69,7 +69,8 @@ public class AuthController {
       if (!enc.matches(pass, u.getPassword())) {
         return ResponseEntity.status(401).body(Map.of("error", "Password si sahihi"));
       }
-      String token = jwt.generate(u.getPhone());
+      // MUHIMU: Tunatuma group + role ndani ya token, ndio Member/Contribution wajue group
+      String token = jwt.generate(u.getPhone(), u.getGroupName(), u.getRole());
       Map<String, Object> userMap = new HashMap<>();
       userMap.put("id", u.getId());
       userMap.put("fullName", u.getFullName());
