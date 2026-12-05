@@ -1,24 +1,74 @@
 package com.gym.security;
-import io.jsonwebtoken.Claims;
+
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
+
 @Component
 public class JwtUtil {
-  private static final String SECRET = "GymZanzibarSecretKeyZanzibarStoneTownForodhaniMjiniMagharibi2026GymZanzibarSecretKey1234567890";
-  private static final long EXP = 1000L*60*60*24*7;
-  private SecretKey key(){ return Keys.hmacShaKeyFor(SECRET.getBytes(StandardCharsets.UTF_8)); }
-  public String generateToken(String phone, String role, String name, String groupName){
-    return Jwts.builder().subject(phone).claim("role", role).claim("name", name).claim("groupName", groupName)
-      .issuedAt(new Date()).expiration(new Date(System.currentTimeMillis()+EXP)).signWith(key()).compact();
+
+  @Value("${jwt.secret:gym-zanzibar-secret-key-2026-very-long-secret-key-change-this-1234567890}")
+  private String secret;
+
+  @Value("${jwt.expiration:86400000}")
+  private long expiration;
+
+  private SecretKey key() {
+    return Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
   }
-  public boolean validate(String token){ try{ Jwts.parser().verifyWith(key()).build().parseSignedClaims(token); return true; }catch(Exception e){ return false; } }
-  private Claims claims(String token){ return Jwts.parser().verifyWith(key()).build().parseSignedClaims(token).getPayload(); }
-  public String getPhone(String token){ return claims(token).getSubject(); }
-  public String getRole(String token){ return claims(token).get("role", String.class); }
-  public String getName(String token){ return claims(token).get("name", String.class); }
-  public String getGroupName(String token){ return claims(token).get("groupName", String.class); }
+
+  // Hii ndio AuthController inaita
+  public String generate(String phone) {
+    return Jwts.builder()
+      .subject(phone)
+      .issuedAt(new Date())
+      .expiration(new Date(System.currentTimeMillis() + expiration))
+      .signWith(key())
+      .compact();
+  }
+
+  // Alias — kama sehemu nyingine inaita generateToken, pia itafanya kazi
+  public String generateToken(String phone) {
+    return generate(phone);
+  }
+
+  // Alias nyingine
+  public String createToken(String phone) {
+    return generate(phone);
+  }
+
+  public String extractPhone(String token) {
+    return Jwts.parser()
+      .verifyWith(key())
+      .build()
+      .parseSignedClaims(token)
+      .getPayload()
+      .getSubject();
+  }
+
+  // Alias — kama sehemu nyingine inaita getPhone / extractUsername
+  public String getPhone(String token) {
+    return extractPhone(token);
+  }
+
+  public String extractUsername(String token) {
+    return extractPhone(token);
+  }
+
+  public boolean isValid(String token) {
+    try {
+      extractPhone(token);
+      return true;
+    } catch (Exception e) {
+      return false;
+    }
+  }
+
+  public boolean validateToken(String token) {
+    return isValid(token);
+  }
 }
