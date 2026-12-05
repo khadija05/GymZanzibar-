@@ -7,7 +7,6 @@ import java.util.Map;
 @RestController
 public class HealthController {
 
-  // Hii ndio Render na Frontend wataitumia kuangalia kama backend iko Live
   @GetMapping("/ping")
   public Map<String, String> ping() {
     return Map.of("status", "OK");
