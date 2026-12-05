@@ -1,160 +1,44 @@
 <!DOCTYPE html>
-<html lang="sw">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>💪 VIKUNDI VYA MAZOEZI - Zanzibar</title>
+<html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GYM Zanzibar</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,-apple-system}
-body{background:#0B0B0F;color:#fff;overflow-x:hidden}
-a{text-decoration:none;color:inherit}
-
-/* TOP BAR */
-.top{position:sticky;top:0;z-index:50;background:rgba(11,11,15,.92);backdrop-filter:blur(14px);border-bottom:1px solid #222;padding:13px 16px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:19px;font-weight:900;letter-spacing:.3px}.logo span{color:#FFD400}
-.top-btn{background:linear-gradient(135deg,#FFD400,#FFAA00);color:#000;padding:9px 18px;border-radius:999px;font-weight:800;font-size:13px;box-shadow:0 6px 18px rgba(255,212,0,.3)}
-
-/* HERO */
-.hero{padding:28px 16px 22px;text-align:center;background:radial-gradient(600px 320px at 50% 0%,rgba(255,212,0,.22),transparent),radial-gradient(400px 200px at 90% 20%,rgba(255,0,80,.12),transparent)}
-.badge{display:inline-block;background:#1E1E1E;border:1px solid #333;padding:7px 14px;border-radius:999px;font-size:12px;color:#FFD400;font-weight:700}
-.hero h1{font-size:34px;line-height:1.15;margin:16px 0 10px;font-weight:900}
-.hero h1 span{color:#FFD400;background:linear-gradient(135deg,#FFD400,#FFAA00);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{color:#aaa;font-size:14px;line-height:1.6;max-width:520px;margin:auto}
-.hero-img{margin:20px auto 0;max-width:520px;border-radius:22px;overflow:hidden;border:1px solid #2A2A2A;box-shadow:0 20px 40px rgba(0,0,0,.6);position:relative}
-.hero-img img{width:100%;height:220px;object-fit:cover;display:block}
-.hero-img .overlay{position:absolute;bottom:0;left:0;right:0;padding:14px;background:linear-gradient(transparent,rgba(0,0,0,.85));text-align:left}
-.hero-img .overlay b{font-size:15px}.hero-img .overlay small{color:#FFD400;font-size:12px}
-.hero-btns{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
-.btn{padding:15px 22px;border-radius:999px;font-weight:800;font-size:14px;display:inline-flex;align-items:center;gap:6px}
-.btn-yellow{background:linear-gradient(135deg,#FFD400,#FFAA00);color:#000;box-shadow:0 10px 25px rgba(255,212,0,.35)}
-.btn-dark{background:#1E1E1E;border:1px solid #333;color:#fff}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:520px;margin:20px auto 0}
-.stat{background:#151515;border:1px solid #2A2A2A;border-radius:16px;padding:14px 8px}
-.stat b{font-size:20px;color:#FFD400;display:block}.stat small{font-size:11px;color:#999}
-
-/* VIKUNDI */
-.section{padding:26px 16px;max-width:1000px;margin:auto}
-.section h2{font-size:22px;margin-bottom:6px}.section p.sub{color:#999;font-size:13px;margin-bottom:16px;line-height:1.6}
-.groups{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.group{background:#151515;border:1px solid #2A2A2A;border-radius:18px;padding:16px;position:relative;overflow:hidden}
-.group::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#FFD400,#FF0066)}
-.group .emoji{font-size:28px}.group b{font-size:15px;display:block;margin:8px 0 4px}.group small{color:#999;font-size:12px;line-height:1.5;display:block}
-.group .tag{display:inline-block;margin-top:10px;background:#222;padding:5px 10px;border-radius:999px;font-size:11px;color:#FFD400;font-weight:700}
-
-/* VIONGOZI */
-.roles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.role{background:#151515;border:1px solid #2A2A2A;border-radius:18px;padding:16px;text-align:center}
-.role .icon{width:52px;height:52px;border-radius:50%;background:#222;display:flex;align-items:center;justify-content:center;font-size:24px;margin:auto}
-.role b{font-size:14px;display:block;margin:10px 0 4px}.role small{color:#999;font-size:12px;line-height:1.5}
-.role.active{border-color:#FFD400;background:#1A1A00}
-
-/* HOW IT WORKS */
-.steps{display:grid;grid-template-columns:1fr;gap:12px}
-.step{background:#151515;border:1px solid #2A2A2A;border-radius:18px;padding:16px;display:flex;gap:14px;align-items:flex-start}
-.step .num{width:38px;height:38px;flex-shrink:0;background:#FFD400;color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px}
-.step b{font-size:14px}.step small{color:#999;font-size:12px;line-height:1.6;display:block;margin-top:3px}
-
-/* CTA */
-.cta{margin:10px 16px 26px;background:linear-gradient(135deg,#FFD400,#FF6B00);border-radius:24px;padding:26px 20px;text-align:center;color:#000;max-width:1000px}
-.cta h2{font-size:22px;line-height:1.3}.cta p{font-size:13px;margin:8px 0 16px;opacity:.8}
-.cta .btn{background:#000;color:#FFD400;padding:15px 28px;border-radius:999px;font-weight:800;font-size:14px;display:inline-block}
-.footer{text-align:center;padding:18px;color:#666;font-size:12px;border-top:1px solid #222;line-height:1.6}
-.float{position:fixed;bottom:16px;left:16px;right:16px;z-index:50;background:#FFD400;color:#000;padding:15px;border-radius:999px;text-align:center;font-weight:800;font-size:15px;box-shadow:0 12px 30px rgba(255,212,0,.4);display:block}
-
-/* TABLET */
-@media(min-width:600px){
-  .hero h1{font-size:44px}.hero-img img{height:280px}
-  .groups{grid-template-columns:repeat(3,1fr)}
-  .roles{grid-template-columns:repeat(4,1fr)}
-  .steps{grid-template-columns:1fr 1fr}
-  .float{display:none}
-}
-/* DESKTOP */
-@media(min-width:900px){
-  .hero{padding:44px 16px 30px}.hero h1{font-size:54px}
-  .groups{grid-template-columns:repeat(5,1fr)}
-  .section{padding:34px 16px}
-  .cta{margin:10px auto 30px}
-}
-</style>
-</head>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#f0fdff}
+header{background:linear-gradient(135deg,#06b6d4,#0891b2);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;box-shadow:0 4px 20px rgba(0,0,0,.15)}
+.logo{color:white;font-weight:900;font-size:22px;letter-spacing:.5px}
+.logo span{color:#a5f3fc}
+nav{display:flex;gap:10px}
+nav a{color:white;text-decoration:none;font-weight:600;padding:8px 16px;border-radius:999px}
+nav a.btn{background:white;color:#0891b2}
+.hero{max-width:1100px;margin:0 auto;padding:50px 20px 30px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.hero h1{font-size:44px;line-height:1.1;color:#164e63}
+.hero h1 b{color:#06b6d4}
+.hero p{margin:16px 0 24px;color:#475569;font-size:17px;line-height:1.6}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btns a{padding:14px 28px;border-radius:999px;font-weight:800;text-decoration:none;font-size:16px}
+.primary{background:#06b6d4;color:white;box-shadow:0 10px 25px rgba(6,182,212,.35)}
+.secondary{background:white;color:#0891b2;border:2px solid #cffafe}
+.card{background:white;border-radius:24px;padding:28px;box-shadow:0 15px 40px rgba(8,145,178,.12);text-align:center}
+.card .big{font-size:56px}
+.card h3{color:#0e7490;margin:10px 0 6px}
+.card p{color:#64748b;font-size:14px;line-height:1.6}
+.features{max-width:1100px;margin:20px auto;padding:0 20px 40px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{background:white;padding:22px;border-radius:20px;box-shadow:0 5px 20px rgba(0,0,0,.05)}
+.feat b{color:#0891b2;font-size:18px}
+.feat p{color:#64748b;font-size:14px;margin-top:6px;line-height:1.5}
+footer{text-align:center;padding:20px;color:#94a3b8;font-size:13px}
+@media(max-width:768px){.hero{grid-template-columns:1fr;padding-top:30px}.hero h1{font-size:32px}.features{grid-template-columns:1fr}nav a{padding:6px 10px;font-size:14px}.logo{font-size:18px}}
+</style></head>
 <body>
-
-<div class="top">
-  <div class="logo">💪 VIKUNDI <span>VYA MAZOEZI</span></div>
-  <a class="top-btn" href="/login.html">Ingia →</a>
-</div>
-
-<!-- HERO -->
-<div class="hero">
-  <span class="badge">✨ Zanzibar • Stone Town • Mjini Magharibi</span>
-  <h1>Jenga Mwili.<br><span>Jenga Umoja.</span><br>Jenga Afya.</h1>
-  <p>Mfumo wa kisasa wa kusimamia Vikundi 5 vya Mazoezi — Katibu anasajili, Muhasibu anahesabu michango, Mwanachama anaona maendeleo yake.</p>
-
-  <div class="hero-img">
-    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80" alt="Gym">
-    <div class="overlay"><small>🔴 LIVE • Leo</small><br><b>Zaidi ya Wanachama 200 wanafanya mazoezi Zanzibar</b></div>
-  </div>
-
-  <div class="hero-btns">
-    <a class="btn btn-yellow" href="/login.html">🚀 Ingia Sasa →</a>
-    <a class="btn btn-dark" href="#vikundi">👥 Angalia Vikundi</a>
-  </div>
-
-  <div class="stats">
-    <div class="stat"><b>5</b><small>Vikundi</small></div>
-    <div class="stat"><b>200+</b><small>Wanachama</small></div>
-    <div class="stat"><b>4</b><small>Viongozi / Kikundi</small></div>
-  </div>
-</div>
-
-<!-- VIKUNDI 5 -->
-<div class="section" id="vikundi">
-  <h2>👥 Vikundi 5 Vya Mazoezi</h2>
-  <p class="sub">Chagua kikundi chako. Kila kikundi kina Katibu, Naibu Katibu, Muhasibu na Naibu Muhasibu wake.</p>
-  <div class="groups">
-    <div class="group"><div class="emoji">🏋️</div><b>KIKUNDI 1</b><small>Stone Town<br>Mazoezi ya Asubuhi</small><span class="tag">● Active</span></div>
-    <div class="group"><div class="emoji">💪</div><b>KIKUNDI 2</b><small>Forodhani<br>Mazoezi ya Jioni</small><span class="tag">● Active</span></div>
-    <div class="group"><div class="emoji">🔥</div><b>KIKUNDI 3</b><small>Mjini Magharibi<br>Nguvu & Misuli</small><span class="tag">● Active</span></div>
-    <div class="group"><div class="emoji">⚡</div><b>KIKUNDI 4</b><small>Kwerekwe<br>Kupunguza Uzito</small><span class="tag">● Active</span></div>
-    <div class="group"><div class="emoji">🌟</div><b>KIKUNDI 5</b><small>Bububu<br>Afya & Stamina</small><span class="tag">● Active</span></div>
-  </div>
-</div>
-
-<!-- VIONGOZI -->
-<div class="section">
-  <h2>🎖️ Viongozi Wa Kila Kikundi</h2>
-  <p class="sub">Kila kikundi kinasimamiwa na viongozi 4. Kila mmoja ana kazi yake.</p>
-  <div class="roles">
-    <div class="role active"><div class="icon">📝</div><b>Katibu</b><small>Anasajili Wanachama wapya</small></div>
-    <div class="role"><div class="icon">🤝</div><b>Naibu Katibu</b><small>Anamsaidia Katibu kusajili</small></div>
-    <div class="role"><div class="icon">💰</div><b>Muhasibu</b><small>Anaunda & anarekodi Michango</small></div>
-    <div class="role"><div class="icon">📊</div><b>Naibu Muhasibu</b><small>Anamsaidia Muhasibu</small></div>
-  </div>
-</div>
-
-<!-- JINSI INAVYOFANYA KAZI -->
-<div class="section">
-  <h2>⚙️ Jinsi Inavyofanya Kazi</h2>
-  <p class="sub">Hatua 3 tu, mfumo unakwenda.</p>
-  <div class="steps">
-    <div class="step"><div class="num">1</div><div><b>Katibu Anasajili Mwanachama</b><small>Jina Kamili, DOB, Address, Picha, na Sababu ya kufanya mazoezi. Mwanachama anaingia kwenye Kikundi chake.</small></div></div>
-    <div class="step"><div class="num">2</div><div><b>Muhasibu Anaunda Aina ya Mchango</b><small>Jina la Mchango, Kiasi, Mara ngapi kwa mwaka. Mfano: Ada ya Mwaka - 50,000 - Mara 1.</small></div></div>
-    <div class="step"><div class="num">3</div><div><b>Muhasibu Anarekodi Mchango</b><small>Anachagua Jina la Mwanachama + Aina ya Mchango + Kiwango alichotoa. Kila kitu kinahesabika kiotomatiki.</small></div></div>
-    <div class="step"><div class="num">✓</div><div><b>Kila Mtu Anaona Ripoti</b><small>Katibu anaona Wanachama wake. Muhasibu anaona Jumla ya Michango. Hakuna daftari tena.</small></div></div>
-  </div>
-</div>
-
-<!-- CTA -->
-<div class="cta">
-  <h2>Uko Tayari Kujiunga Na Kikundi Chako? 💪</h2>
-  <p>Ingia kama Katibu au Muhasibu, anza kusajili leo.</p>
-  <a class="btn" href="/login.html">INGIA SASA →</a>
-</div>
-
-<div class="footer">© 2026 Vikundi vya Mazoezi • Zanzibar<br>Stone Town • Forodhani • Mjini Magharibi • Kwerekwe • Bububu</div>
-
-<a class="float" href="/login.html">🚀 INGIA SASA →</a>
-
-</body>
-</html>
+<header><div class="logo">💪 GYM <span>ZANZIBAR</span></div><nav><a href="login.html">Ingia</a><a href="login.html" class="btn">Jisajili →</a></nav></header>
+<section class="hero">
+<div><h1>Nguvu, Umoja<br><b>na Maendeleo.</b></h1><p>Karibu kwenye mfumo wa kisasa wa kusimamia vikundi vya GYM Zanzibar. Jiunge, weka michango na fuatilia maendeleo ya kikundi chako kwa urahisi kutoka simuni kwako.</p><div class="btns"><a href="login.html" class="primary">Ingia Sasa →</a><a href="login.html" class="secondary">Jisajili Bure</a></div></div>
+<div class="card"><div class="big">🏋️‍♂️</div><h3>GYM Zanzibar</h3><p>Mfumo salama wa vikundi. Michango, wanachama na taarifa zote mahali pamoja.</p><div style="margin-top:16px;background:#ecfeff;padding:12px;border-radius:14px;color:#0e7490;font-weight:700">✦ Karibu Mwanachama Mpya ✦</div></div>
+</section>
+<section class="features">
+<div class="feat"><b>🔒 Salama 100%</b><p>Taarifa zako zinalindwa. Kila kikundi kinaona taarifa zake tu.</p></div>
+<div class="feat"><b>📱 Simu Kwanza</b><p>Inafanya kazi vizuri kwenye simu, tablet na kompyuta.</p></div>
+<div class="feat"><b>⚡ Haraka</b><p>Sajili mwanachama au mchango kwa sekunde chache tu.</p></div>
+</section>
+<footer>© 2026 GYM Zanzibar • Stone Town, Zanzibar</footer>
+</body></html>
