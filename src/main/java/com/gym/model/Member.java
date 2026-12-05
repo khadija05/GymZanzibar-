@@ -1,24 +1,29 @@
 package com.gym.model;
 import jakarta.persistence.*;
-import java.time.LocalDate;
 @Entity @Table(name="members")
 public class Member {
   @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id;
   private String fullName;
-  private LocalDate dob;
+  private String phone;
+  private String password;
+  private String dob;
   private String address;
-  @Column(length=1000000) private String image; // base64
   private String reason; // Kwanini unafanya mazoezi
+  @Column(length=1000000) private String image;
   private String groupName;
-  private String katibuPhone;
-  private LocalDate createdAt = LocalDate.now();
+  private String role = "MWANACHAMA";
+  private boolean active = false;
+  private Long createdBy;
   public Long getId(){return id;} public void setId(Long id){this.id=id;}
   public String getFullName(){return fullName;} public void setFullName(String v){fullName=v;}
-  public LocalDate getDob(){return dob;} public void setDob(LocalDate v){dob=v;}
+  public String getPhone(){return phone;} public void setPhone(String v){phone=v;}
+  public String getPassword(){return password;} public void setPassword(String v){password=v;}
+  public String getDob(){return dob;} public void setDob(String v){dob=v;}
   public String getAddress(){return address;} public void setAddress(String v){address=v;}
-  public String getImage(){return image;} public void setImage(String v){image=v;}
   public String getReason(){return reason;} public void setReason(String v){reason=v;}
+  public String getImage(){return image;} public void setImage(String v){image=v;}
   public String getGroupName(){return groupName;} public void setGroupName(String v){groupName=v;}
-  public String getKatibuPhone(){return katibuPhone;} public void setKatibuPhone(String v){katibuPhone=v;}
-  public LocalDate getCreatedAt(){return createdAt;} public void setCreatedAt(LocalDate v){createdAt=v;}
+  public String getRole(){return role;} public void setRole(String v){role=v;}
+  public boolean isActive(){return active;} public void setActive(boolean v){active=v;}
+  public Long getCreatedBy(){return createdBy;} public void setCreatedBy(Long v){createdBy=v;}
 }
