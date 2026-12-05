@@ -1,76 +1,69 @@
 <!DOCTYPE html>
-<html lang="sw">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>Katibu - Sajili Mwanachama</title>
+<html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Katibu - GYM Zanzibar</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,-apple-system}
-body{background:#0B0B0F;color:#fff;min-height:100vh}
-.top{background:#111;border-bottom:1px solid #222;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;flex-wrap:wrap;gap:8px}
-.top b{font-size:17px}.top button{background:#222;color:#fff;border:0;padding:8px 14px;border-radius:999px;font-weight:700;cursor:pointer}
-.wrap{max-width:900px;margin:auto;padding:16px 12px 40px}
-.card-form{background:#151515;border:1px solid #2A2A2A;border-radius:20px;padding:18px}
-h2{font-size:20px} p.info{color:#999;font-size:13px;margin:6px 0 14px}
-label{font-size:12px;color:#aaa;font-weight:700;display:block;margin-top:12px}
-input,select{width:100%;padding:14px;border:1px solid #333;border-radius:14px;margin:6px 0 0;background:#111;color:#fff;font-size:15px;outline:none}
-input:focus,select:focus{border-color:#FFD400}
-.btn{width:100%;padding:15px;border:none;border-radius:999px;background:linear-gradient(135deg,#FFD400,#FFAA00);font-weight:800;margin-top:14px;cursor:pointer;font-size:15px}
-#msg{text-align:center;margin-top:10px;color:#22c55e;font-size:13px}
-h3{margin:22px 0 10px;font-size:17px}
-.grid{display:grid;grid-template-columns:1fr;gap:12px}
-.member{background:#151515;border:1px solid #2A2A2A;border-radius:16px;padding:12px;display:flex;gap:12px;align-items:center}
-.member img{width:58px;height:58px;border-radius:50%;object-fit:cover;flex-shrink:0;background:#222}
-.member b{font-size:14px}.member small{color:#999;line-height:1.5;font-size:12px}
-.empty{text-align:center;color:#666;padding:20px;font-size:13px}
-/* TABLET - 2 columns */
-@media(min-width:600px){
-  .wrap{padding:20px 16px}
-  .grid{grid-template-columns:1fr 1fr}
-  .card-form{padding:22px}
-  .member img{width:64px;height:64px}
-}
-/* DESKTOP - 3 columns + form 2 columns */
-@media(min-width:900px){
-  .wrap{max-width:1000px}
-  .grid{grid-template-columns:1fr 1fr 1fr}
-  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
-  .form-grid .full{grid-column:1/3}
-}
-</style>
-</head>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:#f0fdff;color:#164e63;padding-bottom:80px}
+header{background:linear-gradient(135deg,#06b6d4,#0891b2);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;box-shadow:0 4px 18px rgba(8,145,178,.3)}
+header .l{font-weight:900;font-size:18px;line-height:1.2}
+header .l small{font-weight:600;opacity:.9;font-size:12px;background:rgba(255,255,255,.22);padding:3px 9px;border-radius:999px;display:inline-block;margin-top:4px}
+.out{background:#fff;color:#0891b2;border:0;padding:8px 14px;border-radius:999px;font-weight:800;cursor:pointer;white-space:nowrap}
+.wrap{max-width:920px;margin:0 auto;padding:14px}
+.top{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.stat{background:#fff;padding:16px;border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.05);display:flex;align-items:center;gap:12px}
+.stat .ic{width:46px;height:46px;border-radius:14px;background:#ecfeff;display:grid;place-items:center;font-size:22px;flex-shrink:0}
+.stat small{color:#64748b;font-size:12px}
+.stat b{font-size:20px;color:#0891b2;display:block;line-height:1.2}
+.card{background:#fff;padding:18px;border-radius:20px;box-shadow:0 4px 14px rgba(0,0,0,.05);margin-bottom:14px}
+.card h3{font-size:16px;margin-bottom:12px}
+label{font-size:13px;font-weight:700;color:#334155;display:block;margin:10px 0 5px}
+input,textarea{width:100%;padding:12px 13px;border:2px solid #e2e8f0;border-radius:13px;font-size:15px;outline:none;background:#fff}
+input:focus,textarea:focus{border-color:#06b6d4}
+.btn{width:100%;padding:14px;border:0;border-radius:13px;background:#06b6d4;color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin-top:14px;box-shadow:0 8px 18px rgba(6,182,212,.3)}
+.btn:active{transform:scale(.98)}
+.member{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid #cffafe;background:#f8feff;border-radius:16px;margin-bottom:10px}
+.member img{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#cffafe;flex-shrink:0}
+.member .info{flex:1;min-width:0}
+.member .info b{font-size:15px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.member .info small{color:#64748b;font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.del{background:#fee2e2;color:#dc2626;border:0;padding:8px 12px;border-radius:999px;font-weight:700;cursor:pointer;flex-shrink:0}
+.empty{text-align:center;color:#94a3b8;padding:20px;font-size:14px}
+#msg{text-align:center;font-size:14px;margin-top:10px;min-height:18px;font-weight:600}
+.bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:20}
+.bottom a{text-decoration:none;color:#64748b;font-size:11px;text-align:center;font-weight:700;display:flex;flex-direction:column;gap:2px}
+.bottom a.active{color:#0891b2}
+.bottom span{font-size:20px}
+/* TABLET */
+@media(min-width:700px){.wrap{padding:20px}.card{padding:22px}.top{grid-template-columns:1fr 1fr 1fr}.stat b{font-size:24px}}
+/* SIMU NDOGO */
+@media(max-width:480px){header .l{font-size:16px}.top{grid-template-columns:1fr 1fr;gap:10px}.stat{padding:12px}.stat .ic{width:38px;height:38px;font-size:18px}.stat b{font-size:17px}.card{padding:15px}.member img{width:44px;height:44px}.out{padding:7px 10px;font-size:13px}}
+</style></head>
 <body>
-<div class="top"><b>📝 Katibu - Sajili Mwanachama</b><button onclick="localStorage.clear();location.href='/login.html'">Toka →</button></div>
+<header><div class="l">💪 GYM Zanzibar<br><small id="gName">Kikundi</small></div><button class="out" onclick="logout()">Toka →</button></header>
 <div class="wrap">
-<div class="card-form">
-<h2>Sajili Mwanachama Mpya</h2><p class="info" id="info"></p>
-<div class="form-grid">
-<div><label>JINA KAMILI</label><input id="fullName" placeholder="Jina kamili"></div>
-<div><label>DOB - TAREHE YA KUZALIWA</label><input id="dob" type="date"></div>
-<div><label>ADDRESS</label><input id="address" placeholder="Anapoishi - Mfano: Stone Town"></div>
-<div><label>IMAGE - PICHA</label><input id="image" type="file" accept="image/*"></div>
-<div class="full"><label>KWANINI UNAFANYA MAZOEZI? - CHAGUA SABABU</label>
-<select id="reason"><option>Kupunguza uzito</option><option>Kujenga mwili / misuli</option><option>Afya / Presha / Kisukari</option><option>Kujifurahisha / Stress</option><option>Kujiandaa na mashindano</option><option>Kuongeza nguvu</option><option>Nyingine</option></select></div>
+<div class="top">
+<div class="stat"><div class="ic">👥</div><div><small>Wanachama</small><b id="cnt">0</b></div></div>
+<div class="stat"><div class="ic">✍️</div><div><small>Katibu</small><b id="uName" style="font-size:14px">-</b></div></div>
 </div>
-<button class="btn" onclick="sajili()">SAJILI MWANACHAMA →</button><p id="msg"></p>
+<div class="card"><h3>➕ Sajili Mwanachama Mpya</h3>
+<label>Jina Kamili</label><input id="fullName" placeholder="Mf: Fatma Ali">
+<label>Tarehe ya Kuzaliwa</label><input id="dob" type="date">
+<label>Anuani</label><input id="address" placeholder="Mf: Stone Town">
+<label>Sababu ya Kujiunga</label><textarea id="reason" rows="2" placeholder="Mf: Mazoezi na akiba"></textarea>
+<label>Picha (hiari)</label><input id="image" type="file" accept="image/*">
+<button class="btn" onclick="addMember(this)">Sajili Mwanachama →</button><div id="msg"></div></div>
+<div class="card"><h3>👥 Wanachama Wangu</h3><div id="list"><div class="empty">Inapakia...</div></div></div>
 </div>
-<h3>👥 Wanachama Niliowa-add (<span id="count">0</span>)</h3>
-<div class="grid" id="list"></div>
-</div>
+<div class="bottom"><a href="katibu.html" class="active"><span>👥</span>Wanachama</a><a href="login.html"><span>🔄</span>Badili Akaunti</a><a href="#" onclick="logout()"><span>🚪</span>Toka</a></div>
 <script>
-const API='https://gym-groups.onrender.com'; const token=localStorage.getItem('token'); const user=JSON.parse(localStorage.getItem('user')||'{}');
-if(!token) location.href='/login.html';
-document.getElementById('info').innerText=user.fullName+' • '+user.groupName+' • '+user.role;
-let base64=''; document.getElementById('image').addEventListener('change',e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>base64=r.result; r.readAsDataURL(f); });
-async function sajili(){ const fullName=document.getElementById('fullName').value.trim(), dob=document.getElementById('dob').value, address=document.getElementById('address').value.trim(), reason=document.getElementById('reason').value;
- if(!fullName||!dob||!address){ document.getElementById('msg').innerText='Jaza jina, DOB na address'; document.getElementById('msg').style.color='#ff6b6b'; return; }
- const body={fullName, dob, address, image:base64, reason};
- const r=await fetch(API+'/api/members',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify(body)});
- const d=await r.json(); document.getElementById('msg').innerText=d.message||'Imeshindikana'; document.getElementById('msg').style.color='#22c55e'; load(); }
-async function load(){ const r=await fetch(API+'/api/members',{headers:{'Authorization':'Bearer '+token}}); const list=await r.json();
- document.getElementById('count').innerText=list.length;
- document.getElementById('list').innerHTML=list.length?list.map(m=>`<div class="member"><img src="${m.image||''}"><div><b>${m.fullName}</b><br><small>DOB: ${m.dob} • ${m.address}<br>Sababu: ${m.reason}</small></div></div>`).join(''):'<div class="empty">Hakuna mwanachama bado. Sajili wa kwanza hapo juu.</div>'; }
-load();
-</script>
-</body>
-</html>
+const API='https://gymzanzibar-4.onrender.com';
+const token=localStorage.getItem('token');const user=JSON.parse(localStorage.getItem('user')||'{}');
+if(!token)location.href='login.html';
+document.getElementById('gName').textContent=user.groupName||'Kikundi';
+document.getElementById('uName').textContent=user.fullName||'-';
+function logout(){localStorage.clear();location.href='login.html'}
+let img='';document.getElementById('image').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>img=r.result;r.readAsDataURL(f)});
+async function load(){try{const r=await fetch(API+'/api/members',{headers:{Authorization:'Bearer '+token}});const d=await r.json();document.getElementById('cnt').textContent=d.length;document.getElementById('list').innerHTML=d.length?d.map(m=>`<div class="member">${m.image?`<img src="${m.image}">`:`<div style="width:52px;height:52px;border-radius:50%;background:#cffafe;display:grid;place-items:center;font-size:22px;flex-shrink:0">👤</div>`}<div class="info"><b>${m.fullName}</b><small>${m.dob||''} • ${m.address||''}</small><small>${m.reason||''}</small></div><button class="del" onclick="del(${m.id})">Futa</button></div>`).join(''):'<div class="empty">Hakuna mwanachama bado.<br>Sajili wa kwanza hapo juu 👆</div>'}catch(e){document.getElementById('list').innerHTML='<div class="empty">Imeshindwa kupakia. Jaribu tena.</div>'}}
+async function addMember(btn){const fn=document.getElementById('fullName').value.trim();if(!fn||!document.getElementById('dob').value){document.getElementById('msg').textContent='⚠️ Jaza jina na tarehe ya kuzaliwa';document.getElementById('msg').style.color='#dc2626';return}btn.disabled=true;btn.textContent='Inasajili...';const b={fullName:fn,dob:document.getElementById('dob').value,address:document.getElementById('address').value,reason:document.getElementById('reason').value,image:img};const r=await fetch(API+'/api/members',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(b)});if(r.ok){document.getElementById('msg').textContent='✅ Amesajiliwa!';document.getElementById('msg').style.color='#059669';document.getElementById('fullName').value='';document.getElementById('address').value='';document.getElementById('reason').value='';load()}else{document.getElementById('msg').textContent='❌ Imeshindwa';document.getElementById('msg').style.color='#dc2626'}btn.disabled=false;btn.textContent='Sajili Mwanachama →'}
+async function del(id){if(!confirm('Futa mwanachama huyu?'))return;await fetch(API+'/api/members/'+id,{method:'DELETE',headers:{Authorization:'Bearer '+token}});load()}load();
+</script></body></html>
