@@ -25,27 +25,57 @@ public class AuthController {
 
   @PostMapping("/register")
   public ResponseEntity<?> register(@RequestBody User body) {
-    if (body.getPhone() == null || body.getPhone().isBlank())
-      return ResponseEntity.badRequest().body(Map.of("error", "Weka simu"));
-    if (repo.findByPhone(body.getPhone()).isPresent())
-      return ResponseEntity.badRequest().body(Map.of("error", "Simu hii tayari imesajiliwa"));
-    if (body.getRole() == null || body.getRole().isBlank()) body.setRole("MWANACHAMA");
-    body.setPassword(enc.encode(body.getPassword()));
-    if ("ADMIN".equals(body.getRole())) body.setActive(true);
-    else body.setActive(false);
-    User saved = repo.save(body);
-    return ResponseEntity.ok(Map.of("message", "Umejisajili! Subiri Admin / Katibu akuweke ACTIVE ndio uingie.", "id", saved.getId()));
+    try {
+      if (body.getPhone() == null || body.getPhone().isBlank())
+        return ResponseEntity.badRequest().body(Map.of("error", "Weka simu"));
+      if (repo.findByPhone(body.getPhone()).isPresent())
+        return ResponseEntity.badRequest().body(Map.of("error", "Simu hii tayari imesajiliwa"));
+      if (body.getRole() == null || body.getRole().isBlank()) body.setRole("MWANACHAMA");
+      if (body.getGroupName() == null) body.setGroupName("");
+      if (body.getFullName() == null) body.setFullName("");
+      if (body.getPassword() == null || body.getPassword().isBlank())
+        return ResponseEntity.badRequest().body(Map.of("error", "Weka password"));
+      body.setPassword(enc.encode(body.getPassword()));
+      if ("ADMIN".equals(body.getRole())) body.setActive(true);
+      else body.setActive(false);
+      User saved = repo.save(body);
+      return ResponseEntity.ok(Map.of("message", "Umejisajili!", "id", saved.getId()));
+    } catch (Exception e) {
+      e.printStackTrace();
+      return ResponseEntity.status(500).body(Map.of("error", "Register error: " + e.getMessage()));
+    }
   }
 
   @PostMapping("/login")
   public ResponseEntity<?> login(@RequestBody Map<String, String> b) {
-    User u = repo.findByPhone(b.get("phone")).orElse(null);
-    if (u == null) return ResponseEntity.badRequest().body(Map.of("error", "Simu haipo. Jisajili kwanza."));
-    if (!u.isActive()) return ResponseEntity.status(403).body(Map.of("error", "Akaunti yako bado haija-thibitishwa. Msubiri Admin / Katibu akuweke ACTIVE."));
-    if (!enc.matches(b.get("password"), u.getPassword()))
-      return ResponseEntity.badRequest().body(Map.of("error", "Password si sahihi"));
-    String token = jwt.generate(u.getPhone(), u.getGroupName(), u.getRole(), u.getId(), u.getFullName());
-    Map<String, Object> user = Map.of("id", u.getId(), "fullName", u.getFullName(), "phone", u.getPhone(), "groupName", u.getGroupName(), "role", u.getRole(), "active", u.isActive());
-    return ResponseEntity.ok(Map.of("token", token, "user", user));
+    try {
+      String phone = b.get("phone");
+      String pass = b.get("password");
+      if (phone == null || pass == null)
+        return ResponseEntity.badRequest().body(Map.of("error", "Weka simu na password"));
+
+      User u = repo.findByPhone(phone).orElse(null);
+      if (u == null) return ResponseEntity.badRequest().body(Map.of("error", "Simu haipo. Jisajili kwanza."));
+      if (!u.isActive()) return ResponseEntity.status(403).body(Map.of("error", "Akaunti yako bado haija-thibitishwa. Msubiri Admin / Katibu akuweke ACTIVE."));
+      if (u.getPassword() == null || !enc.matches(pass, u.getPassword()))
+        return ResponseEntity.badRequest().body(Map.of("error", "Password si sahihi"));
+
+      String group = u.getGroupName() == null ? "" : u.getGroupName();
+      String name = u.getFullName() == null ? "" : u.getFullName();
+      String token = jwt.generate(u.getPhone(), group, u.getRole(), u.getId(), name);
+
+      Map<String, Object> user = Map.of(
+        "id", u.getId(),
+        "fullName", name,
+        "phone", u.getPhone(),
+        "groupName", group,
+        "role", u.getRole() == null ? "" : u.getRole(),
+        "active", u.isActive()
+      );
+      return ResponseEntity.ok(Map.of("token", token, "user", user));
+    } catch (Exception e) {
+      e.printStackTrace();
+      return ResponseEntity.status(500).body(Map.of("error", "Login error: " + e.getMessage()));
+    }
   }
 }
