@@ -49,7 +49,7 @@ button.main:disabled{opacity:.6}
     <button class="main" onclick="doLogin(this)">Ingia →</button>
   </div>
 
-  <!-- REGISTER -->
+  <!-- REGISTER - HAKUNA ADMIN HAPA -->
   <div id="regForm" class="hidden">
     <label>Jina Kamili</label>
     <input id="rName" placeholder="Mf: Khadija Ali">
@@ -64,7 +64,6 @@ button.main:disabled{opacity:.6}
       <option value="MUHASIBU">Muhasibu</option>
       <option value="NAIBU_MUHASIBU">Naibu Muhasibu</option>
       <option value="MWANACHAMA">Mwanachama</option>
-      <option value="ADMIN">Admin</option>
     </select>
     <label>Password</label>
     <input id="rPass" type="password" placeholder="Chagua password" autocomplete="new-password">
@@ -97,9 +96,7 @@ async function readJson(res){
   if(!text || !text.trim()){
     throw new Error('Backend imerudisha jibu tupu (HTTP ' + res.status + '). Jaribu tena baada ya sekunde chache.');
   }
-  try{
-    return JSON.parse(text);
-  }catch(e){
+  try{ return JSON.parse(text); }catch(e){
     throw new Error('Backend imerudisha (HTTP ' + res.status + '): ' + text.substring(0, 200));
   }
 }
@@ -129,9 +126,7 @@ async function doLogin(btn){
       else if(role === 'MWANACHAMA') location.href = 'mwanachama.html';
       else location.href = 'katibu.html';
     }, 500);
-  }catch(e){
-    msg('❌ ' + e.message);
-  }
+  }catch(e){ msg('❌ ' + e.message); }
   btn.disabled = false;
   btn.textContent = 'Ingia →';
 }
@@ -161,9 +156,7 @@ async function doReg(btn){
     msg('✅ Umejisajili! Subiri Admin / Katibu akuweke ACTIVE ndio uingie.', '#059669');
     show('login');
     document.getElementById('lPhone').value = body.phone;
-  }catch(e){
-    msg('❌ ' + e.message);
-  }
+  }catch(e){ msg('❌ ' + e.message); }
   btn.disabled = false;
   btn.textContent = 'Jisajili Bure →';
 }
