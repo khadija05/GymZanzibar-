@@ -1,34 +1,256 @@
 <!DOCTYPE html>
-<html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GYM Zanzibar</title>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GYM ZANZIBAR — Jenga Mwili, Jenga Maisha</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{background:#f0fdff}
-header{background:linear-gradient(135deg,#06b6d4,#0891b2);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;box-shadow:0 4px 20px rgba(0,0,0,.15)}
-.logo{color:#fff;font-weight:900;font-size:22px}.logo span{color:#a5f3fc}
-nav{display:flex;gap:10px}nav a{color:#fff;text-decoration:none;font-weight:600;padding:8px 16px;border-radius:999px}nav a.btn{background:#fff;color:#0891b2}
-.hero{max-width:1100px;margin:0 auto;padding:50px 20px 30px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
-.hero h1{font-size:44px;line-height:1.1;color:#164e63}.hero h1 b{color:#06b6d4}
-.hero p{margin:16px 0 24px;color:#475569;font-size:17px;line-height:1.6}
-.btns{display:flex;gap:12px;flex-wrap:wrap}.btns a{padding:14px 28px;border-radius:999px;font-weight:800;text-decoration:none;font-size:16px}
-.primary{background:#06b6d4;color:#fff;box-shadow:0 10px 25px rgba(6,182,212,.35)}.secondary{background:#fff;color:#0891b2;border:2px solid #cffafe}
-.card{background:#fff;border-radius:24px;padding:28px;box-shadow:0 15px 40px rgba(8,145,178,.12);text-align:center}
-.card .big{font-size:56px}.card h3{color:#0e7490;margin:10px 0 6px}.card p{color:#64748b;font-size:14px;line-height:1.6}
-.features{max-width:1100px;margin:20px auto;padding:0 20px 40px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.feat{background:#fff;padding:22px;border-radius:20px;box-shadow:0 5px 20px rgba(0,0,0,.05)}.feat b{color:#0891b2;font-size:18px}.feat p{color:#64748b;font-size:14px;margin-top:6px;line-height:1.5}
-footer{text-align:center;padding:20px;color:#94a3b8;font-size:13px}
-@media(max-width:768px){.hero{grid-template-columns:1fr;padding-top:30px}.hero h1{font-size:32px}.features{grid-template-columns:1fr}nav a{padding:6px 10px;font-size:14px}.logo{font-size:18px}}
-</style></head>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:#020617;color:#fff;overflow-x:hidden}
+a{text-decoration:none}
+
+/* ===== TOP BAR ===== */
+.topbar{background:#facc15;color:#000;text-align:center;padding:8px 10px;font-weight:800;font-size:13px;position:relative;z-index:10;overflow:hidden;white-space:nowrap}
+.topbar span{display:inline-block;animation:marquee 18s linear infinite}
+@keyframes marquee{0%{transform:translateX(100vw)}100%{transform:translateX(-100vw)}}
+
+/* ===== NAV ===== */
+nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(2,6,23,.85);backdrop-filter:blur(10px)}
+.logo{font-size:20px;font-weight:900;line-height:1}
+.logo b{color:#22d3ee}
+.logo small{display:block;font-size:9px;letter-spacing:3px;color:#facc15}
+.navbtn{background:#22d3ee;color:#000;padding:10px 18px;border-radius:999px;font-weight:900;font-size:14px;box-shadow:0 8px 20px rgba(34,211,238,.4)}
+
+/* ===== HERO VIDEO ===== */
+.hero{position:relative;min-height:92vh;min-height:92dvh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(2,6,23,.3),rgba(2,6,23,.9) 85%)}
+.hero-content{position:relative;z-index:2;padding:20px 16px;max-width:800px}
+.badge{display:inline-block;background:rgba(250,204,21,.95);color:#000;padding:7px 16px;border-radius:999px;font-weight:900;font-size:12px;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.hero h1{font-size:clamp(34px,10vw,64px);line-height:.95;font-weight:900;margin:16px 0 10px;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+.hero h1 span{color:#22d3ee;display:block;animation:glow 2s infinite alternate}
+@keyframes glow{from{text-shadow:0 0 10px #22d3ee}to{text-shadow:0 0 30px #22d3ee,0 0 50px #0891b2}}
+.hero h1 i{color:#facc15;font-style:normal}
+.hero p{font-size:clamp(14px,4vw,18px);color:#e2e8f0;line-height:1.6;max-width:600px;margin:0 auto}
+.hero-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.btn1{background:#22d3ee;color:#000;padding:15px 26px;border-radius:999px;font-weight:900;font-size:16px;box-shadow:0 10px 25px rgba(34,211,238,.5);animation:pulse 1.8s infinite}
+.btn2{background:#fff;color:#000;padding:15px 26px;border-radius:999px;font-weight:900;font-size:16px}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.stat{background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);padding:12px 16px;border-radius:16px;min-width:105px}
+.stat b{display:block;font-size:20px;color:#facc15}
+.stat small{font-size:11px;color:#cbd5e1}
+
+/* ===== SLIDER PICHA ===== */
+.slider{overflow:hidden;padding:14px 0;background:#000}
+.slider-track{display:flex;gap:12px;width:max-content;animation:slide 22s linear infinite}
+.slider-track img{width:260px;height:170px;object-fit:cover;border-radius:18px;border:2px solid #22d3ee}
+.slider-track div{position:relative}
+.slider-track span{position:absolute;bottom:10px;left:10px;background:rgba(0,0,0,.7);padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800}
+@keyframes slide{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ===== SECTION ===== */
+.sec{padding:36px 16px;max-width:1100px;margin:auto}
+.sec h2{text-align:center;font-size:clamp(24px,7vw,34px);font-weight:900;line-height:1.1}
+.sec h2 span{color:#22d3ee}
+.sec>p{text-align:center;color:#94a3b8;margin:10px auto 22px;max-width:600px;line-height:1.6;font-size:14px}
+
+/* VYUMBA */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:20px;overflow:hidden;transition:.3s}
+.card:active{transform:scale(.97)}
+.card img{width:100%;height:130px;object-fit:cover}
+.card div{padding:12px}
+.card b{font-size:15px}
+.card p{font-size:12px;color:#94a3b8;line-height:1.5;margin:5px 0 10px}
+.card a{color:#22d3ee;font-weight:800;font-size:13px}
+
+/* BEI */
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.price{background:#fff;color:#111;border-radius:22px;padding:20px 16px;text-align:center;position:relative;overflow:hidden}
+.price.hot{background:#facc15;transform:scale(1.03);box-shadow:0 15px 30px rgba(250,204,21,.4)}
+.price.hot::before{content:"🔥 INAUZWA SANA";position:absolute;top:0;left:0;right:0;background:#000;color:#facc15;font-size:10px;font-weight:900;padding:5px;letter-spacing:1px}
+.price h3{font-size:16px;margin-top:14px}
+.price .amt{font-size:32px;font-weight:900;margin:8px 0}
+.price .amt small{font-size:13px;font-weight:600;color:#64748b}
+.price ul{list-style:none;font-size:13px;color:#475569;line-height:1.9;margin:10px 0 16px;text-align:left}
+.price ul li::before{content:"✅ "}
+.price a{display:block;background:#06b6d4;color:#fff;padding:13px;border-radius:999px;font-weight:900;font-size:14px}
+.price.hot a{background:#000;color:#facc15}
+
+/* WAKUFUNZI */
+.coach{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+.coach::-webkit-scrollbar{display:none}
+.coach div{min-width:170px;background:#0f172a;border-radius:18px;overflow:hidden;scroll-snap-align:start;text-align:center;padding-bottom:12px;border:1px solid #1e293b}
+.coach img{width:100%;height:160px;object-fit:cover}
+.coach b{display:block;margin-top:8px}
+.coach small{color:#22d3ee;font-size:12px}
+
+/* TESTIMONIAL */
+.testi{background:#0f172a;border-radius:20px;padding:18px;margin-top:12px;border-left:5px solid #22d3ee}
+.testi p{font-size:14px;line-height:1.6;font-style:italic;color:#e2e8f0}
+.testi b{color:#facc15;display:block;margin-top:10px;font-size:13px}
+.stars{color:#facc15;letter-spacing:2px}
+
+/* FAQ */
+details{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:14px;margin-bottom:10px}
+summary{font-weight:800;cursor:pointer;font-size:14px;list-style:none}
+summary::-webkit-details-marker{display:none}
+details p{color:#94a3b8;font-size:13px;line-height:1.6;margin-top:8px}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,#06b6d4,#7c3aed);border-radius:24px;padding:28px 18px;text-align:center;margin:10px 0}
+.cta h2{font-size:clamp(22px,6vw,30px)}
+.cta p{color:#e0f2fe;margin:10px 0 18px;font-size:14px;line-height:1.6}
+.cta a{background:#fff;color:#000;padding:14px 26px;border-radius:999px;font-weight:900;display:inline-block;animation:pulse 1.8s infinite}
+
+/* FOOTER */
+footer{text-align:center;padding:24px 16px;color:#64748b;font-size:12px;line-height:1.8}
+footer b{color:#fff}
+
+/* FLOAT WHATSAPP */
+.wa{position:fixed;bottom:16px;right:16px;z-index:99;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 10px 25px rgba(0,0,0,.4);animation:bounce 2s infinite}
+</style>
+</head>
 <body>
-<header><div class="logo">💪 GYM <span>ZANZIBAR</span></div><nav><a href="login.html">Ingia</a><a href="login.html" class="btn">Jisajili →</a></nav></header>
+
+<div class="topbar"><span>🔥 OFA YA LEO: Jisajili Leo — Wiki 1 BURE! • Karibu GYM Zanzibar • Mji Mkongwe, Zanzibar • 🔥 OFA YA LEO: Jisajili Leo — Wiki 1 BURE!</span></div>
+
+<nav>
+  <div class="logo">💪 GYM <b>ZANZIBAR</b><small>STRENGTH • HEALTH • LIFE</small></div>
+  <a class="navbtn" href="login.html">Ingia / Jisajili →</a>
+</nav>
+
+<!-- HERO + VIDEO -->
 <section class="hero">
-<div><h1>Nguvu, Umoja<br><b>na Maendeleo.</b></h1><p>Karibu kwenye mfumo wa kisasa wa kusimamia vikundi vya GYM Zanzibar. Jiunge, weka michango na fuatilia maendeleo ya kikundi chako kwa urahisi kutoka simuni kwako.</p><div class="btns"><a href="login.html" class="primary">Ingia Sasa →</a><a href="login.html" class="secondary">Jisajili Bure</a></div></div>
-<div class="card"><div class="big">🏋️‍♂️</div><h3>GYM Zanzibar</h3><p>Mfumo salama wa vikundi. Michango, wanachama na taarifa zote mahali pamoja.</p><div style="margin-top:16px;background:#ecfeff;padding:12px;border-radius:14px;color:#0e7490;font-weight:700">✦ Karibu Mwanachama Mpya ✦</div></div>
+  <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800">
+    <source src="https://cdn.coverr.co/videos/coverr-working-out-in-the-gym-1584/1080p.mp4" type="video/mp4">
+  </video>
+  <div class="hero-content">
+    <span class="badge">🔥 GYM BORA ZANZIBAR — SASA IPO WAZI</span>
+    <h1>JENGA MWILI<br><span>💪 JENGA MAISHA</span><br><i>Zanzibar!</i></h1>
+    <p>Umechoka kuwa na mwili unaokuchosha? Karibu GYM Zanzibar — mahali ambapo watu wa kawaida wanabadilika kuwa <b style="color:#facc15">MABINGWA</b>. Kocha, chakula, na mpango kamili — yote sehemu moja.</p>
+    <div class="hero-btns">
+      <a class="btn1" href="login.html">🚀 ANZA LEO — Wiki 1 BURE</a>
+      <a class="btn2" href="#bei">💰 Angalia Bei ↓</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>500+</b><small>Wanachama Wenye Furaha</small></div>
+      <div class="stat"><b>4.9 ⭐</b><small>Wastani wa Wateja</small></div>
+      <div class="stat"><b>6:00 - 22:00</b><small>Kila Siku Wazi</small></div>
+    </div>
+  </div>
 </section>
-<section class="features">
-<div class="feat"><b>🔒 Salama 100%</b><p>Taarifa zako zinalindwa. Kila kikundi kinaona taarifa zake tu.</p></div>
-<div class="feat"><b>📱 Simu Kwanza</b><p>Inafanya kazi vizuri kwenye simu, tablet na kompyuta.</p></div>
-<div class="feat"><b>⚡ Haraka</b><p>Sajili mwanachama au mchango kwa sekunde chache tu.</p></div>
+
+<!-- PICHA ZINAZOTEMBEA -->
+<div class="slider">
+  <div class="slider-track">
+    <div><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600"><span>🏋️ Weights Zone</span></div>
+    <div><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600"><span>💪 Training</span></div>
+    <div><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600"><span>🔥 Cardio</span></div>
+    <div><img src="https://images.unsplash.com/photo-1549060279-7e168fcee0c2?w=600"><span>🥊 Boxing</span></div>
+    <div><img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=600"><span>🏃 CrossFit</span></div>
+    <div><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600"><span>🏋️ Weights Zone</span></div>
+    <div><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600"><span>💪 Training</span></div>
+    <div><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600"><span>🔥 Cardio</span></div>
+    <div><img src="https://images.unsplash.com/photo-1549060279-7e168fcee0c2?w=600"><span>🥊 Boxing</span></div>
+    <div><img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=600"><span>🏃 CrossFit</span></div>
+  </div>
+</div>
+
+<!-- KWA NINI SISI -->
+<section class="sec">
+  <h2>Kwa Nini Watu <span>500+</span><br>Wanatuchagua Sisi?</h2>
+  <p>Hatuuzi Gym tu — tunakuuzia <b>matokeo</b>. Angalia utakachopata ukijiunga leo:</p>
+  <div class="grid">
+    <div class="card"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500"><div><b>🏋️ Vifaa Vya Kisasa</b><p>Mashine mpya, dumbbells, na vifaa vyote unavyohitaji.</p><a href="login.html">Anza →</a></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=500"><div><b>👨‍🏫 Kocha Binafsi</b><p>Kocha atakufuatilia kila siku hadi ufikie lengo lako.</p><a href="login.html">Anza →</a></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=500"><div><b>🧘 Yoga & Stretch</b><p>Punguza stress, lala vizuri, mwili uwe mwepesi.</p><a href="login.html">Anza →</a></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=500"><div><b>🥗 Mpango wa Chakula</b><p>Tunakupa chakula cha kukusaidia kupunguza / kuongeza uzito.</p><a href="login.html">Anza →</a></div></div>
+  </div>
 </section>
-<footer>© 2026 GYM Zanzibar • Stone Town, Zanzibar</footer>
-</body></html>
+
+<!-- BEI -->
+<section class="sec" id="bei">
+  <h2>💰 Bei Rahisi — <span>Anza Leo</span></h2>
+  <p>Hakuna ada ya kujificha. Lipa, ingia, anza mazoezi papo hapo. <b style="color:#facc15">Wiki ya kwanza ni BURE!</b></p>
+  <div class="price-grid">
+    <div class="price">
+      <h3>🕐 SIKU 1</h3>
+      <div class="amt">5,000<small> / siku</small></div>
+      <ul><li>Mazoezi siku 1</li><li>Vifaa vyote</li><li>Shower + Maji</li></ul>
+      <a href="login.html">Chagua Hii →</a>
+    </div>
+    <div class="price hot">
+      <h3>⭐ MWEZI 1</h3>
+      <div class="amt">50,000<small> / mwezi</small></div>
+      <ul><li>✅ Wiki 1 BURE</li><li>✅ Kocha Binafsi</li><li>✅ Mpango wa Chakula</li><li>✅ Shower + Maji</li></ul>
+      <a href="login.html">🔥 NUNUA SASA →</a>
+    </div>
+    <div class="price">
+      <h3>👑 MIEZI 3</h3>
+      <div class="amt">120,000<small> / miezi 3</small></div>
+      <ul><li>✅ Wiki 2 BURE</li><li>✅ Kocha Binafsi</li><li>✅ Mpango wa Chakula</li><li>✅ T-Shirt BURE</li></ul>
+      <a href="login.html">Chagua Hii →</a>
+    </div>
+    <div class="price">
+      <h3>💎 MWAKA 1</h3>
+      <div class="amt">400,000<small> / mwaka</small></div>
+      <ul><li>✅ Mwezi 1 BURE</li><li>✅ Kocha + Chakula</li><li>✅ T-Shirt + Shaker</li><li>✅ Mwaliko wa Marafiki 2</li></ul>
+      <a href="login.html">Chagua Hii →</a>
+    </div>
+  </div>
+</section>
+
+<!-- WAKUFUNZI -->
+<section class="sec">
+  <h2>Meet <span>Kocha Wetu</span> 🔥</h2>
+  <p>Sogeza pembeni kuona wote — wako tayari kukubadilisha:</p>
+  <div class="coach">
+    <div><img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=400"><b>Kocha Ramadhan</b><small>Head Coach • Strength</small></div>
+    <div><img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=400"><b>Kocha Khadija</b><small>Yoga • Flexibility</small></div>
+    <div><img src="https://images.unsplash.com/photo-1571731956672-f2b94d7dd0cb?w=400"><b>Kocha Aisha</b><small>Cardio • Fat Loss</small></div>
+    <div><img src="https://images.unsplash.com/photo-1611672585731-fa10603fb9e0?w=400"><b>Kocha Omar</b><small>Boxing • CrossFit</small></div>
+  </div>
+</section>
+
+<!-- WATEJA WANASEMA -->
+<section class="sec">
+  <h2>Wateja <span>Wanasema Nini?</span> ❤️</h2>
+  <div class="testi"><div class="stars">★★★★★</div><p>"Nilianza na kilo 95, sasa niko 78! Kocha alinifuatilia kila siku. Hii si Gym tu, ni familia!"</p><b>— Khadija, Mwanachama wa Miezi 3</b></div>
+  <div class="testi"><div class="stars">★★★★★</div><p>"Nilikuwa na maumivu ya mgongo, sasa naweza kukimbia! Bei ni rahisi na vifaa ni vipya. Nimeleta na marafiki zangu 3."</p><b>— Juma, Mwanachama wa Mwaka 1</b></div>
+  <div class="testi"><div class="stars">★★★★★</div><p>"Wiki ya kwanza BURE ilinifanya nijiunge. Sikuweza kuacha tena. Asante GYM Zanzibar!"</p><b>— Fatma, Mwanachama Mpya</b></div>
+</section>
+
+<!-- MASWALI -->
+<section class="sec">
+  <h2>Maswali <span>Yanayoulizwa Sana</span></h2>
+  <details open><summary>❓ Sijawahi kwenda Gym, nitaweza?</summary><p>Ndio 100%! Kocha atakufundisha kila kitu hatua kwa hatua. Watu wengi wanaanza kama wewe.</p></details>
+  <details><summary>❓ Ninalipa vipi?</summary><p>Unaweza kulipa kwa M-Pesa, Tigo Pesa, Airtel Money au Cash ukifika Gym.</p></details>
+  <details><summary>❓ Gym inafunguliwa saa ngapi?</summary><p>Kila siku 6:00 asubuhi hadi 22:00 usiku (10 jioni). Hata Jumapili tupo.</p></details>
+  <details><summary>❓ Nikipoteza siku, napoteza pesa yangu?</summary><p>Hapana! Ukisafiri au ukiwa mgonjwa, tuambie tunakusogezea siku zako mbele.</p></details>
+</section>
+
+<!-- CTA MWISHO -->
+<section class="sec">
+  <div class="cta">
+    <h2>⏰ Usisubiri Kesho —<br>Anza Kubadilika LEO!</h2>
+    <p><b>Wiki 1 BURE</b> inaisha hivi karibuni. Nafasi 20 tu zimebaki mwezi huu. Jisajili sasa, lipa baadaye.</p>
+    <a href="login.html">🚀 JISAJILI BURE SASA →</a>
+    <p style="font-size:12px;margin-top:14px;opacity:.9">📍 Mji Mkongwe, Zanzibar • 📞 0712 345 678 • ⏰ 6:00 - 22:00 Kila Siku</p>
+  </div>
+</section>
+
+<footer>
+  <b>💪 GYM ZANZIBAR</b><br>
+  Mji Mkongwe, Zanzibar • 0712 345 678<br>
+  © 2026 GYM Zanzibar. Haki zote zimehifadhiwa.<br>
+  <a href="login.html" style="color:#22d3ee;font-weight:800">Ingia / Jisajili →</a>
+</footer>
+
+<a class="wa" href="https://wa.me/255712345678?text=Nataka%20kujiunga%20GYM%20Zanzibar%20-%20Wiki%201%20BURE" target="_blank">💬</a>
+
+</body>
+</html>
