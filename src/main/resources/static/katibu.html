@@ -1,135 +1,68 @@
-<!DOCTYPE html>
-<html lang="sw">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Katibu - GYM Zanzibar</title>
+<!DOCTYPE html><html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Katibu - GYM Zanzibar</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#f0fdff;color:#164e63;padding-bottom:90px;overflow-x:hidden}
+body{background:#f0fdff;color:#164e63;padding-bottom:calc(70px + env(safe-area-inset-bottom));overflow-x:hidden}
 header{background:linear-gradient(135deg,#06b6d4,#0891b2);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:20;box-shadow:0 4px 18px rgba(8,145,178,.3)}
-header .l{font-weight:900;font-size:17px;line-height:1.2;min-width:0}
-header .l small{font-weight:600;font-size:11px;background:rgba(255,255,255,.25);padding:3px 8px;border-radius:999px;display:inline-block;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
-.out{background:#fff;color:#0891b2;border:0;padding:8px 12px;border-radius:999px;font-weight:800;font-size:13px;cursor:pointer;flex-shrink:0;white-space:nowrap}
-.wrap{max-width:920px;margin:0 auto;padding:12px;width:100%}
-.top{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.stat{background:#fff;padding:13px;border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.05);display:flex;align-items:center;gap:10px;min-width:0}
-.stat .ic{width:42px;height:42px;min-width:42px;border-radius:12px;background:#ecfeff;display:grid;place-items:center;font-size:20px}
-.stat .txt{min-width:0}
-.stat small{color:#64748b;font-size:11px;display:block}
-.stat b{font-size:15px;color:#0891b2;display:block;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card{background:#fff;padding:16px;border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.05);margin-bottom:12px;width:100%}
-.card h3{font-size:15px;margin-bottom:10px;line-height:1.3}
+header .l{font-weight:900;font-size:clamp(15px,4.5vw,19px);line-height:1.2;min-width:0}
+header .l small{font-weight:600;font-size:11px;background:rgba(255,255,255,.25);padding:3px 8px;border-radius:999px;display:inline-block;margin-top:4px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.out{background:#fff;color:#0891b2;border:0;padding:9px 14px;border-radius:999px;font-weight:800;font-size:13px;cursor:pointer;flex-shrink:0;white-space:nowrap}
+.wrap{max-width:960px;margin:0 auto;padding:12px;width:100%}
+.top{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.stat{background:#fff;padding:13px;border-radius:16px;display:flex;gap:10px;align-items:center;min-width:0;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.stat b{font-size:clamp(14px,4vw,20px);color:#0891b2;display:block;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stat small{color:#64748b;font-size:11px}
+.card{background:#fff;padding:clamp(14px,4vw,22px);border-radius:18px;margin-bottom:12px;box-shadow:0 4px 14px rgba(0,0,0,.05);width:100%}
+.card h3{font-size:clamp(14px,4vw,17px);margin-bottom:10px}
 label{font-size:12px;font-weight:700;color:#334155;display:block;margin:10px 0 5px}
-input,textarea{width:100%;padding:12px 12px;border:2px solid #e2e8f0;border-radius:12px;font-size:15px;outline:none;background:#fff;max-width:100%}
-input:focus,textarea:focus{border-color:#06b6d4}
+input,select,textarea{width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:12px;font-size:16px;outline:none;background:#fff;max-width:100%}
+input:focus,select:focus,textarea:focus{border-color:#06b6d4}
 .btn{width:100%;padding:14px;border:0;border-radius:12px;background:#06b6d4;color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin-top:14px;box-shadow:0 8px 18px rgba(6,182,212,.3)}
-.btn:active{transform:scale(.98)}
-.btn:disabled{opacity:.6}
-.member{display:flex;gap:10px;align-items:center;padding:11px;border:1px solid #cffafe;background:#f8feff;border-radius:13px;margin-bottom:8px;width:100%}
-.member img{width:48px;height:48px;min-width:48px;border-radius:50%;object-fit:cover;background:#cffafe}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.6}
+.member{display:flex;gap:10px;align-items:flex-start;padding:11px;border:1px solid #cffafe;background:#f8feff;border-radius:13px;margin-bottom:8px;width:100%}
+.member img{width:48px;height:48px;min-width:48px;border-radius:50%;object-fit:cover}
 .member .av{width:48px;height:48px;min-width:48px;border-radius:50%;background:#cffafe;display:grid;place-items:center;font-size:20px}
-.member .info{flex:1;min-width:0}
-.member .info b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.member .info small{color:#64748b;font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.del{background:#fee2e2;color:#dc2626;border:0;padding:8px 11px;border-radius:999px;font-weight:700;font-size:12px;cursor:pointer;flex-shrink:0;white-space:nowrap}
+.member .info{flex:1;min-width:0}.member .info b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.member .info small{color:#64748b;font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
+.badge{font-size:10px;padding:2px 7px;border-radius:999px;font-weight:800;white-space:nowrap}.badge.on{background:#dcfce7;color:#15803d}.badge.off{background:#fee2e2;color:#dc2626}
+.actions{display:flex;flex-direction:column;gap:5px;flex-shrink:0}
+.del,.edit,.act{border:0;padding:8px 11px;border-radius:999px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap}
+.del{background:#fee2e2;color:#dc2626}.edit{background:#e0f2fe;color:#0369a1}.act{background:#dcfce7;color:#15803d}
 .empty{text-align:center;color:#94a3b8;padding:18px;font-size:13px;line-height:1.5}
-#msg{text-align:center;font-size:13px;margin-top:10px;font-weight:700;min-height:18px}
+#msg{text-align:center;font-size:13px;margin-top:10px;font-weight:700;min-height:18px;word-break:break-word}
 .preview{width:64px;height:64px;border-radius:50%;object-fit:cover;display:none;margin-top:8px;border:3px solid #cffafe}
 .bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;padding:9px 0 calc(9px + env(safe-area-inset-bottom));z-index:20}
 .bottom a{text-decoration:none;color:#64748b;font-size:11px;text-align:center;font-weight:700;display:flex;flex-direction:column;gap:1px;flex:1}
-.bottom a.active{color:#0891b2}
-.bottom span{font-size:20px;line-height:1}
-@media(min-width:768px){.wrap{padding:20px}.card{padding:22px}header{padding:14px 20px}header .l{font-size:19px}.stat{padding:18px}.stat b{font-size:20px}.card h3{font-size:17px}.member{padding:13px}}
-@media(max-width:380px){header{padding:10px 10px}header .l{font-size:15px}header .l small{max-width:130px;font-size:10px}.out{padding:7px 9px;font-size:12px}.wrap{padding:8px}.top{gap:8px}.stat{padding:10px;gap:8px}.stat .ic{width:36px;height:36px;min-width:36px;font-size:17px}.stat b{font-size:13px}.card{padding:13px;border-radius:16px}.member img,.member .av{width:42px;height:42px;min-width:42px}.del{padding:7px 9px;font-size:11px}.btn{padding:13px;font-size:14px}}
-@media(max-width:320px){.top{grid-template-columns:1fr}header .l small{display:none}}
-</style>
-</head>
-<body>
-<header>
-  <div class="l">💪 GYM Zanzibar<br><small id="gName">Kikundi</small></div>
-  <button class="out" onclick="logout()">Toka →</button>
-</header>
-<div class="wrap">
-  <div class="top">
-    <div class="stat"><div class="ic">👥</div><div class="txt"><small>Wanachama</small><b id="cnt">0</b></div></div>
-    <div class="stat"><div class="ic">✍️</div><div class="txt"><small>Katibu</small><b id="uName">-</b></div></div>
-  </div>
-  <div class="card">
-    <h3>➕ Sajili Mwanachama Mpya</h3>
-    <label>Jina Kamili</label>
-    <input id="fullName" placeholder="Mf: Fatma Ali">
-    <label>Tarehe ya Kuzaliwa</label>
-    <input id="dob" type="date">
-    <label>Anuani</label>
-    <input id="address" placeholder="Mf: Stone Town">
-    <label>Sababu ya Kujiunga</label>
-    <textarea id="reason" rows="2" placeholder="Mf: Mazoezi na akiba"></textarea>
-    <label>Picha (hiari)</label>
-    <input id="image" type="file" accept="image/*">
-    <img id="preview" class="preview" alt="">
-    <button class="btn" onclick="addMember(this)">Sajili Mwanachama →</button>
-    <div id="msg"></div>
-  </div>
-  <div class="card">
-    <h3>👥 Wanachama Wangu</h3>
-    <div id="list"><div class="empty">Inapakia...</div></div>
-  </div>
+.bottom a.active{color:#0891b2}.bottom span{font-size:20px;line-height:1}
+@media(min-width:768px){.wrap{padding:20px}header{padding:14px 20px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.form-grid .full{grid-column:1/-1}}
+@media(max-width:480px){
+  .member{flex-direction:column}.member .info{width:100%}.actions{flex-direction:row;flex-wrap:wrap;width:100%}.actions button{flex:1}
+  header{padding:10px}.out{padding:7px 10px;font-size:12px}.wrap{padding:8px}.top{gap:8px}.stat{padding:10px;gap:8px}.card{padding:13px;border-radius:16px}
+}
+@media(max-width:340px){.top{grid-template-columns:1fr}header .l small{display:none}.bottom a{font-size:10px}}
+</style></head>
+<body><header><div class="l">💪 GYM Zanzibar<br><small id="gName">Kikundi</small></div><button class="out" onclick="logout()">Toka →</button></header>
+<div class="wrap"><div class="top"><div class="stat"><div>👥</div><div><small>Wanachama</small><b id="cnt">0</b></div></div><div class="stat"><div>✍️</div><div><small>Katibu</small><b id="uName">-</b></div></div></div>
+<div class="card"><h3 id="formTitle">➕ Sajili Mwanachama Mpya</h3><div class="form-grid">
+<div><label>Jina Kamili *</label><input id="fullName" placeholder="Mf: Fatma Ali"></div>
+<div><label>Namba ya Simu *</label><input id="phone" placeholder="0712345678" inputmode="numeric"></div>
+<div><label>Password ya Mwanachama</label><input id="pass" type="password" placeholder="Atatumia kuingia"></div>
+<div><label>Tarehe ya Kuzaliwa</label><input id="dob" type="date"></div>
+<div><label>Anuani</label><input id="address" placeholder="Mf: Stone Town"></div>
+<div><label>Kwanini Unafanya Mazoezi? *</label><select id="reason"><option value="">-- Chagua Sababu --</option><option value="Kupunguza Uzito">Kupunguza Uzito</option><option value="Kujenga Mwili / Misuli">Kujenga Mwili / Misuli</option><option value="Afya na Kinga">Afya na Kinga</option><option value="Kujenga Uwezo / Nguvu">Kujenga Uwezo / Nguvu</option><option value="Kujiburudisha">Kujiburudisha</option><option value="Kupunguza Msongo">Kupunguza Msongo</option><option value="Kujifunza Mazoezi">Kujifunza Mazoezi</option><option value="Nyingine">Nyingine</option></select></div>
+<div class="full"><label>Picha</label><input id="image" type="file" accept="image/*"><img id="preview" class="preview"></div>
 </div>
-<div class="bottom">
-  <a href="katibu.html" class="active"><span>👥</span>Wanachama</a>
-  <a href="login.html"><span>🔄</span>Badili Akaunti</a>
-  <a href="#" onclick="logout()"><span>🚪</span>Toka</a>
-</div>
+<button class="btn" id="saveBtn" onclick="saveMember(this)">Sajili Mwanachama →</button><button class="btn" id="cancelEdit" onclick="cancelEdit()" style="display:none;background:#94a3b8">Ghairi Kuhariri</button><div id="msg"></div></div>
+<div class="card"><h3>👥 Wanachama Wangu</h3><div id="list"><div class="empty">Inapakia...</div></div></div></div>
+<div class="bottom"><a href="katibu.html" class="active"><span>👥</span>Wanachama</a><a href="login.html"><span>🔄</span>Badili Akaunti</a><a href="#" onclick="logout()"><span>🚪</span>Toka</a></div>
 <script>
-const API = 'https://gymzanzibar-3.onrender.com';
-const token = localStorage.getItem('token');
-const user = JSON.parse(localStorage.getItem('user') || '{}');
-if(!token) location.href='login.html';
-document.getElementById('gName').textContent = user.groupName || 'Kikundi';
-document.getElementById('uName').textContent = user.fullName || '-';
-function logout(){ localStorage.clear(); location.href='login.html'; }
-let img='';
-document.getElementById('image').addEventListener('change', e=>{
-  const f=e.target.files[0]; if(!f) return;
-  const r=new FileReader();
-  r.onload=()=>{ img=r.result; const p=document.getElementById('preview'); p.src=img; p.style.display='block'; };
-  r.readAsDataURL(f);
-});
-async function load(){
-  try{
-    const r=await fetch(API+'/api/members',{headers:{Authorization:'Bearer '+token}});
-    if(r.status===401||r.status===403){ logout(); return; }
-    const d=await r.json();
-    document.getElementById('cnt').textContent=d.length;
-    document.getElementById('list').innerHTML = d.length ? d.map(m=>`<div class="member">${m.image?`<img src="${m.image}">`:`<div class="av">👤</div>`}<div class="info"><b>${m.fullName}</b><small>${m.dob||''} • ${m.address||''}</small><small>${m.reason||''}</small></div><button class="del" onclick="del(${m.id})">Futa</button></div>`).join('') : '<div class="empty">Hakuna mwanachama bado.<br>Sajili wa kwanza hapo juu 👆</div>';
-  }catch(e){
-    document.getElementById('list').innerHTML='<div class="empty">Imeshindwa kupakia. Angalia mtandao.</div>';
-  }
-}
-async function addMember(btn){
-  const fn=document.getElementById('fullName').value.trim();
-  if(!fn){ document.getElementById('msg').textContent='⚠️ Jaza jina kamili'; document.getElementById('msg').style.color='#dc2626'; return; }
-  btn.disabled=true; btn.textContent='Inasajili...';
-  const b={fullName:fn, dob:document.getElementById('dob').value, address:document.getElementById('address').value, reason:document.getElementById('reason').value, image:img};
-  const r=await fetch(API+'/api/members',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(b)});
-  if(r.ok){
-    document.getElementById('msg').textContent='✅ Amesajiliwa!';
-    document.getElementById('msg').style.color='#059669';
-    document.getElementById('fullName').value=''; document.getElementById('address').value=''; document.getElementById('reason').value=''; document.getElementById('image').value=''; document.getElementById('preview').style.display='none'; img='';
-    load();
-  }else{
-    document.getElementById('msg').textContent='❌ Imeshindwa';
-    document.getElementById('msg').style.color='#dc2626';
-  }
-  btn.disabled=false; btn.textContent='Sajili Mwanachama →';
-}
-async function del(id){
-  if(!confirm('Futa mwanachama huyu?')) return;
-  await fetch(API+'/api/members/'+id,{method:'DELETE',headers:{Authorization:'Bearer '+token}});
-  load();
-}
+const API='https://gymzanzibar-3.onrender.com';const token=localStorage.getItem('token');const user=JSON.parse(localStorage.getItem('user')||'{}');
+if(!token) location.href='login.html'; if(!['KATIBU','NAIBU_KATIBU','ADMIN'].includes(user.role)){alert('Huu ukurasa ni wa Katibu tu');location.href='login.html';}
+document.getElementById('gName').textContent=user.groupName||'Kikundi';document.getElementById('uName').textContent=user.fullName||'-';
+function logout(){localStorage.clear();location.href='login.html';}let img='',editId=null;
+document.getElementById('image').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{img=r.result;const p=document.getElementById('preview');p.src=img;p.style.display='block';};r.readAsDataURL(f);});
+function cancelEdit(){editId=null;document.getElementById('formTitle').textContent='➕ Sajili Mwanachama Mpya';document.getElementById('saveBtn').textContent='Sajili Mwanachama →';document.getElementById('cancelEdit').style.display='none';['fullName','phone','pass','dob','address'].forEach(id=>document.getElementById(id).value='');document.getElementById('reason').value='';img='';document.getElementById('preview').style.display='none';}
+async function load(){try{const r=await fetch(API+'/api/members',{headers:{Authorization:'Bearer '+token}});if(r.status===401||r.status===403){logout();return;}const d=await r.json();document.getElementById('cnt').textContent=d.length;document.getElementById('list').innerHTML=d.length?d.map(m=>`<div class="member">${m.image?`<img src="${m.image}">`:`<div class="av">👤</div>`}<div class="info"><b>${m.fullName}</b><small>${m.dob||''} • ${m.address||''} • ${m.phone||''}</small><small>🎯 ${m.reason||'-'} • ${m.role||'MWANACHAMA'}</small><small><span class="badge ${m.active?'on':'off'}">${m.active?'✅ ACTIVE':'⏳ INASUBIRI'}</span></small></div><div class="actions"><button class="edit" onclick="startEdit(${m.id})">Hariri</button><button class="act" onclick="toggleActive(${m.id},${!m.active})">${m.active?'Zima':'Washa'}</button><button class="del" onclick="del(${m.id})">Futa</button></div></div>`).join(''):'<div class="empty">Hakuna mwanachama bado.</div>';window._members=d;}catch(e){document.getElementById('list').innerHTML='<div class="empty">Imeshindwa kupakia.</div>';}}
+function startEdit(id){const m=window._members.find(x=>x.id===id);if(!m)return;editId=id;document.getElementById('formTitle').textContent='✏️ Hariri: '+m.fullName;document.getElementById('fullName').value=m.fullName||'';document.getElementById('phone').value=m.phone||'';document.getElementById('dob').value=m.dob||'';document.getElementById('address').value=m.address||'';document.getElementById('reason').value=m.reason||'';document.getElementById('saveBtn').textContent='Hifadhi Mabadiliko →';document.getElementById('cancelEdit').style.display='block';window.scrollTo({top:0,behavior:'smooth'});}
+async function saveMember(btn){const fn=document.getElementById('fullName').value.trim();const ph=document.getElementById('phone').value.trim();const rs=document.getElementById('reason').value;if(!fn||!ph||!rs){document.getElementById('msg').textContent='⚠️ Jaza Jina, Simu na Sababu ya Mazoezi';document.getElementById('msg').style.color='#dc2626';return;}btn.disabled=true;btn.textContent='Inahifadhi...';const b={fullName:fn,phone:ph,password:document.getElementById('pass').value,dob:document.getElementById('dob').value,address:document.getElementById('address').value,reason:rs,role:'MWANACHAMA',image:img};const url=editId?API+'/api/members/'+editId:API+'/api/members';const r=await fetch(url,{method:editId?'PUT':'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(b)});const txt=await r.text();if(r.ok){document.getElementById('msg').textContent=editId?'✅ Imehaririwa!':'✅ Amesajiliwa! Mwashe ACTIVE hapo chini';document.getElementById('msg').style.color='#059669';cancelEdit();load();}else{document.getElementById('msg').textContent='❌ '+txt.substring(0,150);document.getElementById('msg').style.color='#dc2626';}btn.disabled=false;btn.textContent='Sajili Mwanachama →';}
+async function toggleActive(id,val){await fetch(API+'/api/members/'+id+'/active',{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({active:val})});load();}
+async function del(id){if(!confirm('Futa mwanachama huyu?'))return;await fetch(API+'/api/members/'+id,{method:'DELETE',headers:{Authorization:'Bearer '+token}});load();}
 load();
-</script>
-</body>
-</html>
+</script></body></html>
