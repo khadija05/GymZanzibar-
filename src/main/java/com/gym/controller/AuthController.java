@@ -21,25 +21,36 @@ public class AuthController {
   }
 
   @GetMapping("/ping")
-  public Map<String, String> ping() { return Map.of("status", "OK"); }
+  public Map<String, String> ping() {
+    return Map.of("status", "OK");
+  }
 
   @PostMapping("/register")
   public ResponseEntity<?> register(@RequestBody User body) {
     try {
       if (body.getPhone() == null || body.getPhone().isBlank())
         return ResponseEntity.badRequest().body(Map.of("error", "Weka simu"));
+
       if (repo.findByPhone(body.getPhone()).isPresent())
         return ResponseEntity.badRequest().body(Map.of("error", "Simu hii tayari imesajiliwa"));
-      if (body.getRole() == null || body.getRole().isBlank()) body.setRole("MWANACHAMA");
+
+      if (body.getRole() == null || body.getRole().isBlank())
+        body.setRole("MWANACHAMA");
+
       if (body.getGroupName() == null) body.setGroupName("");
       if (body.getFullName() == null) body.setFullName("");
+
       if (body.getPassword() == null || body.getPassword().isBlank())
         return ResponseEntity.badRequest().body(Map.of("error", "Weka password"));
+
       body.setPassword(enc.encode(body.getPassword()));
-      if ("ADMIN".equals(body.getRole())) body.setActive(true);
-      else body.setActive(false);
+
+      // ADMIN anajiwasha mwenyewe, wengine wanasubiri kuweka ACTIVE
+      if ("ADMIN".equals(body.getRole())) body.setActive(Boolean.TRUE);
+      else body.setActive(Boolean.FALSE);
+
       User saved = repo.save(body);
-      return ResponseEntity.ok(Map.of("message", "Umejisajili!", "id", saved.getId()));
+      return ResponseEntity.ok(Map.of("message", "Umejisajili! Subiri Admin / Katibu akuweke ACTIVE ndio uingie.", "id", saved.getId()));
     } catch (Exception e) {
       e.printStackTrace();
       return ResponseEntity.status(500).body(Map.of("error", "Register error: " + e.getMessage()));
@@ -51,25 +62,32 @@ public class AuthController {
     try {
       String phone = b.get("phone");
       String pass = b.get("password");
-      if (phone == null || pass == null)
+
+      if (phone == null || phone.isBlank() || pass == null || pass.isBlank())
         return ResponseEntity.badRequest().body(Map.of("error", "Weka simu na password"));
 
       User u = repo.findByPhone(phone).orElse(null);
-      if (u == null) return ResponseEntity.badRequest().body(Map.of("error", "Simu haipo. Jisajili kwanza."));
-      if (!u.isActive()) return ResponseEntity.status(403).body(Map.of("error", "Akaunti yako bado haija-thibitishwa. Msubiri Admin / Katibu akuweke ACTIVE."));
+      if (u == null)
+        return ResponseEntity.badRequest().body(Map.of("error", "Simu haipo. Jisajili kwanza."));
+
+      if (!u.isActive())
+        return ResponseEntity.status(403).body(Map.of("error", "Akaunti yako bado haija-thibitishwa. Msubiri Admin / Katibu akuweke ACTIVE."));
+
       if (u.getPassword() == null || !enc.matches(pass, u.getPassword()))
         return ResponseEntity.badRequest().body(Map.of("error", "Password si sahihi"));
 
       String group = u.getGroupName() == null ? "" : u.getGroupName();
       String name = u.getFullName() == null ? "" : u.getFullName();
-      String token = jwt.generate(u.getPhone(), group, u.getRole(), u.getId(), name);
+      String role = u.getRole() == null ? "" : u.getRole();
+
+      String token = jwt.generate(u.getPhone(), group, role, u.getId(), name);
 
       Map<String, Object> user = Map.of(
         "id", u.getId(),
         "fullName", name,
         "phone", u.getPhone(),
         "groupName", group,
-        "role", u.getRole() == null ? "" : u.getRole(),
+        "role", role,
         "active", u.isActive()
       );
       return ResponseEntity.ok(Map.of("token", token, "user", user));
