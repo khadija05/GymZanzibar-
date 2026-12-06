@@ -18,7 +18,7 @@ public class User {
   private String role;
 
   @Column(name = "is_active")
-  private boolean active = false;
+  private Boolean active = false;
 
   public Long getId(){return id;} public void setId(Long id){this.id=id;}
   public String getFullName(){return fullName;} public void setFullName(String v){fullName=v;}
@@ -26,5 +26,10 @@ public class User {
   public String getPassword(){return password;} public void setPassword(String v){password=v;}
   public String getGroupName(){return groupName;} public void setGroupName(String v){groupName=v;}
   public String getRole(){return role;} public void setRole(String v){role=v;}
-  public boolean isActive(){return active;} public void setActive(boolean v){active=v;}
+
+  // Hapa ndipo fix ilipo: kama DB imerudisha NULL, rudisha false badala ya kuvunjika
+  public boolean isActive(){ return active != null && active; }
+  public Boolean getActive(){ return active != null && active; }
+  public void setActive(Boolean v){ active = v; }
+  public void setActive(boolean v){ active = v; }
 }
