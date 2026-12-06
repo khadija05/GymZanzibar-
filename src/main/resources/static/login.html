@@ -1,109 +1,40 @@
-<!DOCTYPE html>
-<html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ingia - GYM Zanzibar</title>
+<!DOCTYPE html><html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ingia - GYM Zanzibar</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{min-height:100vh;background:linear-gradient(160deg,#06b6d4,#0e7490 60%,#164e63);display:flex;align-items:center;justify-content:center;padding:16px}
-.box{background:#fff;width:100%;max-width:420px;border-radius:24px;padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
-.logo{text-align:center;font-size:26px;font-weight:900;color:#0891b2}.logo span{color:#06b6d4}
-.sub{text-align:center;color:#64748b;font-size:13px;margin:6px 0 14px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+body{min-height:100vh;min-height:100dvh;background:linear-gradient(160deg,#06b6d4,#0e7490 60%,#164e63);display:flex;align-items:center;justify-content:center;padding:12px}
+.box{background:#fff;width:100%;max-width:440px;border-radius:22px;padding:clamp(18px,5vw,28px);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.logo{text-align:center;font-size:clamp(22px,6vw,26px);font-weight:900;color:#0891b2}.logo span{color:#06b6d4}
+.sub{text-align:center;color:#64748b;font-size:clamp(12px,3.5vw,13px);margin:6px 0 14px;line-height:1.4}
 .wake{background:#ecfeff;border:1px solid #cffafe;border-radius:14px;padding:12px;text-align:center;margin-bottom:14px}
-.wake small{color:#0e7490;font-size:12px;line-height:1.4;display:block}
-.wake b{color:#0891b2;font-size:13px}
-.wake button{margin-top:8px;background:#06b6d4;color:#fff;border:0;padding:9px 18px;border-radius:999px;font-weight:800;cursor:pointer;font-size:13px}
-.wake button:disabled{opacity:.6}
+.wake small{color:#0e7490;font-size:12px;line-height:1.5;display:block}.wake b{color:#0891b2;font-size:13px}
+.wake button{margin-top:8px;background:#06b6d4;color:#fff;border:0;padding:10px 18px;border-radius:999px;font-weight:800;cursor:pointer;font-size:13px;max-width:100%}
 .tabs{display:flex;background:#ecfeff;border-radius:999px;padding:4px;margin-bottom:18px}
-.tabs button{flex:1;border:0;padding:11px;border-radius:999px;font-weight:800;cursor:pointer;background:transparent;color:#0e7490}
+.tabs button{flex:1;border:0;padding:11px 6px;border-radius:999px;font-weight:800;cursor:pointer;background:transparent;color:#0e7490;font-size:14px}
 .tabs button.active{background:#06b6d4;color:#fff}
 label{font-size:13px;font-weight:700;color:#334155;display:block;margin:12px 0 5px}
-input,select{width:100%;padding:13px 14px;border:2px solid #e2e8f0;border-radius:14px;font-size:15px;outline:none}
+input,select{width:100%;padding:13px 14px;border:2px solid #e2e8f0;border-radius:14px;font-size:16px;outline:none}
 input:focus,select:focus{border-color:#06b6d4}
 button.main{width:100%;margin-top:18px;padding:14px;border:0;border-radius:14px;background:#06b6d4;color:#fff;font-weight:800;font-size:16px;cursor:pointer}
 button.main:disabled{opacity:.6}
 .back{display:block;text-align:center;margin-top:14px;color:#0891b2;text-decoration:none;font-size:14px;font-weight:600}
-#msg{text-align:center;font-size:14px;margin-top:12px;min-height:20px;line-height:1.5}
+#msg{text-align:center;font-size:14px;margin-top:12px;min-height:20px;line-height:1.5;word-break:break-word}
 .hidden{display:none}
+@media(max-width:360px){body{padding:8px}.box{padding:16px 14px;border-radius:18px}.tabs button{font-size:13px;padding:10px 4px}}
 </style></head>
-<body>
-<div class="box">
-<div class="logo">💪 GYM <span>ZANZIBAR</span></div><p class="sub">Karibu tena — Ingia au jisajili kuendelea</p>
-<div class="wake">
-<small id="wakeText">🔄 Backend status: <b id="wakeStatus">Inaangaliwa...</b><br>Render ya bure inalala baada ya dakika 15. Kama ni mara ya kwanza leo, bonyeza hapa kuamsha.</small>
-<button id="wakeBtn" onclick="wakeBackend()">Amsha Backend ☕</button>
-</div>
+<body><div class="box"><div class="logo">💪 GYM <span>ZANZIBAR</span></div><p class="sub">Karibu tena — Ingia au jisajili kuendelea</p>
+<div class="wake"><small>🔄 Backend status: <b id="wakeStatus">Inaangaliwa...</b><br>Render ya bure inalala baada ya dakika 15.</small><button id="wakeBtn" onclick="wakeBackend()">Amsha Backend ☕</button></div>
 <div class="tabs"><button id="tLogin" class="active" onclick="show('login')">Ingia</button><button id="tReg" onclick="show('reg')">Jisajili</button></div>
-<div id="loginForm">
-<label>Namba ya Simu</label><input id="lPhone" placeholder="0712345678" inputmode="numeric">
-<label>Password</label><input id="lPass" type="password" placeholder="••••••••">
-<button class="main" onclick="doLogin(this)">Ingia →</button>
-</div>
-<div id="regForm" class="hidden">
-<label>Jina Kamili</label><input id="rName" placeholder="Mf: Khadija Ali">
-<label>Namba ya Simu</label><input id="rPhone" placeholder="0712345678" inputmode="numeric">
-<label>Jina la Kikundi</label><input id="rGroup" placeholder="Mf: GYM STONE TOWN">
-<label>Wajibu Wako</label><select id="rRole"><option value="KATIBU">Katibu</option><option value="MUHASIBU">Muhasibu</option></select>
-<label>Password</label><input id="rPass" type="password" placeholder="Chagua password">
-<button class="main" onclick="doReg(this)">Jisajili Bure →</button>
-</div>
-<div id="msg"></div><a class="back" href="index.html">← Rudi Nyumbani</a>
-</div>
+<div id="loginForm"><label>Namba ya Simu</label><input id="lPhone" placeholder="0712345678" inputmode="numeric"><label>Password</label><input id="lPass" type="password" placeholder="••••••••"><button class="main" onclick="doLogin(this)">Ingia →</button></div>
+<div id="regForm" class="hidden"><label>Jina Kamili</label><input id="rName" placeholder="Mf: Khadija Ali"><label>Namba ya Simu</label><input id="rPhone" placeholder="0712345678" inputmode="numeric"><label>Jina la Kikundi</label><input id="rGroup" placeholder="Mf: Kwezi"><label>Wajibu Wako</label><select id="rRole"><option value="KATIBU">Katibu</option><option value="NAIBU_KATIBU">Naibu Katibu</option><option value="MUHASIBU">Muhasibu</option><option value="NAIBU_MUHASIBU">Naibu Muhasibu</option><option value="MWANACHAMA">Mwanachama</option><option value="ADMIN">Admin</option></select><label>Password</label><input id="rPass" type="password" placeholder="Chagua password"><button class="main" onclick="doReg(this)">Jisajili Bure →</button></div>
+<div id="msg"></div><a class="back" href="index.html">← Rudi Nyumbani</a></div>
 <script>
-const API = 'https://gymzanzibar-3.onrender.com';
+const API='https://gymzanzibar-3.onrender.com';
 function show(t){document.getElementById('loginForm').classList.toggle('hidden',t!=='login');document.getElementById('regForm').classList.toggle('hidden',t!=='reg');document.getElementById('tLogin').classList.toggle('active',t==='login');document.getElementById('tReg').classList.toggle('active',t==='reg');document.getElementById('msg').textContent='';}
 function msg(t,c){const m=document.getElementById('msg');m.textContent=t;m.style.color=c||'#dc2626'}
 function setWake(t,c){document.getElementById('wakeStatus').textContent=t;document.getElementById('wakeStatus').style.color=c||'#0891b2'}
-async function wakeBackend(){
-  const btn=document.getElementById('wakeBtn'); btn.disabled=true; btn.textContent='Inaamka... subiri sek 50';
-  setWake('Inaamka... subiri','#f59e0b');
-  for(let i=1;i<=10;i++){
-    try{
-      const r=await fetch(API+'/api/auth/ping',{cache:'no-store'});
-      if(r.ok){ setWake('✅ Iko LIVE - Sasa unaweza Ingia / Jisajili','#059669'); btn.textContent='✅ Iko Live!'; btn.disabled=false; return true; }
-    }catch(e){}
-    setWake('Inaamka... jaribio '+i+'/10','#f59e0b');
-    await new Promise(res=>setTimeout(res,6000));
-  }
-  setWake('❌ Bado haijaamka. Angalia Render → Logs','#dc2626');
-  btn.textContent='Jaribu Tena'; btn.disabled=false; return false;
-}
+async function wakeBackend(){const btn=document.getElementById('wakeBtn');btn.disabled=true;btn.textContent='Inaamka... subiri sek 50';setWake('Inaamka... subiri','#f59e0b');for(let i=1;i<=10;i++){try{const r=await fetch(API+'/api/auth/ping',{cache:'no-store'});if(r.ok){setWake('✅ Iko LIVE','#059669');btn.textContent='✅ Iko Live!';btn.disabled=false;setTimeout(()=>{document.querySelector('.wake').style.display='none';},2000);return true;}}catch(e){}setWake('Inaamka... jaribio '+i+'/10','#f59e0b');await new Promise(res=>setTimeout(res,6000));}setWake('❌ Bado haijaamka','#dc2626');btn.textContent='Jaribu Tena';btn.disabled=false;return false;}
 wakeBackend();
-async function fetchWithTimeout(url,opts,timeoutMs){
-  const ctrl=new AbortController(); const t=setTimeout(()=>ctrl.abort(),timeoutMs||70000);
-  try{ const r=await fetch(url,{...opts,signal:ctrl.signal}); clearTimeout(t); return r; }catch(e){ clearTimeout(t); throw e; }
-}
-async function readJson(res){const text=await res.text();if(!text||!text.trim()) throw new Error('Backend haijajibu chochote. Bonyeza "Amsha Backend" kwanza, subiri iseme Iko LIVE, halafu jaribu tena.');try{return JSON.parse(text)}catch(e){throw new Error('Backend imerudisha si JSON: '+text.substring(0,100))}}
-async function doLogin(btn){
-  const phone=document.getElementById('lPhone').value.trim(); const pass=document.getElementById('lPass').value;
-  if(!phone||!pass){msg('Weka simu na password');return}
-  btn.disabled=true; btn.textContent='Inaingia... subiri';
-  msg('Inaingia... usifunge ukurasa','#0e7490');
-  try{
-    const r=await fetchWithTimeout(API+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone,password:pass})},70000);
-    const d=await readJson(r);
-    if(!r.ok) throw new Error(d.error||('Login imeshindwa - '+r.status));
-    localStorage.setItem('token',d.token); localStorage.setItem('user',JSON.stringify(d.user));
-    msg('Hongera! Inakupeleka...','#059669');
-    setTimeout(()=>{location.href=d.user.role==='MUHASIBU'?'muhasibu.html':'katibu.html'},500);
-  }catch(e){
-    if(e.name==='AbortError') msg('❌ Backend inachukua muda mrefu kuamka. Bonyeza "Amsha Backend" hapo juu, subiri iseme Iko LIVE, halafu jaribu tena.');
-    else msg('❌ '+e.message);
-  }
-  btn.disabled=false; btn.textContent='Ingia →';
-}
-async function doReg(btn){
-  const body={fullName:document.getElementById('rName').value.trim(),phone:document.getElementById('rPhone').value.trim(),groupName:document.getElementById('rGroup').value.trim(),role:document.getElementById('rRole').value,password:document.getElementById('rPass').value};
-  if(!body.fullName||!body.phone||!body.groupName||!body.password){msg('Jaza sehemu zote');return}
-  btn.disabled=true; btn.textContent='Inasajili... subiri';
-  msg('Inasajili... usifunge ukurasa','#0e7490');
-  try{
-    const r=await fetchWithTimeout(API+'/api/auth/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)},70000);
-    const d=await readJson(r);
-    if(!r.ok) throw new Error(d.error||('Kusajili kumeshindwa - '+r.status));
-    msg('✅ Umejisajili! Sasa ingia.','#059669'); show('login'); document.getElementById('lPhone').value=body.phone;
-  }catch(e){
-    if(e.name==='AbortError') msg('❌ Backend inachukua muda mrefu kuamka. Bonyeza "Amsha Backend" hapo juu, subiri iseme Iko LIVE, halafu jaribu tena.');
-    else msg('❌ '+e.message);
-  }
-  btn.disabled=false; btn.textContent='Jisajili Bure →';
-}
+async function readJson(res){const text=await res.text();if(!text||!text.trim()) throw new Error('Backend haijajibu. Bonyeza Amsha Backend kwanza.');try{return JSON.parse(text)}catch(e){throw new Error('Backend imerudisha si JSON: '+text.substring(0,100))}}
+async function doLogin(btn){const phone=document.getElementById('lPhone').value.trim();const pass=document.getElementById('lPass').value;if(!phone||!pass){msg('Weka simu na password');return}btn.disabled=true;btn.textContent='Inaingia... subiri';msg('Inaingia... usifunge ukurasa','#0e7490');try{const r=await fetch(API+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone,password:pass})});const d=await readJson(r);if(!r.ok) throw new Error(d.error||('Login imeshindwa - '+r.status));localStorage.setItem('token',d.token);localStorage.setItem('user',JSON.stringify(d.user));msg('Hongera! Inakupeleka...','#059669');setTimeout(()=>{const role=d.user.role;if(role==='MUHASIBU'||role==='NAIBU_MUHASIBU') location.href='muhasibu.html';else if(role==='ADMIN') location.href='admin.html';else if(role==='MWANACHAMA') location.href='mwanachama.html';else location.href='katibu.html';},500);}catch(e){msg('❌ '+e.message);}btn.disabled=false;btn.textContent='Ingia →';}
+async function doReg(btn){const body={fullName:document.getElementById('rName').value.trim(),phone:document.getElementById('rPhone').value.trim(),groupName:document.getElementById('rGroup').value.trim(),role:document.getElementById('rRole').value,password:document.getElementById('rPass').value};if(!body.fullName||!body.phone||!body.groupName||!body.password){msg('Jaza sehemu zote');return}btn.disabled=true;btn.textContent='Inasajili... subiri';msg('Inasajili... usifunge ukurasa','#0e7490');try{const r=await fetch(API+'/api/auth/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await readJson(r);if(!r.ok) throw new Error(d.error||('Kusajili kumeshindwa - '+r.status));msg('✅ Umejisajili! Subiri Admin / Katibu akuweke ACTIVE ndio uingie.','#059669');show('login');document.getElementById('lPhone').value=body.phone;}catch(e){msg('❌ '+e.message);}btn.disabled=false;btn.textContent='Jisajili Bure →';}
 </script></body></html>
