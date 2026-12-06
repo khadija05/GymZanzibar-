@@ -1,78 +1,95 @@
 package com.gym.controller;
+
+import com.gym.model.Contribution;
 import com.gym.model.ContributionType;
 import com.gym.model.Member;
-import com.gym.model.MemberContribution;
+import com.gym.repository.ContributionRepository;
 import com.gym.repository.ContributionTypeRepository;
-import com.gym.repository.MemberContributionRepository;
 import com.gym.repository.MemberRepository;
-import com.gym.security.JwtUtil;
-import org.springframework.beans.factory.annotation.Autowired;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import jakarta.servlet.http.HttpServletRequest;
-import java.util.List;
-import java.util.Map;
+import java.time.LocalDate;
+import java.util.*;
+
 @RestController
 @RequestMapping("/api/contributions")
 public class ContributionController {
-  @Autowired private ContributionTypeRepository types;
-  @Autowired private MemberContributionRepository contribs;
-  @Autowired private MemberRepository members;
-  @Autowired private JwtUtil jwt;
-  private String group(HttpServletRequest req){
-    return jwt.getGroupName(req.getHeader("Authorization").substring(7));
+
+  private final ContributionRepository cRepo;
+  private final ContributionTypeRepository tRepo;
+  private final MemberRepository mRepo;
+
+  public ContributionController(ContributionRepository c, ContributionTypeRepository t, MemberRepository m) {
+    this.cRepo = c; this.tRepo = t; this.mRepo = m;
   }
-  private String phone(HttpServletRequest req){
-    return jwt.getPhone(req.getHeader("Authorization").substring(7));
+
+  private String group(HttpServletRequest req) {
+    Object v = req.getAttribute("groupName");
+    return v == null ? "" : v.toString();
   }
-  @PostMapping("/types")
-  public ResponseEntity<?> addType(@RequestBody Map<String,String> b, HttpServletRequest req){
-    ContributionType t = new ContributionType();
-    t.setName(b.get("name"));
-    t.setAmount(Double.parseDouble(b.get("amount")));
-    t.setTimesPerYear(Integer.parseInt(b.get("timesPerYear")));
-    t.setGroupName(group(req));
-    types.save(t);
-    return ResponseEntity.ok(Map.of("message","Aina ya mchango imesajiliwa"));
-  }
+
   @GetMapping("/types")
-  public List<ContributionType> listTypes(HttpServletRequest req){
-    return types.findByGroupName(group(req));
+  public List<ContributionType> types(HttpServletRequest req) { return tRepo.findByGroupName(group(req)); }
+
+  @PostMapping("/types")
+  public ContributionType createType(@RequestBody ContributionType t, HttpServletRequest req) {
+    t.setGroupName(group(req));
+    return tRepo.save(t);
   }
+
+  @PutMapping("/types/{id}")
+  public ResponseEntity<?> updateType(@PathVariable Long id, @RequestBody ContributionType b) {
+    ContributionType t = tRepo.findById(id).orElse(null);
+    if (t == null) return ResponseEntity.notFound().build();
+    t.setName(b.getName()); t.setAmount(b.getAmount()); t.setTimesPerYear(b.getTimesPerYear());
+    return ResponseEntity.ok(tRepo.save(t));
+  }
+
   @DeleteMapping("/types/{id}")
-  public Map<String,String> delType(@PathVariable Long id){
-    types.deleteById(id);
-    return Map.of("message","Imefutwa");
+  public ResponseEntity<?> delType(@PathVariable Long id) {
+    tRepo.deleteById(id);
+    return ResponseEntity.ok(Map.of("ok", true));
   }
-  @PostMapping
-  public ResponseEntity<?> add(@RequestBody Map<String,String> b, HttpServletRequest req){
-    Long memberId = Long.parseLong(b.get("memberId"));
-    Long typeId = Long.parseLong(b.get("contributionTypeId"));
-    Member m = members.findById(memberId).orElseThrow();
-    ContributionType t = types.findById(typeId).orElseThrow();
-    MemberContribution c = new MemberContribution();
-    c.setMemberId(memberId);
-    c.setMemberName(m.getFullName());
-    c.setContributionTypeId(typeId);
-    c.setContributionTypeName(t.getName());
-    c.setAmountPaid(Double.parseDouble(b.get("amountPaid")));
-    c.setGroupName(group(req));
-    c.setMuhasibuPhone(phone(req));
-    contribs.save(c);
-    return ResponseEntity.ok(Map.of("message","Mchango umesajiliwa"));
-  }
+
   @GetMapping
-  public List<MemberContribution> list(HttpServletRequest req){
-    return contribs.findByGroupName(group(req));
-  }
-  @GetMapping("/member/{memberId}")
-  public List<MemberContribution> byMember(@PathVariable Long memberId){
-    return contribs.findByMemberId(memberId);
-  }
+  public List<Contribution> list(HttpServletRequest req) { return cRepo.findByGroupName(group(req)); }
+
   @GetMapping("/total")
-  public Map<String,Object> total(HttpServletRequest req){
-    List<MemberContribution> all = contribs.findByGroupName(group(req));
-    double sum = all.stream().mapToDouble(x -> x.getAmountPaid()==null?0:x.getAmountPaid()).sum();
-    return Map.of("total", sum, "count", all.size());
+  public Map<String, Double> total(HttpServletRequest req) {
+    double sum = cRepo.findByGroupName(group(req)).stream()
+      .mapToDouble(c -> c.getAmountPaid() == null ? 0 : c.getAmountPaid()).sum();
+    return Map.of("total", sum);
+  }
+
+  @PostMapping
+  public ResponseEntity<?> create(@RequestBody Contribution c, HttpServletRequest req) {
+    Member m = mRepo.findById(c.getMemberId()).orElse(null);
+    if (m == null) return ResponseEntity.badRequest().body(Map.of("error", "Mwanachama hapatikani"));
+    ContributionType t = tRepo.findById(c.getContributionTypeId()).orElse(null);
+    if (t == null) return ResponseEntity.badRequest().body(Map.of("error", "Aina hapatikani"));
+    c.setMemberName(m.getFullName());
+    c.setContributionTypeName(t.getName());
+    c.setGroupName(group(req));
+    c.setDatePaid(LocalDate.now().toString());
+    return ResponseEntity.ok(cRepo.save(c));
+  }
+
+  @PutMapping("/{id}")
+  public ResponseEntity<?> update(@PathVariable Long id, @RequestBody Contribution b) {
+    Contribution c = cRepo.findById(id).orElse(null);
+    if (c == null) return ResponseEntity.notFound().build();
+    Member m = mRepo.findById(b.getMemberId()).orElse(null);
+    ContributionType t = tRepo.findById(b.getContributionTypeId()).orElse(null);
+    if (m != null) { c.setMemberId(m.getId()); c.setMemberName(m.getFullName()); }
+    if (t != null) { c.setContributionTypeId(t.getId()); c.setContributionTypeName(t.getName()); }
+    c.setAmountPaid(b.getAmountPaid());
+    return ResponseEntity.ok(cRepo.save(c));
+  }
+
+  @DeleteMapping("/{id}")
+  public ResponseEntity<?> del(@PathVariable Long id) {
+    cRepo.deleteById(id);
+    return ResponseEntity.ok(Map.of("ok", true));
   }
 }
