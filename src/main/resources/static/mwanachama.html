@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mwanachama - GYM Zanzibar</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:#f0fdff;padding:12px;padding-bottom:calc(70px + env(safe-area-inset-bottom));overflow-x:hidden}
+header{background:linear-gradient(135deg,#06b6d4,#0891b2);color:#fff;padding:14px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header b{font-size:clamp(15px,4.5vw,18px)}header small{font-weight:600;opacity:.9}
+.wrap{max-width:960px;margin:0 auto;width:100%}
+.card{background:#fff;padding:clamp(14px,4vw,20px);border-radius:16px;margin-top:12px;width:100%}
+.card h3{font-size:clamp(14px,4vw,17px)}
+.row{display:flex;gap:10px;padding:11px;border:1px solid #e2e8f0;border-radius:12px;margin-bottom:8px;flex-wrap:wrap;align-items:center}
+.info{flex:1;min-width:140px}.info b{display:block;font-size:14px}.info small{color:#64748b}
+.amt{font-weight:900;color:#059669;white-space:nowrap}
+button{border:0;padding:9px 14px;border-radius:999px;font-weight:800;cursor:pointer;background:#fff;color:#0891b2}
+@media(max-width:480px){body{padding:8px}.row{flex-direction:column;align-items:flex-start}}
+</style></head>
+<body><div class="wrap"><header><b>👤 <span id="uName">Mwanachama</span><br><small id="gName">Kikundi</small></b><button onclick="logout()">Toka</button></header>
+<div class="card"><h3>💰 Michango Yangu</h3><div id="list" style="margin-top:12px">Inapakia...</div></div></div>
+<script>
+const API='https://gymzanzibar-3.onrender.com';const token=localStorage.getItem('token');const user=JSON.parse(localStorage.getItem('user')||'{}');
+if(!token) location.href='login.html';document.getElementById('uName').textContent=user.fullName||'Mwanachama';document.getElementById('gName').textContent=user.groupName||'';
+function logout(){localStorage.clear();location.href='login.html';}
+async function load(){const r=await fetch(API+'/api/contributions',{headers:{Authorization:'Bearer '+token}});const d=await r.json();const mine=d.filter(x=>x.memberName===user.fullName);document.getElementById('list').innerHTML=mine.length?mine.map(x=>`<div class="row"><div class="info"><b>${x.contributionTypeName}</b><small>${x.datePaid||''}</small></div><div class="amt">TZS ${Number(x.amountPaid).toLocaleString()}</div></div>`).join(''):'<div>Hakuna mchango bado.</div>';}
+load();
+</script></body></html>
