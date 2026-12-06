@@ -16,33 +16,31 @@ import java.util.List;
 public class JwtFilter extends OncePerRequestFilter {
 
   private final JwtUtil jwtUtil;
-
-  public JwtFilter(JwtUtil jwtUtil) {
-    this.jwtUtil = jwtUtil;
-  }
+  public JwtFilter(JwtUtil jwtUtil) { this.jwtUtil = jwtUtil; }
 
   @Override
-  protected void doFilterInternal(HttpServletRequest req, HttpServletResponse res, FilterChain chain)
-      throws ServletException, IOException {
-
+  protected void doFilterInternal(HttpServletRequest req, HttpServletResponse res, FilterChain chain) throws ServletException, IOException {
     String h = req.getHeader("Authorization");
     if (h != null && h.startsWith("Bearer ")) {
       String token = h.substring(7);
-      if (jwtUtil.validate(token)) {
+      if (jwtUtil.isValid(token)) {
         String phone = jwtUtil.extractPhone(token);
         String role = jwtUtil.getRole(token);
         String group = jwtUtil.getGroupName(token);
-        // Tunaweka phone kama principal, role kama authority
-        // Group tunaiweka kwenye request attribute ili controllers wai-tumie kama wanataka
-        req.setAttribute("groupName", group);
-        req.setAttribute("phone", phone);
-        String authRole = (role == null || role.isEmpty()) ? "USER" : role;
-        var auth = new UsernamePasswordAuthenticationToken(
-          phone, null, List.of(new SimpleGrantedAuthority("ROLE_" + authRole))
-        );
+        Long userId = jwtUtil.getUserId(token);
+        var auth = new UsernamePasswordAuthenticationToken(phone, null, List.of(new SimpleGrantedAuthority("ROLE_" + role)));
+        auth.setDetails(new JwtDetails(phone, role, group, userId));
         SecurityContextHolder.getContext().setAuthentication(auth);
+        // Weka kwenye request ili Controllers ziweze kuisoma
+        req.setAttribute("phone", phone);
+        req.setAttribute("role", role);
+        req.setAttribute("groupName", group);
+        req.setAttribute("userId", userId);
       }
     }
     chain.doFilter(req, res);
   }
+
+  // Helper class ndogo ya kubeba data za token
+  public record JwtDetails(String phone, String role, String groupName, Long userId) {}
 }
