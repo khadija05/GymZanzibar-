@@ -1,14 +1,25 @@
 package com.gym.model;
+
 import jakarta.persistence.*;
-@Entity @Table(name="users")
+
+@Entity
+@Table(name = "users")
 public class User {
-  @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id;
+  @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
+
   private String fullName;
-  @Column(unique=true, nullable=false) private String phone;
+
+  @Column(unique = true, nullable = false)
+  private String phone;
+
   private String password;
   private String groupName;
-  private String role; // KATIBU, NAIBU_KATIBU, MUHASIBU, NAIBU_MUHASIBU, MWANACHAMA, ADMIN
+  private String role;
+
+  @Column(name = "is_active")
   private boolean active = false;
+
   public Long getId(){return id;} public void setId(Long id){this.id=id;}
   public String getFullName(){return fullName;} public void setFullName(String v){fullName=v;}
   public String getPhone(){return phone;} public void setPhone(String v){phone=v;}
