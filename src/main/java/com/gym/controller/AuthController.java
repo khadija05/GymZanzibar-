@@ -1,49 +1,51 @@
-package com.gym.security;
+package com.gym.controller;
 
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.config.http.SessionCreationPolicy;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import com.gym.model.User;
+import com.gym.repository.UserRepository;
+import com.gym.security.JwtUtil;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-import org.springframework.web.cors.CorsConfiguration;
-import org.springframework.web.cors.CorsConfigurationSource;
-import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
-import java.util.List;
+import org.springframework.web.bind.annotation.*;
+import java.util.Map;
 
-@Configuration
-public class SecurityConfig {
+@RestController
+@RequestMapping("/api/auth")
+public class AuthController {
 
-  private final JwtFilter jwtFilter;
-  public SecurityConfig(JwtFilter jwtFilter) { this.jwtFilter = jwtFilter; }
+  private final UserRepository repo;
+  private final PasswordEncoder enc;
+  private final JwtUtil jwt;
 
-  @Bean
-  public PasswordEncoder encoder() { return new BCryptPasswordEncoder(); }
-
-  @Bean
-  public SecurityFilterChain chain(HttpSecurity http) throws Exception {
-    http.csrf(c -> c.disable())
-      .cors(c -> c.configurationSource(cors()))
-      .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-      .authorizeHttpRequests(a -> a
-        .requestMatchers("/", "/index.html", "/login.html", "/katibu.html", "/muhasibu.html", "/admin.html", "/mwanachama.html", "/*.html", "/*.css", "/*.js", "/ping", "/api/ping", "/api/health", "/api/auth/**").permitAll()
-        .requestMatchers("/api/admin/**").hasRole("ADMIN")
-        .anyRequest().authenticated())
-      .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
-    return http.build();
+  public AuthController(UserRepository repo, PasswordEncoder enc, JwtUtil jwt) {
+    this.repo = repo; this.enc = enc; this.jwt = jwt;
   }
 
-  @Bean
-  public CorsConfigurationSource cors() {
-    CorsConfiguration cfg = new CorsConfiguration();
-    cfg.setAllowedOriginPatterns(List.of("*"));
-    cfg.setAllowedMethods(List.of("*"));
-    cfg.setAllowedHeaders(List.of("*"));
-    cfg.setAllowCredentials(true);
-    UrlBasedCorsConfigurationSource s = new UrlBasedCorsConfigurationSource();
-    s.registerCorsConfiguration("/**", cfg);
-    return s;
+  @GetMapping("/ping")
+  public Map<String, String> ping() { return Map.of("status", "OK"); }
+
+  @PostMapping("/register")
+  public ResponseEntity<?> register(@RequestBody User body) {
+    if (body.getPhone() == null || body.getPhone().isBlank())
+      return ResponseEntity.badRequest().body(Map.of("error", "Weka simu"));
+    if (repo.findByPhone(body.getPhone()).isPresent())
+      return ResponseEntity.badRequest().body(Map.of("error", "Simu hii tayari imesajiliwa"));
+    if (body.getRole() == null || body.getRole().isBlank()) body.setRole("MWANACHAMA");
+    body.setPassword(enc.encode(body.getPassword()));
+    if ("ADMIN".equals(body.getRole())) body.setActive(true);
+    else body.setActive(false);
+    User saved = repo.save(body);
+    return ResponseEntity.ok(Map.of("message", "Umejisajili! Subiri Admin / Katibu akuweke ACTIVE ndio uingie.", "id", saved.getId()));
+  }
+
+  @PostMapping("/login")
+  public ResponseEntity<?> login(@RequestBody Map<String, String> b) {
+    User u = repo.findByPhone(b.get("phone")).orElse(null);
+    if (u == null) return ResponseEntity.badRequest().body(Map.of("error", "Simu haipo. Jisajili kwanza."));
+    if (!u.isActive()) return ResponseEntity.status(403).body(Map.of("error", "Akaunti yako bado haija-thibitishwa. Msubiri Admin / Katibu akuweke ACTIVE."));
+    if (!enc.matches(b.get("password"), u.getPassword()))
+      return ResponseEntity.badRequest().body(Map.of("error", "Password si sahihi"));
+    String token = jwt.generate(u.getPhone(), u.getGroupName(), u.getRole(), u.getId(), u.getFullName());
+    Map<String, Object> user = Map.of("id", u.getId(), "fullName", u.getFullName(), "phone", u.getPhone(), "groupName", u.getGroupName(), "role", u.getRole(), "active", u.isActive());
+    return ResponseEntity.ok(Map.of("token", token, "user", user));
   }
 }
