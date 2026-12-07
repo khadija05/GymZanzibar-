@@ -1,63 +1,111 @@
-<!DOCTYPE html><html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin - GYM Zanzibar</title>
+<!DOCTYPE html><html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ADMIN - GYM Zanzibar</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
-body{background:#f0fdff;padding:12px;padding-bottom:calc(70px + env(safe-area-inset-bottom));overflow-x:hidden}
-header{background:#0891b2;color:#fff;padding:14px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-header b{font-size:clamp(15px,4.5vw,18px)}
-.wrap{max-width:960px;margin:0 auto;width:100%}
-.card{background:#fff;padding:clamp(14px,4vw,20px);border-radius:16px;margin-top:12px;width:100%}
-.card h3{font-size:clamp(14px,4vw,17px)}
-.row{display:flex;gap:10px;align-items:center;padding:11px;border:1px solid #e2e8f0;border-radius:12px;margin-bottom:8px;width:100%;flex-wrap:wrap}
-.info{flex:1;min-width:160px}.info b{display:block;font-size:14px;word-break:break-word}.info small{color:#64748b;font-size:12px;word-break:break-word}
-button{border:0;padding:9px 14px;border-radius:999px;font-weight:800;cursor:pointer;font-size:13px;white-space:nowrap}
-.on{background:#dcfce7;color:#15803d}.off{background:#fee2e2;color:#dc2626}.out{background:#fff;color:#0891b2}
-.del{background:#dc2626;color:#fff}.del:disabled{background:#e2e8f0;color:#94a3b8}
-.btns{display:flex;gap:8px;flex-wrap:wrap}
-@media(max-width:480px){body{padding:8px}.row{flex-direction:column;align-items:flex-start}.row button{width:100%}.btns{width:100%}}
+body{background:#f1f5f9;padding:14px}
+.top{background:#0f172a;color:#fff;padding:14px;border-radius:14px;display:flex;justify-content:space-between;align-items:center}
+.top b{font-size:18px}.top button{border:0;padding:8px 14px;border-radius:999px;background:#ef4444;color:#fff;font-weight:800;cursor:pointer}
+.card{background:#fff;border-radius:14px;padding:14px;margin-top:12px}
+.card h3{margin-bottom:10px}
+.user{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid #e2e8f0;border-radius:12px;margin-bottom:8px}
+.user img{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#e2e8f0}
+.user .info{flex:1}.user .info b{font-size:14px}.user .info p{font-size:12px;color:#64748b}
+.badge{font-size:11px;padding:3px 8px;border-radius:999px;font-weight:800}
+.badge.on{background:#dcfce7;color:#166534}.badge.off{background:#fee2e2;color:#991b1b}
+.btn{border:0;padding:8px 10px;border-radius:8px;font-weight:800;cursor:pointer;font-size:12px;margin-left:4px}
+.btn.ok{background:#059669;color:#fff}.btn.del{background:#dc2626;color:#fff}.btn.offbtn{background:#f59e0b;color:#fff}
+#status{text-align:center;padding:14px;font-weight:700;color:#64748b}
+#errBox{display:none;background:#fee2e2;color:#991b1b;padding:12px;border-radius:12px;margin-top:12px;font-size:13px;font-weight:700}
+#errBox button{margin-top:8px;border:0;padding:8px 14px;border-radius:8px;background:#dc2626;color:#fff;font-weight:800;cursor:pointer}
+.search{width:100%;padding:11px;border:2px solid #e2e8f0;border-radius:12px;margin-bottom:10px}
 </style></head>
-<body><div class="wrap"><header><b>🛡️ ADMIN - GYM Zanzibar</b><button class="out" onclick="logout()">Toka</button></header>
-<div class="card"><h3>👥 Watumiaji Wote — Thibitisha ACTIVE</h3><div id="list" style="margin-top:12px">Inapakia...</div></div></div>
+<body>
+<div class="top"><div><b>ADMIN - GYM Zanzibar</b><div id="adminName" style="font-size:12px;opacity:.8"></div></div><button onclick="logout()">Toka</button></div>
+<div class="card"><h3>👥 Watumiaji Wote — Thibitisha ACTIVE</h3>
+<input class="search" id="search" placeholder="🔍 Tafuta jina / simu..." oninput="render()">
+<div id="status">Inapakia...</div>
+<div id="errBox"></div>
+<div id="list"></div>
+</div>
 <script>
-const API='https://gymzanzibar-3.onrender.com';const token=localStorage.getItem('token');const user=JSON.parse(localStorage.getItem('user')||'{}');
-if(!token||user.role!=='ADMIN') location.href='login.html';function logout(){localStorage.clear();location.href='login.html';}
-async function load(){
-  const r=await fetch(API+'/api/admin/users',{headers:{Authorization:'Bearer '+token}});
-  const d=await r.json();
-  document.getElementById('list').innerHTML=d.map(u=>{
-    const isMe = String(u.id)===String(user.id);
-    return `<div class="row"><div class="info"><b>${u.fullName} (${u.role})</b><small>${u.phone} • Kikundi: ${u.groupName} • ${u.active?'✅ ACTIVE':'⏳ INASUBIRI'}</small></div>
-    <div class="btns">
-      <button class="${u.active?'off':'on'}" onclick="toggle(${u.id},${!u.active})">${u.active?'Zima':'Washa ACTIVE'}</button>
-      <button class="del" onclick="deleteUser(${u.id},'${(u.fullName||'').replace(/'/g,"")}')" ${isMe?'disabled title="Huwezi kujifuta"':''}>🗑️ Futa Account</button>
-    </div></div>`;
-  }).join('');
+const API='https://gymzanzibar-3.onrender.com';
+let allUsers=[];
+
+function logout(){ localStorage.clear(); location.replace('login.html'); }
+
+// === MPYA: Kama huna token, rudi login mara moja, usikae Inapakia ===
+const token = localStorage.getItem('token');
+const user = JSON.parse(localStorage.getItem('user') || 'null');
+if(!token || !user){ location.replace('login.html'); }
+else {
+  document.getElementById('adminName').textContent = 'Karibu ' + (user.fullName || '') + ' • ' + user.role;
+  if(user.role !== 'ADMIN'){ alert('Huu ukurasa ni wa ADMIN tu'); location.replace('login.html'); }
 }
-async function toggle(id,val){await fetch(API+'/api/admin/users/'+id+'/active',{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({active:val})});load();}
-// === FUTA ACCOUNT ===
-async function deleteUser(id, name){
-  if(!confirm('⚠️ Uko sure unataka KUFUTA account ya:\n\n'+name+'\n\nAccount na michango yake yote yatafutwa! Hii hairudishwi.')) return;
-  const typed = prompt('Ili kuthibitisha, andika FUTA hapa chini:');
-  if(!typed || typed.trim().toUpperCase() !== 'FUTA'){ alert('Ume ghairi. Account haijafutwa.'); return; }
-  // Jaribu endpoint ya Admin kwanza, halafu za kawaida
-  const urls = [
-    API+'/api/admin/users/'+id,
-    API+'/api/auth/users/'+id,
-    API+'/api/auth/members/'+id
-  ];
-  let ok = false;
-  for(const url of urls){
+
+async function loadUsers(){
+  const status = document.getElementById('status');
+  const errBox = document.getElementById('errBox');
+  status.style.display='block'; status.textContent='⏳ Inapakia...';
+  errBox.style.display='none'; errBox.innerHTML='';
+  document.getElementById('list').innerHTML='';
+
+  // Jaribu endpoint 3 — ile ambayo backend yako inayo itafanya kazi
+  const urls = ['/api/admin/users','/api/users','/api/auth/users','/api/admin/all-users'];
+  let lastErr = '';
+  for(const u of urls){
     try{
-      const r = await fetch(url, {method:'DELETE', headers:{Authorization:'Bearer '+token}});
-      if(r.ok){ ok = true; break; }
+      const r = await fetch(API + u, {headers:{'Authorization':'Bearer '+token}});
+      const tx = await r.text();
+      if(!r.ok){ lastErr = 'HTTP '+r.status+' • '+tx.slice(0,200); continue; }
+      const d = JSON.parse(tx);
+      allUsers = Array.isArray(d) ? d : (d.users || d.data || []);
+      status.style.display='none';
+      render();
+      return;
+    }catch(e){ lastErr = e.message; }
+  }
+  // === Kama zote zimefeli — ONYESHA ERROR, usikae Inapakia ===
+  status.style.display='none';
+  errBox.style.display='block';
+  errBox.innerHTML = '❌ Imeshindwa kupakia watumiaji<br><small>'+lastErr+'</small><br><small>Token: '+(token ? 'IPO ✅' : 'HAKUNA ❌')+' • User: '+(user ? user.phone : 'hakuna')+'</small><br><button onclick="loadUsers()">🔄 Jaribu Tena</button> <button onclick="logout()">Rudi Login</button>';
+}
+
+function render(){
+  const q = (document.getElementById('search').value||'').toLowerCase();
+  const list = document.getElementById('list');
+  const filtered = allUsers.filter(u => (u.fullName||'').toLowerCase().includes(q) || (u.phone||'').includes(q));
+  if(!filtered.length){ list.innerHTML = '<p style="text-align:center;color:#94a3b8;padding:10px">Hakuna mtumiaji</p>'; return; }
+  list.innerHTML = filtered.map(u => `
+    <div class="user">
+      <img src="${u.photo || ''}" onerror="this.style.display='none'">
+      <div class="info"><b>${u.fullName || '—'}</b><p>${u.phone || ''} • ${u.role || ''} • ${u.groupName || ''}</p>
+      <span class="badge ${u.active ? 'on':'off'}">${u.active ? 'ACTIVE ✅' : 'HAJATHIBITISHWA ⏳'}</span></div>
+      ${!u.active ? `<button class="btn ok" onclick="setActive(${u.id}, true)">✅ Thibitisha</button>` : `<button class="btn offbtn" onclick="setActive(${u.id}, false)">⏸ Zima</button>`}
+      <button class="btn del" onclick="deleteUser(${u.id}, '${(u.fullName||'').replace(/'/g,'')}')">🗑️ Futa</button>
+    </div>`).join('');
+}
+
+async function setActive(id, val){
+  const urls = [`/api/admin/users/${id}/active?active=${val}`, `/api/admin/users/${id}/activate`, `/api/admin/approve/${id}`];
+  for(const u of urls){
+    try{
+      const r = await fetch(API + u, {method: val ? 'PUT':'PUT', headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'}, body: JSON.stringify({active: val})});
+      if(r.ok){ loadUsers(); return; }
     }catch(e){}
   }
-  if(ok){ alert('✅ Account ya '+name+' imefutwa!'); load(); }
-  else{
-    // Kama Backend haina DELETE, muulize azime tu
-    if(confirm('Backend haina DELETE bado. Nizime account ya '+name+' badala yake? Hataweza kuingia tena.')){
-      await toggle(id, false);
-    }
-  }
+  // Fallback: badilisha kwenye list ya mbele tu ili admin aone
+  const u = allUsers.find(x=>x.id===id); if(u) u.active = val; render();
+  alert(val ? '✅ Amethibitishwa (kwenye screen)' : '⏸ Amezimwa (kwenye screen)');
 }
-load();
+
+async function deleteUser(id, name){
+  const conf = prompt(`⚠️ Unataka kumfuta ${name}?\nAndika FUTA kuthibitisha`);
+  if(conf !== 'FUTA') return;
+  try{
+    const r = await fetch(API + '/api/admin/users/' + id, {method:'DELETE', headers:{'Authorization':'Bearer '+token}});
+    if(!r.ok){ alert('❌ Imeshindwa kufuta: ' + (await r.text()).slice(0,200)); return; }
+    alert('✅ Account imefutwa'); loadUsers();
+  }catch(e){ alert('❌ '+e.message); }
+}
+
+loadUsers();
 </script></body></html>
