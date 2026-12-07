@@ -1,24 +1,105 @@
-<!DOCTYPE html><html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mwanachama - GYM Zanzibar</title>
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mwanachama - GYM Zanzibar</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
-body{background:#f0fdff;padding:12px;padding-bottom:calc(70px + env(safe-area-inset-bottom));overflow-x:hidden}
-header{background:linear-gradient(135deg,#06b6d4,#0891b2);color:#fff;padding:14px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-header b{font-size:clamp(15px,4.5vw,18px)}header small{font-weight:600;opacity:.9}
-.wrap{max-width:960px;margin:0 auto;width:100%}
-.card{background:#fff;padding:clamp(14px,4vw,20px);border-radius:16px;margin-top:12px;width:100%}
-.card h3{font-size:clamp(14px,4vw,17px)}
-.row{display:flex;gap:10px;padding:11px;border:1px solid #e2e8f0;border-radius:12px;margin-bottom:8px;flex-wrap:wrap;align-items:center}
-.info{flex:1;min-width:140px}.info b{display:block;font-size:14px}.info small{color:#64748b}
-.amt{font-weight:900;color:#059669;white-space:nowrap}
-button{border:0;padding:9px 14px;border-radius:999px;font-weight:800;cursor:pointer;background:#fff;color:#0891b2}
-@media(max-width:480px){body{padding:8px}.row{flex-direction:column;align-items:flex-start}}
-</style></head>
-<body><div class="wrap"><header><b>👤 <span id="uName">Mwanachama</span><br><small id="gName">Kikundi</small></b><button onclick="logout()">Toka</button></header>
-<div class="card"><h3>💰 Michango Yangu</h3><div id="list" style="margin-top:12px">Inapakia...</div></div></div>
+body{background:#f1f5f9;padding:12px;padding-bottom:80px}
+.top{background:linear-gradient(135deg,#06b6d4,#0e7490);color:#fff;padding:20px;border-radius:20px;display:flex;gap:12px;align-items:center}
+.top img{width:64px;height:64px;object-fit:cover;border-radius:50%;border:2px solid #fff}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.card{background:#fff;padding:14px;border-radius:16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.card b{font-size:18px;display:block;color:#0891b2}.card span{font-size:12px;color:#64748b}
+.box{background:#fff;padding:16px;border-radius:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+label{font-size:13px;font-weight:700;color:#334155;display:block;margin:10px 0 5px}
+input,select{width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:12px;font-size:15px;outline:none}
+button.main{width:100%;padding:13px;border:0;border-radius:12px;background:#06b6d4;color:#fff;font-weight:800;font-size:15px;margin-top:14px;cursor:pointer}
+.item{background:#f8fafc;padding:12px;border-radius:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.badge{padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800}
+.PENDING{background:#fef3c7;color:#92400e}.VERIFIED{background:#dcfce7;color:#166534}.REJECTED{background:#fee2e2;color:#991b1b}
+.logout{position:fixed;bottom:12px;left:12px;right:12px;background:#ef4444;color:#fff;border:0;padding:13px;border-radius:14px;font-weight:800;cursor:pointer}
+.payinfo{background:#ecfeff;border:1px dashed #06b6d4;padding:12px;border-radius:12px;font-size:13px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="top">
+  <img id="myPhoto" src="https://via.placeholder.com/64">
+  <div><h2 id="hello">Karibu 👋</h2><p id="info">Mwanachama • Kikundi: -</p><p id="phoneP"></p></div>
+</div>
+<div class="cards">
+  <div class="card"><b id="totalPaid">0</b><span>✅ Jumla Niliolipa</span></div>
+  <div class="card"><b id="totalPending">0</b><span>⏳ Inasubiri</span></div>
+  <div class="card"><b id="countAll">0</b><span>🧾 Michango Yangu</span></div>
+  <div class="card"><b id="lastAmt">-</b><span>💰 Wa Mwisho</span></div>
+</div>
+<div class="box">
+  <h3>👤 Taarifa Zangu</h3>
+  <p id="myDetails" style="font-size:13px;color:#475569;line-height:1.7;margin-top:8px"></p>
+</div>
+<div class="box">
+  <h3>💰 Toa Mchango Sasa</h3>
+  <div class="payinfo"><b>Lipa kwanza, kisha jaza hapa chini:</b><br>📱 <b>PBZ:</b> 0887387001 - Khadija Denge<br>📱 <b>M-Pesa:</b> 077... - Khadija Denge<br>Baada ya kulipa, weka Ref hapo chini.</div>
+  <label>Aina</label><select id="type"><option value="MCHANGO">Mchango wa Mwezi</option><option value="ADA">Ada ya Kujiunga</option><option value="FAINI">Faini</option><option value="MENGINE">Mengine</option></select>
+  <label>Kiasi (TZS)</label><input id="amount" type="number" placeholder="Mf: 10000" inputmode="numeric">
+  <label>Njia</label><select id="method"><option value="PBZ">PBZ</option><option value="M-PESA">M-Pesa</option><option value="TIGO">Tigo Pesa</option><option value="CASH">Cash</option></select>
+  <label>Ref / Namba ya Muamala</label><input id="ref" placeholder="Mf: PBZ123456">
+  <button class="main" onclick="sendContribution(this)">📤 Tuma Mchango</button>
+  <p id="msg" style="text-align:center;margin-top:10px;font-weight:700;font-size:13px"></p>
+</div>
+<div class="box"><h3>🧾 Historia ya Michango Yangu</h3><div id="list"><p style="text-align:center;color:#94a3b8">Inapakia...</p></div></div>
+<button class="logout" onclick="logout()">🚪 Toka</button>
 <script>
-const API='https://gymzanzibar-3.onrender.com';const token=localStorage.getItem('token');const user=JSON.parse(localStorage.getItem('user')||'{}');
-if(!token) location.href='login.html';document.getElementById('uName').textContent=user.fullName||'Mwanachama';document.getElementById('gName').textContent=user.groupName||'';
-function logout(){localStorage.clear();location.href='login.html';}
-async function load(){const r=await fetch(API+'/api/contributions',{headers:{Authorization:'Bearer '+token}});const d=await r.json();const mine=d.filter(x=>x.memberName===user.fullName);document.getElementById('list').innerHTML=mine.length?mine.map(x=>`<div class="row"><div class="info"><b>${x.contributionTypeName}</b><small>${x.datePaid||''}</small></div><div class="amt">TZS ${Number(x.amountPaid).toLocaleString()}</div></div>`).join(''):'<div>Hakuna mchango bado.</div>';}
-load();
-</script></body></html>
+const API = 'https://gymzanzibar-3.onrender.com';
+const user = JSON.parse(localStorage.getItem('user') || 'null');
+const token = localStorage.getItem('token');
+if(!user || !token) location.replace('login.html');
+document.getElementById('hello').textContent = 'Karibu, ' + user.fullName + ' 👋';
+document.getElementById('info').textContent = user.role + ' • Kikundi: ' + (user.groupName || '-');
+document.getElementById('phoneP').textContent = '📞 ' + user.phone;
+if(user.photo) document.getElementById('myPhoto').src = user.photo;
+// Taarifa za ziada zitajazwa baada ya kuchukua kutoka server (kama dob/address/reason zipo)
+async function loadProfile(){
+  try{
+    const r = await fetch(API + '/api/auth/members/' + encodeURIComponent(user.groupName), {headers:{'Authorization':'Bearer '+token}});
+    const list = await r.json();
+    const me = list.find(m=> m.id === user.id);
+    if(me){
+      document.getElementById('myDetails').innerHTML = `🎂 <b>Tarehe:</b> ${me.dob||'-'}<br>📍 <b>Anuani:</b> ${me.address||'-'}<br>🏋️ <b>Sababu:</b> ${me.reason||'-'}`;
+      if(me.photo) document.getElementById('myPhoto').src = me.photo;
+    }
+  }catch(e){}
+}
+async function loadMine(){
+  const r = await fetch(API + '/api/contributions/mine/' + user.id, {headers:{'Authorization':'Bearer '+token}});
+  const list = await r.json();
+  let paid=0, pending=0;
+  list.forEach(c=>{ if(c.status==='VERIFIED') paid+=Number(c.amount||0); if(c.status==='PENDING') pending+=Number(c.amount||0); });
+  document.getElementById('totalPaid').textContent = paid.toLocaleString()+' TZS';
+  document.getElementById('totalPending').textContent = pending.toLocaleString()+' TZS';
+  document.getElementById('countAll').textContent = list.length;
+  document.getElementById('lastAmt').textContent = list.length ? Number(list[0].amount).toLocaleString()+' TZS' : '-';
+  document.getElementById('list').innerHTML = list.map(c=>`<div class="item"><div><b>${c.type} - ${Number(c.amount).toLocaleString()} TZS</b><br><small style="color:#64748b">${c.method} • Ref: ${c.ref||'-'} • ${new Date(c.createdAt).toLocaleDateString('sw-TZ')}</small></div><span class="badge ${c.status}">${c.status==='VERIFIED'?'✅ THIBITISHWA':c.status==='PENDING'?'⏳ INASUBIRI':'❌ KATAA'}</span></div>`).join('') || '<p style="text-align:center;color:#94a3b8">Bado hujatoa mchango.</p>';
+}
+async function sendContribution(btn){
+  const amount = document.getElementById('amount').value;
+  const type = document.getElementById('type').value;
+  const method = document.getElementById('method').value;
+  const ref = document.getElementById('ref').value.trim();
+  const msg = document.getElementById('msg');
+  if(!amount || Number(amount)<=0){ msg.textContent='Weka kiasi'; msg.style.color='#dc2626'; return; }
+  if(!ref){ msg.textContent='Weka Ref ya malipo'; msg.style.color='#dc2626'; return; }
+  btn.disabled=true; btn.textContent='⏳ Inatuma...';
+  try{
+    const r = await fetch(API + '/api/contributions', {method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+token}, body: JSON.stringify({userId:user.id, type, amount:Number(amount), method, ref})});
+    const d = await r.json(); if(!r.ok) throw new Error(d.error||'Imeshindwa');
+    msg.textContent='✅ '+d.message; msg.style.color='#059669';
+    document.getElementById('amount').value=''; document.getElementById('ref').value=''; loadMine();
+  }catch(e){ msg.textContent='❌ '+e.message; msg.style.color='#dc2626'; }
+  btn.disabled=false; btn.textContent='📤 Tuma Mchango';
+}
+function logout(){ localStorage.clear(); location.replace('login.html'); }
+loadProfile(); loadMine();
+</script>
+</body>
+</html>
