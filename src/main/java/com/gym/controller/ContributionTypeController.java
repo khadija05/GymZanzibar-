@@ -49,4 +49,32 @@ public class ContributionTypeController {
       return ResponseEntity.status(500).body(Map.of("error", e.getMessage()));
     }
   }
+
+  // === NYONGEZA: Hariri Aina - inaitwa na muhasibu.html ===
+  @PutMapping("/{id}")
+  public ResponseEntity<?> update(@PathVariable Long id, @RequestBody Map<String, Object> b) {
+    try {
+      ContributionType t = repo.findById(id).orElse(null);
+      if (t == null) return ResponseEntity.badRequest().body(Map.of("error", "Haipo"));
+      if (b.get("name") != null) t.setName(b.get("name").toString());
+      if (b.get("amount") != null) t.setAmount(Double.valueOf(b.get("amount").toString()));
+      if (b.get("timesPerYear") != null) t.setTimesPerYear(Integer.valueOf(b.get("timesPerYear").toString()));
+      if (b.get("groupName") != null) t.setGroupName(b.get("groupName").toString());
+      repo.save(t);
+      return ResponseEntity.ok(Map.of("message", "Imerekebishwa"));
+    } catch (Exception e) {
+      return ResponseEntity.status(500).body(Map.of("error", e.getMessage()));
+    }
+  }
+
+  // === NYONGEZA: Futa Aina - inaitwa na muhasibu.html ===
+  @DeleteMapping("/{id}")
+  public ResponseEntity<?> delete(@PathVariable Long id) {
+    try {
+      repo.deleteById(id);
+      return ResponseEntity.ok(Map.of("message", "Imefutwa"));
+    } catch (Exception e) {
+      return ResponseEntity.status(500).body(Map.of("error", e.getMessage()));
+    }
+  }
 }
