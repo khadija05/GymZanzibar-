@@ -22,12 +22,14 @@ public class User {
   @Column(name = "is_active")
   private Boolean active = false;
 
-  // === NYONGEZA: Field za Mwanachama ===
-  private LocalDate dob; // Tarehe ya Kuzaliwa
-  private String address; // Anuani / Location - Mf: Stone Town
-  private String reason; // Kwanini anafanya mazoezi - Mf: Kupunguza Uzito
+  // === Field za Mwanachama ===
+  private LocalDate dob;
+  private String address;
+  private String reason;
 
-  @Column(length = 1000000)
+  // === IMEBADILISHWA: photo sasa ni TEXT, haina kikomo ===
+  @Lob
+  @Column(name = "photo", columnDefinition = "TEXT")
   private String photo; // Picha - Base64
 
   public Long getId() { return id; }
@@ -53,7 +55,6 @@ public class User {
   public void setActive(Boolean active) { this.active = active; }
   public void setActive(boolean active) { this.active = active; }
 
-  // === Getters & Setters za field mpya ===
   public LocalDate getDob() { return dob; }
   public void setDob(LocalDate dob) { this.dob = dob; }
 
