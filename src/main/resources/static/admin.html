@@ -1,5 +1,8 @@
 <!DOCTYPE html>
-<html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Admin • Gym Zanzibar</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
@@ -20,17 +23,30 @@ body{
   border-radius:22px;padding:20px;position:relative;overflow:hidden
 }
 .header:before{content:"💪";position:absolute;right:16px;top:8px;font-size:64px;opacity:.25}
-.header h1{font-size:24px;line-height:1.2}.header p{opacity:.9;font-size:13px;margin-top:4px}
-.pill{display:inline-flex;gap:6px;align-items:center;background:rgba(0,0,0,.35);padding:7px 12px;border-radius:999px;font-size:12px;margin-top:12px;max-width:100%;word-break:break-all}
-.home-btn{width:100%;background:rgba(255,255,255,.95);color:#0f172a;border:0;padding:13px;border-radius:999px;font-weight:900;cursor:pointer;margin-top:12px;font-size:14px}
-.home-btn:hover{background:#fff}
+.header h1{font-size:24px;line-height:1.2}
+.header p{opacity:.9;font-size:13px;margin-top:4px}
+.pill{
+  display:inline-flex;gap:6px;align-items:center;
+  background:#0f172a;color:#fff;
+  padding:8px 12px;border-radius:999px;font-size:12px;font-weight:700;
+  margin-top:12px;max-width:100%;word-break:break-all;
+  border:1px solid rgba(255,255,255,.4);
+  box-shadow:0 4px 12px rgba(0,0,0,.35)
+}
+.home-btn{
+  width:100%;background:#0f172a;color:#fff;
+  border:1px solid rgba(255,255,255,.5);
+  padding:13px;border-radius:999px;font-weight:900;cursor:pointer;
+  margin-top:12px;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.35)
+}
+.home-btn:hover{background:#1e293b}
 .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0}
 .stat{background:rgba(17,24,39,.85);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.25)}
 .stat b{font-size:22px;display:block}.stat span{font-size:11px;color:#9ca3af}
 .search{display:flex;gap:8px;margin-bottom:12px}
 .search input{flex:1;background:#111827;border:1px solid #1f2937;color:#fff;padding:13px;border-radius:14px;outline:none;min-width:0}
 .btn{border:0;border-radius:14px;padding:13px 16px;font-weight:800;cursor:pointer;white-space:nowrap}
-.btn-green{background:#22c55e;color:#000}.btn-red{background:#ef4444;color:#fff}.btn-ghost{background:#1f2937;color:#fff}
+.btn-green{background:#22c55e;color:#000}.btn-red{background:#ef4444;color:#fff}
 .card{background:rgba(17,24,39,.9);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:14px;margin-bottom:10px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 20px rgba(0,0,0,.2)}
 .avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;flex-shrink:0}
 .card-info{flex:1;min-width:0}.card-info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card-info span{font-size:12px;color:#9ca3af}
@@ -39,8 +55,6 @@ body{
 .on{background:#22c55e}.off{background:#f59e0b}.del{background:#ef4444;color:#fff}
 #log{background:#020617;border:1px solid #1f2937;padding:12px;border-radius:14px;font-size:12px;white-space:pre-wrap;word-break:break-all;margin-bottom:12px;display:none}
 .empty{text-align:center;padding:30px;color:#9ca3af}
-
-/* ✅ RESPONSIVE */
 @media(max-width:600px){
   body{padding:10px;padding-bottom:30px}
   .header{padding:16px;border-radius:18px}
@@ -62,7 +76,9 @@ body{
   .stats .stat:last-child{grid-column:span 2}
   .header h1{font-size:18px}
 }
-</style></head><body>
+</style>
+</head>
+<body>
 <div class="top">
   <div class="header">
     <h1>🏋️ Gym Zanzibar — Admin</h1>
@@ -93,16 +109,14 @@ const token=localStorage.getItem('token');
 const phone=localStorage.getItem('phone')||'0778709705';
 let users=[];
 document.getElementById('info').textContent=`👤 ${phone} • Token: ${token?'IPO ✅ ('+token.length+' chars)':'HAKUNA ❌'}`;
-
 function showLog(t){ const l=document.getElementById('log'); l.style.display='block'; l.textContent=t; }
-
 async function load(){
   showLog('Inajaribu kuunganisha na Backend...');
   try{
     const p=await fetch(API+'/api/auth/ping');
     if(!p.ok) throw new Error('PING status '+p.status);
   }catch(e){
-    showLog('❌ PING FAILED: '+e.message+'\n\nBackend haifikiki. Sababu: Render imelala / URL mbovu / umefungua admin.html kama file://\nSuluhisho: Fungua '+API+'/api/auth/ping kwenye browser kwanza, halafu pakia admin.html Netlify/Render Static.');
+    showLog('❌ PING FAILED: '+e.message+'\n\nBackend haifikiki.');
     document.getElementById('list').innerHTML='<div class="empty">❌ Haijaunganishwa na Backend</div>';
     return;
   }
@@ -117,7 +131,6 @@ async function load(){
     showLog('❌ '+e.message+'\n\nToka uingie tena ili upate Token mpya.');
   }
 }
-
 function render(){
   const q=(document.getElementById('q').value||'').toLowerCase();
   const filtered=users.filter(u=>((u.fullName||'')+' '+(u.phone||'')).toLowerCase().includes(q));
@@ -143,7 +156,6 @@ function render(){
     </div>`;
   }).join('');
 }
-
 async function toggle(id,active){
   if(!confirm(active?'Thibitisha huyu?':'Zima huyu?')) return;
   const r=await fetch(API+'/api/admin/users/'+id+'/active',{method:'PUT',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({active})});
@@ -156,4 +168,6 @@ async function del(id,name){
 }
 function logout(){ localStorage.clear(); location.href='login.html'; }
 load();
-</script></body></html>
+</script>
+</body>
+</html>
