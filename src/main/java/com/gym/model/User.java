@@ -1,6 +1,7 @@
 package com.gym.model;
 
 import jakarta.persistence.*;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "users")
@@ -20,6 +21,14 @@ public class User {
 
   @Column(name = "is_active")
   private Boolean active = false;
+
+  // === NYONGEZA: Field za Mwanachama ===
+  private LocalDate dob; // Tarehe ya Kuzaliwa
+  private String address; // Anuani / Location - Mf: Stone Town
+  private String reason; // Kwanini anafanya mazoezi - Mf: Kupunguza Uzito
+
+  @Column(length = 1000000)
+  private String photo; // Picha - Base64
 
   public Long getId() { return id; }
   public void setId(Long id) { this.id = id; }
@@ -43,4 +52,17 @@ public class User {
   public Boolean getActive() { return active != null && active; }
   public void setActive(Boolean active) { this.active = active; }
   public void setActive(boolean active) { this.active = active; }
+
+  // === Getters & Setters za field mpya ===
+  public LocalDate getDob() { return dob; }
+  public void setDob(LocalDate dob) { this.dob = dob; }
+
+  public String getAddress() { return address; }
+  public void setAddress(String address) { this.address = address; }
+
+  public String getReason() { return reason; }
+  public void setReason(String reason) { this.reason = reason; }
+
+  public String getPhoto() { return photo; }
+  public void setPhoto(String photo) { this.photo = photo; }
 }
