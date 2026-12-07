@@ -32,12 +32,26 @@ let allUsers=[];
 
 function logout(){ localStorage.clear(); location.replace('login.html'); }
 
-// === MPYA: Kama huna token, rudi login mara moja, usikae Inapakia ===
 const token = localStorage.getItem('token');
 const user = JSON.parse(localStorage.getItem('user') || 'null');
+
+// === FIX 1: Soma role KUTOKA KWENYE TOKEN, sio kutoka localStorage user ===
+function getRoleFromToken(t){
+  try{
+    const payload = JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
+    return payload.role || payload.Role || "";
+  }catch(e){ return ""; }
+}
+
 if(!token || !user){ location.replace('login.html'); }
 else {
-  document.getElementById('adminName').textContent = 'Karibu ' + (user.fullName || '') + ' • ' + user.role;
+  const tokenRole = getRoleFromToken(token);
+  document.getElementById('adminName').textContent = 'Karibu ' + (user.fullName || '') + ' • Token role: ' + tokenRole;
+  // Kama Token bado ni MWANACHAMA — lazima uingie tena, Token ya zamani haiwezi kubadilika
+  if(tokenRole !== 'ADMIN'){
+    alert('⚠️ Token yako ni ya zamani (role: ' + tokenRole + '). Tafadhali ingia tena ili upate Token mpya ya ADMIN.');
+    logout();
+  }
   if(user.role !== 'ADMIN'){ alert('Huu ukurasa ni wa ADMIN tu'); location.replace('login.html'); }
 }
 
@@ -48,25 +62,25 @@ async function loadUsers(){
   errBox.style.display='none'; errBox.innerHTML='';
   document.getElementById('list').innerHTML='';
 
-  // Jaribu endpoint 3 — ile ambayo backend yako inayo itafanya kazi
-  const urls = ['/api/admin/users','/api/users','/api/auth/users','/api/admin/all-users'];
-  let lastErr = '';
-  for(const u of urls){
-    try{
-      const r = await fetch(API + u, {headers:{'Authorization':'Bearer '+token}});
-      const tx = await r.text();
-      if(!r.ok){ lastErr = 'HTTP '+r.status+' • '+tx.slice(0,200); continue; }
-      const d = JSON.parse(tx);
-      allUsers = Array.isArray(d) ? d : (d.users || d.data || []);
+  // === FIX 2: Tumia URL MOJA TU — /api/admin/users ===
+  try{
+    const r = await fetch(API + '/api/admin/users', {headers:{'Authorization':'Bearer '+token}});
+    const tx = await r.text();
+    if(!r.ok){
       status.style.display='none';
-      render();
+      errBox.style.display='block';
+      errBox.innerHTML = '❌ Imeshindwa kupakia watumiaji<br><small>HTTP '+r.status+' • '+tx.slice(0,300)+'</small><br><small>Token: '+(token ? 'IPO ✅' : 'HAKUNA ❌')+' • User: '+(user ? user.phone : 'hakuna')+'</small><br><button onclick="loadUsers()">🔄 Jaribu Tena</button> <button onclick="logout()">Rudi Login</button>';
       return;
-    }catch(e){ lastErr = e.message; }
+    }
+    const d = JSON.parse(tx);
+    allUsers = Array.isArray(d) ? d : (d.users || d.data || []);
+    status.style.display='none';
+    render();
+  }catch(e){
+    status.style.display='none';
+    errBox.style.display='block';
+    errBox.innerHTML = '❌ ' + e.message + '<br><button onclick="loadUsers()">🔄 Jaribu Tena</button>';
   }
-  // === Kama zote zimefeli — ONYESHA ERROR, usikae Inapakia ===
-  status.style.display='none';
-  errBox.style.display='block';
-  errBox.innerHTML = '❌ Imeshindwa kupakia watumiaji<br><small>'+lastErr+'</small><br><small>Token: '+(token ? 'IPO ✅' : 'HAKUNA ❌')+' • User: '+(user ? user.phone : 'hakuna')+'</small><br><button onclick="loadUsers()">🔄 Jaribu Tena</button> <button onclick="logout()">Rudi Login</button>';
 }
 
 function render(){
@@ -85,16 +99,11 @@ function render(){
 }
 
 async function setActive(id, val){
-  const urls = [`/api/admin/users/${id}/active?active=${val}`, `/api/admin/users/${id}/activate`, `/api/admin/approve/${id}`];
-  for(const u of urls){
-    try{
-      const r = await fetch(API + u, {method: val ? 'PUT':'PUT', headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'}, body: JSON.stringify({active: val})});
-      if(r.ok){ loadUsers(); return; }
-    }catch(e){}
-  }
-  // Fallback: badilisha kwenye list ya mbele tu ili admin aone
-  const u = allUsers.find(x=>x.id===id); if(u) u.active = val; render();
-  alert(val ? '✅ Amethibitishwa (kwenye screen)' : '⏸ Amezimwa (kwenye screen)');
+  try{
+    const r = await fetch(API + '/api/admin/users/' + id + '/active', {method:'PUT', headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'}, body: JSON.stringify({active: val})});
+    if(r.ok){ loadUsers(); return; }
+    alert('❌ Imeshindwa: ' + (await r.text()).slice(0,200));
+  }catch(e){ alert('❌ '+e.message); }
 }
 
 async function deleteUser(id, name){
