@@ -9,6 +9,8 @@ body{background:#0f172a;min-height:100vh;display:flex;align-items:flex-start;jus
 .card{background:#fff;width:100%;max-width:430px;border-radius:22px;padding:22px;margin-top:20px}
 .logo{text-align:center;margin-bottom:14px}
 .logo b{font-size:26px;color:#0e7490}.logo p{color:#64748b;font-size:13px}
+.back{display:flex;align-items:center;gap:6px;background:#f1f5f9;border:0;padding:10px 14px;border-radius:999px;font-weight:800;cursor:pointer;color:#334155;margin-bottom:14px;width:100%;justify-content:center}
+.back:hover{background:#e2e8f0}
 .tabs{display:flex;background:#f1f5f9;padding:4px;border-radius:999px;margin-bottom:16px}
 .tabs button{flex:1;border:0;padding:11px;border-radius:999px;font-weight:800;cursor:pointer;background:transparent;color:#64748b}
 .tabs button.on{background:#06b6d4;color:#fff}
@@ -21,6 +23,7 @@ button.main:disabled{opacity:.6}
 .msg.hide{opacity:0}
 .hidden{display:none!important}
 .member-box{background:#ecfeff;border:1px dashed #06b6d4;border-radius:14px;padding:12px;margin-top:12px}
+.admin-box{background:#fef3c7;border:1px dashed #f59e0b;border-radius:14px;padding:12px;margin-top:12px;text-align:center;font-size:13px;color:#92400e}
 #photoSize{font-size:12px;font-weight:800;margin-top:6px;min-height:16px}
 #photoSize.ok{color:#059669}#photoSize.warn{color:#d97706}#photoSize.bad{color:#dc2626}
 .photo-progress{height:6px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:6px;display:none}
@@ -29,6 +32,9 @@ button.main:disabled{opacity:.6}
 </head>
 <body>
 <div class="card">
+  <!-- ✅ MPYA: Button ya kurudi Index -->
+  <button class="back" onclick="location.href='index.html'">← Rudi Nyumbani</button>
+
   <div class="logo"><b>🏋️ GYM Zanzibar</b><p>Kwezi • Stone Town • Zanzibar</p></div>
   <div class="tabs">
     <button id="tabLogin" class="on" onclick="showTab('login')">Ingia</button>
@@ -43,6 +49,8 @@ button.main:disabled{opacity:.6}
     <input id="lPass" type="password" placeholder="Password yako">
     <button class="main" onclick="doLogin(this)">Ingia →</button>
     <p id="loginMsg" class="msg"></p>
+    <!-- ✅ MPYA: Pia chini -->
+    <button class="back" style="margin-top:12px" onclick="location.href='index.html'">🏠 Rudi kwenye Ukurasa wa Mwanzo</button>
   </div>
 
   <!-- JISAJILI -->
@@ -66,7 +74,17 @@ button.main:disabled{opacity:.6}
       <option value="NAIBU_KATIBU">Naibu Katibu</option>
       <option value="MUHASIBU">Muhasibu</option>
       <option value="NAIBU_MUHASIBU">Naibu Muhasibu</option>
+      <!-- ✅ MPYA: ADMIN -->
+      <option value="ADMIN">👑 ADMIN (Msimamizi Mkuu)</option>
     </select>
+
+    <!-- ✅ MPYA: Ujumbe ukichagua ADMIN -->
+    <div id="adminNote" class="admin-box hidden">
+      👑 <b>Unajisajili kama ADMIN</b><br>
+      Akaunti ya ADMIN inaingia moja kwa moja, hahitaji kuthibitishwa.
+      Hakikisha namba hii ni ya msimamizi wa kweli.
+    </div>
+
     <div id="memberFields" class="member-box">
       <b style="font-size:14px">📋 Taarifa za Mwanachama</b>
       <label>Tarehe ya Kuzaliwa *</label>
@@ -93,6 +111,7 @@ button.main:disabled{opacity:.6}
     <input id="rPass" type="password" placeholder="Atatumia kuingia">
     <button class="main" onclick="doReg(this)">Jisajili →</button>
     <p id="regMsg" class="msg"></p>
+    <button class="back" style="margin-top:12px" onclick="location.href='index.html'">🏠 Rudi Nyumbani</button>
   </div>
 </div>
 
@@ -101,14 +120,12 @@ const API = 'https://gymzanzibar-3.onrender.com';
 let memberPhotoBase64 = "";
 let msgTimer = null;
 
-// === MPYA: Ujumbe unatoweka wenyewe baada ya sekunde 3 ===
 function showMsg(elId, text, color, seconds){
   const el = document.getElementById(elId);
   if(msgTimer) clearTimeout(msgTimer);
   el.classList.remove('hide');
   el.textContent = text;
   el.style.color = color;
-  // Futa baada ya seconds (default 3)
   msgTimer = setTimeout(()=>{
     el.classList.add('hide');
     setTimeout(()=>{ el.textContent=''; el.classList.remove('hide'); }, 500);
@@ -121,9 +138,14 @@ function showTab(t){
   document.getElementById('tabLogin').classList.toggle('on', t==='login');
   document.getElementById('tabReg').classList.toggle('on', t==='reg');
 }
+
+// ✅ MPYA: Kama ni ADMIN, ficha memberFields, onyesha adminNote
 function toggleMemberFields(){
-  const isMember = document.getElementById('rRole').value === 'MWANACHAMA';
+  const role = document.getElementById('rRole').value;
+  const isMember = role === 'MWANACHAMA';
+  const isAdmin = role === 'ADMIN';
   document.getElementById('memberFields').style.display = isMember ? 'block' : 'none';
+  document.getElementById('adminNote').classList.toggle('hidden', !isAdmin);
 }
 toggleMemberFields();
 
@@ -207,9 +229,9 @@ async function doLogin(btn){
     if(!r.ok) throw new Error(d.error||'Imeshindwa');
     localStorage.setItem('token', d.token);
     localStorage.setItem('user', JSON.stringify(d.user));
+    localStorage.setItem('phone', d.user.phone);
     showMsg('loginMsg','✅ Karibu '+d.user.fullName,'#059669',2);
     const role = d.user.role;
-    // Ingia baada ya sekunde 1.5 ili ujumbe uonekane kidogo halafu uondoke
     setTimeout(()=>{
       if(role==='ADMIN') location.replace('admin.html');
       else if(role==='KATIBU' || role==='NAIBU_KATIBU') location.replace('katibu.html');
