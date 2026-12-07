@@ -96,7 +96,8 @@ public class AuthController {
       String role = u.getRole() == null ? "" : u.getRole();
       String photo = u.getPhoto() == null ? "" : u.getPhoto();
 
-      String token = jwt.generate(u.getPhone(), group, role, u.getId(), name);
+      // ✅ ILIYOREKEBISHWA: generateToken(phone, role, group, id)
+      String token = jwt.generateToken(u.getPhone(), role, group, u.getId());
 
       Map<String, Object> user = new HashMap<>();
       user.put("id", u.getId());
@@ -152,5 +153,4 @@ public class AuthController {
     }
     return out;
   }
-
 }
