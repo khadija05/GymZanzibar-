@@ -17,7 +17,8 @@ input,select{width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:12px
 input:focus,select:focus{border-color:#06b6d4}
 button.main{width:100%;padding:13px;border:0;border-radius:12px;background:#06b6d4;color:#fff;font-weight:800;font-size:15px;margin-top:16px;cursor:pointer}
 button.main:disabled{opacity:.6}
-.msg{text-align:center;margin-top:12px;font-weight:700;font-size:13px;min-height:20px}
+.msg{text-align:center;margin-top:12px;font-weight:700;font-size:13px;min-height:20px;transition:opacity .5s}
+.msg.hide{opacity:0}
 .hidden{display:none!important}
 .member-box{background:#ecfeff;border:1px dashed #06b6d4;border-radius:14px;padding:12px;margin-top:12px}
 #photoSize{font-size:12px;font-weight:800;margin-top:6px;min-height:16px}
@@ -29,7 +30,6 @@ button.main:disabled{opacity:.6}
 <body>
 <div class="card">
   <div class="logo"><b>🏋️ GYM Zanzibar</b><p>Kwezi • Stone Town • Zanzibar</p></div>
-
   <div class="tabs">
     <button id="tabLogin" class="on" onclick="showTab('login')">Ingia</button>
     <button id="tabReg" onclick="showTab('reg')">Jisajili</button>
@@ -67,8 +67,6 @@ button.main:disabled{opacity:.6}
       <option value="MUHASIBU">Muhasibu</option>
       <option value="NAIBU_MUHASIBU">Naibu Muhasibu</option>
     </select>
-
-    <!-- FIELD ZA MWANACHAMA TU -->
     <div id="memberFields" class="member-box">
       <b style="font-size:14px">📋 Taarifa za Mwanachama</b>
       <label>Tarehe ya Kuzaliwa *</label>
@@ -87,12 +85,10 @@ button.main:disabled{opacity:.6}
       <label>Picha Yako</label>
       <input id="rPhoto" type="file" accept="image/*">
       <img id="preview" style="width:80px;height:80px;object-fit:cover;border-radius:50%;margin-top:8px;display:none">
-      <!-- MPYA: Inaonyesha size ya picha -->
       <div id="photoSize"></div>
       <div class="photo-progress" id="photoProgress"><div id="photoBar"></div></div>
       <small style="color:#94a3b8;font-size:11px;display:block;margin-top:4px">Ukubwa unaoruhusiwa: <b>chini ya 500KB</b>. Ukichagua kubwa, itapunguzwa yenyewe.</small>
     </div>
-
     <label>Password *</label>
     <input id="rPass" type="password" placeholder="Atatumia kuingia">
     <button class="main" onclick="doReg(this)">Jisajili →</button>
@@ -103,6 +99,21 @@ button.main:disabled{opacity:.6}
 <script>
 const API = 'https://gymzanzibar-3.onrender.com';
 let memberPhotoBase64 = "";
+let msgTimer = null;
+
+// === MPYA: Ujumbe unatoweka wenyewe baada ya sekunde 3 ===
+function showMsg(elId, text, color, seconds){
+  const el = document.getElementById(elId);
+  if(msgTimer) clearTimeout(msgTimer);
+  el.classList.remove('hide');
+  el.textContent = text;
+  el.style.color = color;
+  // Futa baada ya seconds (default 3)
+  msgTimer = setTimeout(()=>{
+    el.classList.add('hide');
+    setTimeout(()=>{ el.textContent=''; el.classList.remove('hide'); }, 500);
+  }, (seconds || 3) * 1000);
+}
 
 function showTab(t){
   document.getElementById('boxLogin').classList.toggle('hidden', t!=='login');
@@ -116,7 +127,6 @@ function toggleMemberFields(){
 }
 toggleMemberFields();
 
-// === MPYA: Kuonyesha + Kupunguza Size ya Picha ===
 function formatSize(bytes){
   if(bytes < 1024) return bytes + ' B';
   if(bytes < 1024*1024) return (bytes/1024).toFixed(1) + ' KB';
@@ -167,12 +177,10 @@ function compressImage(dataUrl, maxKB, callback){
 
 document.getElementById('rPhoto').addEventListener('change', e=>{
   const f = e.target.files[0]; if(!f) return;
-  // 1. Mwambie size mara moja
   showSize(f.size, null);
   const reader = new FileReader();
   reader.onload = ev=>{
     const original = ev.target.result;
-    // 2. Kama kubwa kuliko 500KB, punguza yenyewe
     if(f.size > 500*1024){
       compressImage(original, 500, (compressed) => {
         memberPhotoBase64 = compressed;
@@ -191,8 +199,7 @@ document.getElementById('rPhoto').addEventListener('change', e=>{
 async function doLogin(btn){
   const phone = document.getElementById('lPhone').value.trim();
   const password = document.getElementById('lPass').value;
-  const msg = document.getElementById('loginMsg');
-  if(!phone || !password){ msg.textContent='Weka simu na password'; msg.style.color='#dc2626'; return; }
+  if(!phone || !password){ showMsg('loginMsg','Weka simu na password','#dc2626',3); return; }
   btn.disabled=true; btn.textContent='⏳ Inaingia...';
   try{
     const r = await fetch(API + '/api/auth/login', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({phone, password})});
@@ -200,23 +207,24 @@ async function doLogin(btn){
     if(!r.ok) throw new Error(d.error||'Imeshindwa');
     localStorage.setItem('token', d.token);
     localStorage.setItem('user', JSON.stringify(d.user));
-    msg.textContent='✅ Karibu '+d.user.fullName; msg.style.color='#059669';
+    showMsg('loginMsg','✅ Karibu '+d.user.fullName,'#059669',2);
     const role = d.user.role;
-    if(role==='ADMIN') location.replace('admin.html');
-    else if(role==='KATIBU' || role==='NAIBU_KATIBU') location.replace('katibu.html');
-    else if(role==='MUHASIBU' || role==='NAIBU_MUHASIBU') location.replace('muhasibu.html');
-    else location.replace('mwanachama.html');
-  }catch(e){ msg.textContent='❌ '+e.message; msg.style.color='#dc2626'; }
+    // Ingia baada ya sekunde 1.5 ili ujumbe uonekane kidogo halafu uondoke
+    setTimeout(()=>{
+      if(role==='ADMIN') location.replace('admin.html');
+      else if(role==='KATIBU' || role==='NAIBU_KATIBU') location.replace('katibu.html');
+      else if(role==='MUHASIBU' || role==='NAIBU_MUHASIBU') location.replace('muhasibu.html');
+      else location.replace('mwanachama.html');
+    }, 1200);
+  }catch(e){ showMsg('loginMsg','❌ '+e.message,'#dc2626',3); }
   btn.disabled=false; btn.textContent='Ingia →';
 }
 
 async function doReg(btn){
   const role = document.getElementById('rRole').value;
   const isMember = role==='MWANACHAMA';
-  const msg = document.getElementById('regMsg');
-  // Kama picha bado kubwa sana, kataa kabla ya kutuma
   if(isMember && memberPhotoBase64 && memberPhotoBase64.length * 0.75 > 800*1024){
-    msg.textContent='❌ Picha bado kubwa sana. Chagua picha nyingine ndogo.'; msg.style.color='#dc2626'; return;
+    showMsg('regMsg','❌ Picha bado kubwa sana. Chagua picha nyingine ndogo.','#dc2626',3); return;
   }
   const body = {
     fullName: document.getElementById('rName').value.trim(),
@@ -229,16 +237,16 @@ async function doReg(btn){
     reason: isMember ? document.getElementById('rReason').value : "",
     photo: isMember ? memberPhotoBase64 : ""
   };
-  if(!body.fullName || !body.phone || !body.password){ msg.textContent='Jaza jina, simu, password'; msg.style.color='#dc2626'; return; }
-  if(isMember && (!body.dob || !body.address || !body.reason)){ msg.textContent='Mwanachama: Jaza tarehe, anuani, sababu'; msg.style.color='#dc2626'; return; }
+  if(!body.fullName || !body.phone || !body.password){ showMsg('regMsg','Jaza jina, simu, password','#dc2626',3); return; }
+  if(isMember && (!body.dob || !body.address || !body.reason)){ showMsg('regMsg','Mwanachama: Jaza tarehe, anuani, sababu','#dc2626',3); return; }
   btn.disabled=true; btn.textContent='⏳ Inasajili...';
   try{
     const r = await fetch(API + '/api/auth/register', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
     const d = await r.json();
     if(!r.ok) throw new Error(d.error||'Imeshindwa');
-    msg.textContent='✅ '+d.message; msg.style.color='#059669';
+    showMsg('regMsg','✅ '+d.message,'#059669',3);
     setTimeout(()=> showTab('login'), 2000);
-  }catch(e){ msg.textContent='❌ '+e.message; msg.style.color='#dc2626'; }
+  }catch(e){ showMsg('regMsg','❌ '+e.message,'#dc2626',4); }
   btn.disabled=false; btn.textContent='Jisajili →';
 }
 </script>
