@@ -59,13 +59,18 @@ public class ContributionController {
       c.setAmount(amount);
       c.setMethod(method);
       c.setRef(ref);
-      c.setStatus("PENDING");
+      // === IMEBADILISHWA: Heshimu status kutoka frontend ===
+      // Mwanachama -> PENDING, Mhasibu -> VERIFIED
+      c.setStatus(b.get("status") == null ? "PENDING" : b.get("status").toString());
       c.setCreatedAt(LocalDateTime.now());
 
-      // Jaza field zako za zamani pia - ili kila sehemu ionane
+      // Jaza field zako za zamani pia
       c.setMemberId(u.getId());
       c.setMemberName(u.getFullName());
       c.setContributionTypeName(type);
+      if (b.get("contributionTypeId") != null) {
+        try { c.setContributionTypeId(Long.valueOf(b.get("contributionTypeId").toString())); } catch (Exception ignored) {}
+      }
       c.setAmountPaid(amount);
       c.setDatePaid(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd")));
 
@@ -82,7 +87,6 @@ public class ContributionController {
     try {
       List<Contribution> list = repo.findByUserIdOrderByCreatedAtDesc(userId);
       if (list.isEmpty()) {
-        // Kama hana kwa userId, jaribu kwa memberId (data za zamani)
         list = repo.findByMemberIdOrderByCreatedAtDesc(userId);
       }
       return ResponseEntity.ok(list);
@@ -109,5 +113,40 @@ public class ContributionController {
     c.setStatus(b.getOrDefault("status", "VERIFIED"));
     repo.save(c);
     return ResponseEntity.ok(Map.of("message", "Imethibitishwa"));
+  }
+
+  // === NYONGEZA: Hariri Mchango - inaitwa na muhasibu.html ===
+  @PutMapping("/{id}")
+  public ResponseEntity<?> update(@PathVariable Long id, @RequestBody Map<String, Object> b) {
+    try {
+      Contribution c = repo.findById(id).orElse(null);
+      if (c == null) return ResponseEntity.badRequest().body(Map.of("error", "Haupo"));
+      if (b.get("amount") != null) {
+        Double a = Double.valueOf(b.get("amount").toString());
+        c.setAmount(a); c.setAmountPaid(a);
+      }
+      if (b.get("amountPaid") != null) {
+        Double a = Double.valueOf(b.get("amountPaid").toString());
+        c.setAmountPaid(a); c.setAmount(a);
+      }
+      if (b.get("type") != null) { c.setType(b.get("type").toString()); c.setContributionTypeName(b.get("type").toString()); }
+      if (b.get("contributionTypeName") != null) { c.setContributionTypeName(b.get("contributionTypeName").toString()); c.setType(b.get("contributionTypeName").toString()); }
+      if (b.get("status") != null) c.setStatus(b.get("status").toString());
+      repo.save(c);
+      return ResponseEntity.ok(Map.of("message", "Imerekebishwa"));
+    } catch (Exception e) {
+      return ResponseEntity.status(500).body(Map.of("error", e.getMessage()));
+    }
+  }
+
+  // === NYONGEZA: Futa Mchango - inaitwa na muhasibu.html ===
+  @DeleteMapping("/{id}")
+  public ResponseEntity<?> delete(@PathVariable Long id) {
+    try {
+      repo.deleteById(id);
+      return ResponseEntity.ok(Map.of("message", "Imefutwa"));
+    } catch (Exception e) {
+      return ResponseEntity.status(500).body(Map.of("error", e.getMessage()));
+    }
   }
 }
