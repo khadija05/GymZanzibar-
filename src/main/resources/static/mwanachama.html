@@ -17,11 +17,15 @@ input,select{width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:12px
 input:focus,select:focus{border-color:#22c55e}
 .btn{width:100%;padding:14px;border:0;border-radius:12px;background:#22c55e;color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin-top:14px}
 .btn:active{transform:scale(.98)}
+.btn:disabled{background:#94a3b8}
 .row{display:flex;gap:10px;align-items:center;padding:11px;border:1px solid #f1f5f9;background:#f8fefc;border-radius:13px;margin-bottom:8px;flex-wrap:wrap}
 .row .info{flex:1;min-width:140px}.row .info b{font-size:14px;display:block}.row .info small{color:#64748b;font-size:11px;display:block}
 .row .amt{font-weight:900;color:#059669;font-size:13px}
 .empty{text-align:center;color:#94a3b8;padding:18px;font-size:13px}
 #msg{text-align:center;font-size:13px;margin-top:10px;font-weight:700;min-height:18px}
+.hint{font-size:12px;color:#64748b;margin-top:4px}
+.priceBox{background:#f0fdf4;border:2px dashed #22c55e;border-radius:12px;padding:12px;text-align:center;margin-top:10px}
+.priceBox b{font-size:22px;color:#16a34a}.priceBox small{color:#64748b}
 .bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;padding:9px 0 calc(9px + env(safe-area-inset-bottom));z-index:20}
 .bottom a{text-decoration:none;color:#64748b;font-size:11px;text-align:center;font-weight:700;display:flex;flex-direction:column;gap:1px;flex:1}.bottom a.active{color:#16a34a}.bottom span{font-size:20px}
 @media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:absolute;left:0;top:0;width:100%;border:none!important;padding:0!important}}
@@ -39,13 +43,31 @@ input:focus,select:focus{border-color:#22c55e}
 <div class="stat"><div>💰</div><div><small>Wa Mwisho</small><b id="lastPaid">TZS 0</b></div></div>
 </div>
 <div class="card"><h3>👤 Taarifa Zangu</h3><div id="profileInfo" style="font-size:13px;color:#334155;line-height:1.8"></div></div>
-<div class="card"><h3>💰 Toa Mchango Sasa</h3><p style="font-size:13px;color:#475569;line-height:1.6">Lipa kwanza, kisha jaza hapa chini:<br>📱 PBZ: 0887387001 - Khadija Denge<br>📱 M-Pesa: 077... - Khadija Denge<br>Baada ya kulipa, weka Ref hapo chini.</p>
-<div><label>Aina</label><select id="typeSelect"><option>Inapakia...</option></select></div>
-<div><label>Kiasi (TZS)</label><input id="amount" type="number" inputmode="numeric" placeholder="Mf: 10000"></div>
-<div><label>Njia</label><select id="method"><option value="PBZ">PBZ</option><option value="M-PESA">M-PESA</option><option value="CASH">CASH</option></select></div>
-<div><label>Ref / Namba ya Muamala</label><input id="ref" placeholder="Mf: PBZ123456"></div>
-<button class="btn" id="sendBtn" onclick="sendCont(this)">📤 Tuma Mchango</button><div id="msg"></div></div>
+
+<!-- ===== TOA MCHANGO ===== -->
+<div class="card"><h3>💰 Toa Mchango Sasa</h3>
+<p style="font-size:13px;color:#475569;line-height:1.6">1️⃣ Chagua Aina → 2️⃣ Pesa itajiset yenyewe → 3️⃣ Badilisha kama unalipa pungufu → 4️⃣ Lipa kwanza, kisha jaza Ref hapa chini:<br>📱 PBZ: 0887387001 - Khadija Denge<br>📱 M-Pesa: 077... - Khadija Denge</p>
+
+<div><label>1️⃣ Chagua Aina ya Mchango Unaolipia</label>
+<select id="typeSelect" onchange="onTypeChange()"><option>Inapakia...</option></select></div>
+
+<div class="priceBox" id="priceBox" style="display:none">Kiasi Kinachotakiwa:<br><b id="priceShow">TZS 0</b><br><small id="priceHint">-</small></div>
+
+<div><label>2️⃣ Kiasi Chako (TZS) — Unaweza Kubadilisha</label>
+<input id="amount" type="number" inputmode="numeric" placeholder="Mf: 10000" oninput="onAmountChange()">
+<div class="hint" id="amountHint">Chagua aina kwanza</div></div>
+
+<div><label>Njia ya Malipo</label>
+<select id="method"><option value="PBZ">PBZ</option><option value="M-PESA">M-PESA</option><option value="CASH">CASH</option></select></div>
+
+<div><label>Ref / Namba ya Muamala</label>
+<input id="ref" placeholder="Mf: PBZ123456"></div>
+
+<button class="btn" id="sendBtn" onclick="sendCont(this)">📤 Tuma Mchango - Subiri Uthibitisho wa Muhasibu</button>
+<div id="msg"></div></div>
+
 <div class="card"><h3>🧾 Historia ya Michango Yangu</h3><div id="list"><div class="empty">Inapakia...</div></div></div>
+
 <div class="card"><h3>🖨️ Ripoti ya Michango Yangu</h3>
 <label>Chagua Aina ya Ripoti</label><select id="reportType" onchange="updateReport()"><option value="month">Kwa Mwezi</option><option value="year">Kwa Mwaka</option><option value="all">Michango Yote</option></select>
 <div id="monthRow"><label>Chagua Mwezi</label><input id="reportMonth" type="month" onchange="updateReport()"></div>
@@ -62,12 +84,34 @@ input:focus,select:focus{border-color:#22c55e}
 <div class="bottom"><a href="mwanachama.html" class="active"><span>🏠</span>Nyumbani</a><a href="login.html"><span>🔄</span>Badili Akaunti</a><a href="#" onclick="logout()"><span>🚪</span>Toka</a></div>
 <script>
 const API='https://gymzanzibar-3.onrender.com';const token=localStorage.getItem('token');const user=JSON.parse(localStorage.getItem('user')||'{}');
-if(!token) location.href='login.html'; if(!['MWANACHAMA','MEMBER'].includes(user.role) && user.role!=='MUHASIBU' && user.role!=='ADMIN'){ /* ruhusu kuona */ }
+if(!token) location.href='login.html';
 document.getElementById('gName').textContent=user.groupName||'Kikundi';
 document.getElementById('uName').textContent=user.fullName||'-';document.getElementById('uGroup').textContent=user.groupName||'-';document.getElementById('uPhone').textContent=user.phone||'-';
 document.getElementById('profileInfo').innerHTML=`🎂 Tarehe: ${user.dob||user.birthDate||'-'}<br>📍 Anuani: ${user.address||'-'}<br>🏋️ Sababu: ${user.reason||user.goal||'-'}`;
 function logout(){localStorage.clear();location.href='login.html';}
 async function safeJson(url){try{const r=await fetch(url,{headers:{Authorization:'Bearer '+token}});const t=await r.text();if(!t) return [];try{return JSON.parse(t);}catch(e){return [];}}catch(e){return [];}}
+let selectedAmount = 0;
+// === 1. AKICHAGUA AINA - PESA INAJISET ===
+function onTypeChange(){
+  const sel=document.getElementById('typeSelect');const opt=sel.options[sel.selectedIndex];
+  if(!opt || !opt.dataset.amount) return;
+  selectedAmount = Number(opt.dataset.amount||0);
+  document.getElementById('amount').value = selectedAmount;
+  document.getElementById('priceBox').style.display='block';
+  document.getElementById('priceShow').textContent='TZS '+selectedAmount.toLocaleString();
+  document.getElementById('priceHint').textContent=(opt.dataset.name||'')+' • Unatakiwa kulipa hii';
+  document.getElementById('amountHint').textContent='✅ Kiasi kimejiset: TZS '+selectedAmount.toLocaleString()+' - Unaweza kubadilisha kama unalipa pungufu';
+  document.getElementById('amountHint').style.color='#059669';
+}
+// === 2. AKIBADILISHA KIWANGO CHAKE ===
+function onAmountChange(){
+  const v=Number(document.getElementById('amount').value||0);
+  const hint=document.getElementById('amountHint');
+  if(!selectedAmount){hint.textContent='Weka kiasi chako';return;}
+  if(v < selectedAmount) hint.textContent='⚠️ Unalipa pungufu: TZS '+v.toLocaleString()+' kati ya TZS '+selectedAmount.toLocaleString()+' - Bado unadaiwa TZS '+(selectedAmount-v).toLocaleString(), hint.style.color='#f59e0b';
+  else if(v > selectedAmount) hint.textContent='✅ Unalipa zaidi: TZS '+v.toLocaleString(), hint.style.color='#059669';
+  else hint.textContent='✅ Kiasi kamili: TZS '+v.toLocaleString(), hint.style.color='#059669';
+}
 async function loadAll(){
   const group=user.groupName||'Kwezi';
   let types=await safeJson(API+'/api/contribution-types?group='+encodeURIComponent(group));
@@ -75,17 +119,15 @@ async function loadAll(){
   let mine=await safeJson(API+'/api/contributions/mine/'+user.id);
   if(!Array.isArray(mine)) mine=[];
   window._types=types; window._myContributions=mine;
-  // Aina dropdown - SAHIHI, sio placeholder
   const sel=document.getElementById('typeSelect');
   if(sel){
     if(types.length===0){ sel.innerHTML='<option value="">Hakuna aina - Mwambie Muhasibu atengeneze kwanza</option>'; }
     else{
       sel.innerHTML=types.map(x=>`<option value="${x.id}" data-name="${x.name}" data-amount="${x.amount}">${x.name} - ${Number(x.amount||0).toLocaleString()} TZS</option>`).join('');
-      sel.onchange=()=>{const o=sel.options[sel.selectedIndex];if(o&&o.dataset.amount) document.getElementById('amount').value=o.dataset.amount;};
-      sel.dispatchEvent(new Event('change'));
+      // Jiset mara ya kwanza - MUHIMU
+      onTypeChange();
     }
   }
-  // HESABU: Anayotakiwa / Anadaiwa
   const expectedYear=types.reduce((s,t)=>s+(Number(t.amount||0)*Number(t.timesPerYear||0)),0);
   const paidVerified=mine.filter(c=>(c.status||'').toUpperCase()==='VERIFIED').reduce((s,c)=>s+Number(c.amount??c.amountPaid??0),0);
   const pending=mine.filter(c=>(c.status||'').toUpperCase()==='PENDING').reduce((s,c)=>s+Number(c.amount??c.amountPaid??0),0);
@@ -97,22 +139,23 @@ async function loadAll(){
   document.getElementById('cnt').textContent=mine.length;
   document.getElementById('expected').textContent='TZS '+expectedYear.toLocaleString();
   document.getElementById('lastPaid').textContent='TZS '+last.toLocaleString();
-  document.getElementById('list').innerHTML=mine.length?mine.map(c=>`<div class="row"><div class="info"><b>${c.type||c.contributionTypeName||'-'} - ${Number(c.amount??c.amountPaid??0).toLocaleString()} TZS</b><small>${c.method||'PBZ'} • Ref: ${c.ref||'-'} • ${c.datePaid||(c.createdAt?c.createdAt.slice(0,10):'')}</small></div><div class="amt">${(c.status||'').toUpperCase()==='VERIFIED'?'✅ THIBITISHWA':'⏳ INASUBIRI'}</div></div>`).join(''):'<div class="empty">Hakuna mchango bado.</div>';
+  document.getElementById('list').innerHTML=mine.length?mine.map(c=>`<div class="row"><div class="info"><b>${c.type||c.contributionTypeName||'-'} - ${Number(c.amount??c.amountPaid??0).toLocaleString()} TZS</b><small>${c.method||'PBZ'} • Ref: ${c.ref||'-'} • ${c.datePaid||(c.createdAt?c.createdAt.slice(0,10):'')}</small></div><div class="amt">${(c.status||'').toUpperCase()==='VERIFIED'?'✅ THIBITISHWA':'⏳ INASUBIRI UTHIBITISHO WA MUHASIBU'}</div></div>`).join(''):'<div class="empty">Hakuna mchango bado.</div>';
   updateReport();
 }
+// === 3. MWANACHAMA ANATUMA - INAKWENDA PENDING ===
 async function sendCont(btn){
   const sel=document.getElementById('typeSelect');const opt=sel.options[sel.selectedIndex];
   const typeName=opt?(opt.dataset.name||opt.text.split(' - ')[0]):'';
   const typeId=sel.value;const amount=document.getElementById('amount').value;const method=document.getElementById('method').value;const ref=document.getElementById('ref').value.trim();
   if(!typeId||typeName.includes('Tengeneza aina')||typeName.includes('Hakuna aina')){alert('Hakuna Aina ya Mchango - Mwambie Muhasibu atengeneze kwanza');return;}
-  if(!amount){alert('Weka kiasi');return;} if(!ref){alert('Weka Ref');return;}
+  if(!amount||Number(amount)<=0){alert('Weka kiasi chako');return;} if(!ref){alert('Weka Ref');return;}
   btn.disabled=true;btn.textContent='⏳ Inatuma...';
   const r=await fetch(API+'/api/contributions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({userId:Number(user.id),memberId:Number(user.id),type:typeName,contributionTypeName:typeName,contributionTypeId:Number(typeId),amount:Number(amount),amountPaid:Number(amount),method:method,ref:ref,status:'PENDING'})});
   const tx=await r.text();let d={};try{d=tx?JSON.parse(tx):{};}catch(e){}
-  document.getElementById('msg').textContent=r.ok?'✅ Mchango umetumwa! Subiri uthibitisho.':'❌ '+(d.error||'Imeshindwa');
+  document.getElementById('msg').textContent=r.ok?'✅ Mchango umetumwa! Subiri Muhasibu athibitishe.':'❌ '+(d.error||'Imeshindwa');
   document.getElementById('msg').style.color=r.ok?'#059669':'#dc2626';
   if(r.ok){document.getElementById('ref').value='';loadAll();}
-  btn.disabled=false;btn.textContent='📤 Tuma Mchango';
+  btn.disabled=false;btn.textContent='📤 Tuma Mchango - Subiri Uthibitisho wa Muhasibu';
 }
 function updateReport(){
   const type=document.getElementById('reportType').value;
