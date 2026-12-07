@@ -27,8 +27,7 @@ public class User {
   private String address;
   private String reason;
 
-  // === IMEBADILISHWA: photo sasa ni TEXT, haina kikomo ===
-  @Lob
+  // ✅ IMEFIXIWA: Hakuna @Lob tena - ni TEXT tu
   @Column(name = "photo", columnDefinition = "TEXT")
   private String photo; // Picha - Base64
 
