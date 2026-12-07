@@ -23,6 +23,16 @@ public class AuthController {
     this.jwt = jwt;
   }
 
+  // ✅ KINGA: Kama photo inashida, rudi "" tu, usiharibu login
+  private String safePhoto(User u) {
+    try {
+      String p = u.getPhoto();
+      return p == null ? "" : p;
+    } catch (Exception e) {
+      return "";
+    }
+  }
+
   @GetMapping("/ping")
   public Map<String, String> ping() {
     return Map.of("status", "OK");
@@ -94,9 +104,9 @@ public class AuthController {
       String group = u.getGroupName() == null ? "" : u.getGroupName();
       String name = u.getFullName() == null ? "" : u.getFullName();
       String role = u.getRole() == null ? "" : u.getRole();
-      String photo = u.getPhoto() == null ? "" : u.getPhoto();
+      // ✅ IMEFIXIWA: usisome photo moja kwa moja
+      String photo = safePhoto(u);
 
-      // ✅ ILIYOREKEBISHWA: generateToken(phone, role, group, id)
       String token = jwt.generateToken(u.getPhone(), role, group, u.getId());
 
       Map<String, Object> user = new HashMap<>();
@@ -148,7 +158,8 @@ public class AuthController {
       m.put("dob", u.getDob() == null ? "" : u.getDob().toString());
       m.put("address", u.getAddress() == null ? "" : u.getAddress());
       m.put("reason", u.getReason() == null ? "" : u.getReason());
-      m.put("photo", u.getPhoto() == null ? "" : u.getPhoto());
+      // ✅ IMEFIXIWA hapa pia
+      m.put("photo", safePhoto(u));
       out.add(m);
     }
     return out;
