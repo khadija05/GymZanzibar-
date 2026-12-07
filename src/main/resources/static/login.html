@@ -20,6 +20,10 @@ button.main:disabled{opacity:.6}
 .msg{text-align:center;margin-top:12px;font-weight:700;font-size:13px;min-height:20px}
 .hidden{display:none!important}
 .member-box{background:#ecfeff;border:1px dashed #06b6d4;border-radius:14px;padding:12px;margin-top:12px}
+#photoSize{font-size:12px;font-weight:800;margin-top:6px;min-height:16px}
+#photoSize.ok{color:#059669}#photoSize.warn{color:#d97706}#photoSize.bad{color:#dc2626}
+.photo-progress{height:6px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:6px;display:none}
+.photo-progress div{height:100%;width:0%;transition:width .3s;background:#059669}
 </style>
 </head>
 <body>
@@ -83,6 +87,10 @@ button.main:disabled{opacity:.6}
       <label>Picha Yako</label>
       <input id="rPhoto" type="file" accept="image/*">
       <img id="preview" style="width:80px;height:80px;object-fit:cover;border-radius:50%;margin-top:8px;display:none">
+      <!-- MPYA: Inaonyesha size ya picha -->
+      <div id="photoSize"></div>
+      <div class="photo-progress" id="photoProgress"><div id="photoBar"></div></div>
+      <small style="color:#94a3b8;font-size:11px;display:block;margin-top:4px">Ukubwa unaoruhusiwa: <b>chini ya 500KB</b>. Ukichagua kubwa, itapunguzwa yenyewe.</small>
     </div>
 
     <label>Password *</label>
@@ -108,12 +116,74 @@ function toggleMemberFields(){
 }
 toggleMemberFields();
 
+// === MPYA: Kuonyesha + Kupunguza Size ya Picha ===
+function formatSize(bytes){
+  if(bytes < 1024) return bytes + ' B';
+  if(bytes < 1024*1024) return (bytes/1024).toFixed(1) + ' KB';
+  return (bytes/(1024*1024)).toFixed(2) + ' MB';
+}
+function showSize(bytes, compressedBytes){
+  const el = document.getElementById('photoSize');
+  const bar = document.getElementById('photoBar');
+  document.getElementById('photoProgress').style.display = 'block';
+  const pct = Math.min(100, (bytes / (500*1024)) * 100);
+  bar.style.width = pct + '%';
+  bar.style.background = bytes <= 500*1024 ? '#059669' : bytes <= 1024*1024 ? '#f59e0b' : '#dc2626';
+  if(compressedBytes){
+    el.className = 'ok';
+    el.textContent = '✅ Picha imepunguzwa: ' + formatSize(bytes) + ' → ' + formatSize(compressedBytes) + ' (Sawa!)';
+  } else if(bytes <= 500*1024){
+    el.className = 'ok';
+    el.textContent = '✅ Ukubwa wa picha: ' + formatSize(bytes) + ' (Sawa!)';
+  } else if(bytes <= 2*1024*1024){
+    el.className = 'warn';
+    el.textContent = '⚠️ Picha ni kubwa: ' + formatSize(bytes) + ' — Inapunguzwa...';
+  } else {
+    el.className = 'bad';
+    el.textContent = '❌ Picha ni kubwa sana: ' + formatSize(bytes) + ' — Inapunguzwa...';
+  }
+}
+function compressImage(dataUrl, maxKB, callback){
+  const img = new Image();
+  img.onload = () => {
+    let w = img.width, h = img.height;
+    let quality = 0.8;
+    const maxDim = 600;
+    const scale = Math.min(1, maxDim / Math.max(w, h));
+    w = Math.round(w * scale); h = Math.round(h * scale);
+    const canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0, w, h);
+    let result = canvas.toDataURL('image/jpeg', quality);
+    while(result.length * 0.75 > maxKB * 1024 && quality > 0.2){
+      quality -= 0.15;
+      result = canvas.toDataURL('image/jpeg', quality);
+    }
+    callback(result);
+  };
+  img.src = dataUrl;
+}
+
 document.getElementById('rPhoto').addEventListener('change', e=>{
   const f = e.target.files[0]; if(!f) return;
+  // 1. Mwambie size mara moja
+  showSize(f.size, null);
   const reader = new FileReader();
   reader.onload = ev=>{
-    memberPhotoBase64 = ev.target.result;
-    const p = document.getElementById('preview'); p.src = memberPhotoBase64; p.style.display='block';
+    const original = ev.target.result;
+    // 2. Kama kubwa kuliko 500KB, punguza yenyewe
+    if(f.size > 500*1024){
+      compressImage(original, 500, (compressed) => {
+        memberPhotoBase64 = compressed;
+        const compressedBytes = Math.round(compressed.length * 0.75);
+        const p = document.getElementById('preview'); p.src = compressed; p.style.display='block';
+        showSize(f.size, compressedBytes);
+      });
+    } else {
+      memberPhotoBase64 = original;
+      const p = document.getElementById('preview'); p.src = original; p.style.display='block';
+    }
   };
   reader.readAsDataURL(f);
 });
@@ -144,6 +214,10 @@ async function doReg(btn){
   const role = document.getElementById('rRole').value;
   const isMember = role==='MWANACHAMA';
   const msg = document.getElementById('regMsg');
+  // Kama picha bado kubwa sana, kataa kabla ya kutuma
+  if(isMember && memberPhotoBase64 && memberPhotoBase64.length * 0.75 > 800*1024){
+    msg.textContent='❌ Picha bado kubwa sana. Chagua picha nyingine ndogo.'; msg.style.color='#dc2626'; return;
+  }
   const body = {
     fullName: document.getElementById('rName').value.trim(),
     phone: document.getElementById('rPhone').value.trim(),
