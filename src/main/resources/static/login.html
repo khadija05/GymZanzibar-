@@ -23,7 +23,6 @@ button.main:disabled{opacity:.6}
 .msg.hide{opacity:0}
 .hidden{display:none!important}
 .member-box{background:#ecfeff;border:1px dashed #06b6d4;border-radius:14px;padding:12px;margin-top:12px}
-.admin-box{background:#fef3c7;border:1px dashed #f59e0b;border-radius:14px;padding:12px;margin-top:12px;text-align:center;font-size:13px;color:#92400e}
 #photoSize{font-size:12px;font-weight:800;margin-top:6px;min-height:16px}
 #photoSize.ok{color:#059669}#photoSize.warn{color:#d97706}#photoSize.bad{color:#dc2626}
 .photo-progress{height:6px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:6px;display:none}
@@ -32,7 +31,6 @@ button.main:disabled{opacity:.6}
 </head>
 <body>
 <div class="card">
-  <!-- ✅ MPYA: Button ya kurudi Index -->
   <button class="back" onclick="location.href='index.html'">← Rudi Nyumbani</button>
 
   <div class="logo"><b>🏋️ GYM Zanzibar</b><p>Kwezi • Stone Town • Zanzibar</p></div>
@@ -49,8 +47,7 @@ button.main:disabled{opacity:.6}
     <input id="lPass" type="password" placeholder="Password yako">
     <button class="main" onclick="doLogin(this)">Ingia →</button>
     <p id="loginMsg" class="msg"></p>
-    <!-- ✅ MPYA: Pia chini -->
-    <button class="back" style="margin-top:12px" onclick="location.href='index.html'">🏠 Rudi kwenye Ukurasa wa Mwanzo</button>
+    <button class="back" style="margin-top:12px" onclick="location.href='index.html'">← Rudi Nyumbani</button>
   </div>
 
   <!-- JISAJILI -->
@@ -74,16 +71,7 @@ button.main:disabled{opacity:.6}
       <option value="NAIBU_KATIBU">Naibu Katibu</option>
       <option value="MUHASIBU">Muhasibu</option>
       <option value="NAIBU_MUHASIBU">Naibu Muhasibu</option>
-      <!-- ✅ MPYA: ADMIN -->
-      <option value="ADMIN">👑 ADMIN (Msimamizi Mkuu)</option>
     </select>
-
-    <!-- ✅ MPYA: Ujumbe ukichagua ADMIN -->
-    <div id="adminNote" class="admin-box hidden">
-      👑 <b>Unajisajili kama ADMIN</b><br>
-      Akaunti ya ADMIN inaingia moja kwa moja, hahitaji kuthibitishwa.
-      Hakikisha namba hii ni ya msimamizi wa kweli.
-    </div>
 
     <div id="memberFields" class="member-box">
       <b style="font-size:14px">📋 Taarifa za Mwanachama</b>
@@ -111,7 +99,7 @@ button.main:disabled{opacity:.6}
     <input id="rPass" type="password" placeholder="Atatumia kuingia">
     <button class="main" onclick="doReg(this)">Jisajili →</button>
     <p id="regMsg" class="msg"></p>
-    <button class="back" style="margin-top:12px" onclick="location.href='index.html'">🏠 Rudi Nyumbani</button>
+    <button class="back" style="margin-top:12px" onclick="location.href='index.html'">← Rudi Nyumbani</button>
   </div>
 </div>
 
@@ -139,13 +127,9 @@ function showTab(t){
   document.getElementById('tabReg').classList.toggle('on', t==='reg');
 }
 
-// ✅ MPYA: Kama ni ADMIN, ficha memberFields, onyesha adminNote
 function toggleMemberFields(){
-  const role = document.getElementById('rRole').value;
-  const isMember = role === 'MWANACHAMA';
-  const isAdmin = role === 'ADMIN';
+  const isMember = document.getElementById('rRole').value === 'MWANACHAMA';
   document.getElementById('memberFields').style.display = isMember ? 'block' : 'none';
-  document.getElementById('adminNote').classList.toggle('hidden', !isAdmin);
 }
 toggleMemberFields();
 
