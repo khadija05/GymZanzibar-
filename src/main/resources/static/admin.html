@@ -3,33 +3,72 @@
 <title>Admin • Gym Zanzibar</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
-body{background:#070b14;color:#fff;min-height:100vh;padding:16px;padding-bottom:40px}
+body{
+  background:
+    radial-gradient(600px 300px at 10% 0%, rgba(124,58,237,.45), transparent 60%),
+    radial-gradient(600px 300px at 90% 10%, rgba(6,182,212,.45), transparent 60%),
+    radial-gradient(500px 300px at 50% 100%, rgba(34,197,94,.25), transparent 60%),
+    #070b14;
+  background-attachment:fixed;
+  color:#fff;min-height:100vh;padding:16px;padding-bottom:40px
+}
 .top{max-width:900px;margin:0 auto}
-.header{background:linear-gradient(135deg,#7c3aed,#06b6d4);border-radius:22px;padding:20px;position:relative;overflow:hidden}
+.header{
+  background:linear-gradient(135deg, rgba(124,58,237,.95), rgba(6,182,212,.95));
+  border:1px solid rgba(255,255,255,.25);
+  box-shadow:0 20px 40px rgba(0,0,0,.4);
+  border-radius:22px;padding:20px;position:relative;overflow:hidden
+}
 .header:before{content:"💪";position:absolute;right:16px;top:8px;font-size:64px;opacity:.25}
-.header h1{font-size:24px}.header p{opacity:.9;font-size:13px;margin-top:4px}
-.pill{display:inline-flex;gap:6px;align-items:center;background:rgba(0,0,0,.3);padding:6px 10px;border-radius:999px;font-size:12px;margin-top:12px}
+.header h1{font-size:24px;line-height:1.2}.header p{opacity:.9;font-size:13px;margin-top:4px}
+.pill{display:inline-flex;gap:6px;align-items:center;background:rgba(0,0,0,.35);padding:7px 12px;border-radius:999px;font-size:12px;margin-top:12px;max-width:100%;word-break:break-all}
+.home-btn{width:100%;background:rgba(255,255,255,.95);color:#0f172a;border:0;padding:13px;border-radius:999px;font-weight:900;cursor:pointer;margin-top:12px;font-size:14px}
+.home-btn:hover{background:#fff}
 .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0}
-.stat{background:#111827;border:1px solid #1f2937;border-radius:16px;padding:14px;text-align:center}
+.stat{background:rgba(17,24,39,.85);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.25)}
 .stat b{font-size:22px;display:block}.stat span{font-size:11px;color:#9ca3af}
 .search{display:flex;gap:8px;margin-bottom:12px}
-.search input{flex:1;background:#111827;border:1px solid #1f2937;color:#fff;padding:13px;border-radius:14px;outline:none}
-.btn{border:0;border-radius:14px;padding:13px 16px;font-weight:800;cursor:pointer}
+.search input{flex:1;background:#111827;border:1px solid #1f2937;color:#fff;padding:13px;border-radius:14px;outline:none;min-width:0}
+.btn{border:0;border-radius:14px;padding:13px 16px;font-weight:800;cursor:pointer;white-space:nowrap}
 .btn-green{background:#22c55e;color:#000}.btn-red{background:#ef4444;color:#fff}.btn-ghost{background:#1f2937;color:#fff}
-.card{background:#111827;border:1px solid #1f2937;border-radius:18px;padding:14px;margin-bottom:10px;display:flex;gap:12px;align-items:center}
+.card{background:rgba(17,24,39,.9);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:14px;margin-bottom:10px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 20px rgba(0,0,0,.2)}
 .avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;flex-shrink:0}
 .card-info{flex:1;min-width:0}.card-info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card-info span{font-size:12px;color:#9ca3af}
-.badge{font-size:11px;padding:4px 8px;border-radius:999px;font-weight:800}.badge-admin{background:#f59e0b;color:#000}.badge-user{background:#374151}.badge-on{background:#14532d;color:#4ade80}.badge-off{background:#7f1d1d;color:#fca5a5}
+.badge{font-size:11px;padding:4px 8px;border-radius:999px;font-weight:800;display:inline-block;margin-top:4px}.badge-admin{background:#f59e0b;color:#000}.badge-user{background:#374151}.badge-on{background:#14532d;color:#4ade80}.badge-off{background:#7f1d1d;color:#fca5a5}
 .actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.actions button{border:0;border-radius:999px;padding:7px 10px;font-size:12px;font-weight:800;cursor:pointer}
 .on{background:#22c55e}.off{background:#f59e0b}.del{background:#ef4444;color:#fff}
 #log{background:#020617;border:1px solid #1f2937;padding:12px;border-radius:14px;font-size:12px;white-space:pre-wrap;word-break:break-all;margin-bottom:12px;display:none}
 .empty{text-align:center;padding:30px;color:#9ca3af}
+
+/* ✅ RESPONSIVE */
+@media(max-width:600px){
+  body{padding:10px;padding-bottom:30px}
+  .header{padding:16px;border-radius:18px}
+  .header h1{font-size:20px;padding-right:50px}
+  .header:before{font-size:48px}
+  .stats{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .stat{padding:10px 6px}
+  .stat b{font-size:18px}
+  .search{flex-wrap:wrap}
+  .search input{flex:1 1 100%}
+  .search .btn{flex:1}
+  .card{align-items:flex-start;padding:12px}
+  .avatar{width:42px;height:42px;font-size:16px}
+  .card-info b{font-size:14px;white-space:normal}
+  .actions button{flex:1}
+}
+@media(max-width:380px){
+  .stats{grid-template-columns:1fr 1fr}
+  .stats .stat:last-child{grid-column:span 2}
+  .header h1{font-size:18px}
+}
 </style></head><body>
 <div class="top">
   <div class="header">
     <h1>🏋️ Gym Zanzibar — Admin</h1>
     <p>Simamia wanachama, thibitisha akaunti na futa akaunti</p>
     <div class="pill" id="info">Inapakia...</div>
+    <button class="home-btn" onclick="location.href='index.html'">← Rudi Nyumbani</button>
   </div>
 
   <div class="stats">
@@ -59,7 +98,6 @@ function showLog(t){ const l=document.getElementById('log'); l.style.display='bl
 
 async function load(){
   showLog('Inajaribu kuunganisha na Backend...');
-  // 1. PING kwanza
   try{
     const p=await fetch(API+'/api/auth/ping');
     if(!p.ok) throw new Error('PING status '+p.status);
@@ -68,7 +106,6 @@ async function load(){
     document.getElementById('list').innerHTML='<div class="empty">❌ Haijaunganishwa na Backend</div>';
     return;
   }
-  // 2. USERS
   try{
     const r=await fetch(API+'/api/admin/users',{headers:{'Authorization':'Bearer '+token}});
     const t=await r.text();
