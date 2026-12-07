@@ -31,7 +31,17 @@ public class AdminController {
       a.getAuthority().equalsIgnoreCase("ADMIN") ||
       a.getAuthority().equalsIgnoreCase("ROLE_ADMIN"));
   }
-
+@GetMapping("/debug")
+public ResponseEntity<?> debug(HttpServletRequest req) {
+  var auth = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
+  return ResponseEntity.ok(Map.of(
+    "phone_attr", String.valueOf(req.getAttribute("phone")),
+    "role_attr", String.valueOf(req.getAttribute("role")),
+    "auth_name", auth == null ? "null" : String.valueOf(auth.getName()),
+    "authorities", auth == null ? "null" : auth.getAuthorities().toString(),
+    "authenticated", auth == null ? false : auth.isAuthenticated()
+  ));
+}
   @GetMapping("/users")
   public ResponseEntity<?> users(HttpServletRequest req) {
     if (!isAdmin(req)) return ResponseEntity.status(403).body(Map.of("error", "Si Admin - role: " + req.getAttribute("role")));
