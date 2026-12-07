@@ -11,14 +11,53 @@ header b{font-size:clamp(15px,4.5vw,18px)}
 .info{flex:1;min-width:160px}.info b{display:block;font-size:14px;word-break:break-word}.info small{color:#64748b;font-size:12px;word-break:break-word}
 button{border:0;padding:9px 14px;border-radius:999px;font-weight:800;cursor:pointer;font-size:13px;white-space:nowrap}
 .on{background:#dcfce7;color:#15803d}.off{background:#fee2e2;color:#dc2626}.out{background:#fff;color:#0891b2}
-@media(max-width:480px){body{padding:8px}.row{flex-direction:column;align-items:flex-start}.row button{width:100%}}
+.del{background:#dc2626;color:#fff}.del:disabled{background:#e2e8f0;color:#94a3b8}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:480px){body{padding:8px}.row{flex-direction:column;align-items:flex-start}.row button{width:100%}.btns{width:100%}}
 </style></head>
 <body><div class="wrap"><header><b>🛡️ ADMIN - GYM Zanzibar</b><button class="out" onclick="logout()">Toka</button></header>
 <div class="card"><h3>👥 Watumiaji Wote — Thibitisha ACTIVE</h3><div id="list" style="margin-top:12px">Inapakia...</div></div></div>
 <script>
 const API='https://gymzanzibar-3.onrender.com';const token=localStorage.getItem('token');const user=JSON.parse(localStorage.getItem('user')||'{}');
 if(!token||user.role!=='ADMIN') location.href='login.html';function logout(){localStorage.clear();location.href='login.html';}
-async function load(){const r=await fetch(API+'/api/admin/users',{headers:{Authorization:'Bearer '+token}});const d=await r.json();document.getElementById('list').innerHTML=d.map(u=>`<div class="row"><div class="info"><b>${u.fullName} (${u.role})</b><small>${u.phone} • Kikundi: ${u.groupName} • ${u.active?'✅ ACTIVE':'⏳ INASUBIRI'}</small></div><button class="${u.active?'off':'on'}" onclick="toggle(${u.id},${!u.active})">${u.active?'Zima':'Washa ACTIVE'}</button></div>`).join('');}
+async function load(){
+  const r=await fetch(API+'/api/admin/users',{headers:{Authorization:'Bearer '+token}});
+  const d=await r.json();
+  document.getElementById('list').innerHTML=d.map(u=>{
+    const isMe = String(u.id)===String(user.id);
+    return `<div class="row"><div class="info"><b>${u.fullName} (${u.role})</b><small>${u.phone} • Kikundi: ${u.groupName} • ${u.active?'✅ ACTIVE':'⏳ INASUBIRI'}</small></div>
+    <div class="btns">
+      <button class="${u.active?'off':'on'}" onclick="toggle(${u.id},${!u.active})">${u.active?'Zima':'Washa ACTIVE'}</button>
+      <button class="del" onclick="deleteUser(${u.id},'${(u.fullName||'').replace(/'/g,"")}')" ${isMe?'disabled title="Huwezi kujifuta"':''}>🗑️ Futa Account</button>
+    </div></div>`;
+  }).join('');
+}
 async function toggle(id,val){await fetch(API+'/api/admin/users/'+id+'/active',{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({active:val})});load();}
+// === FUTA ACCOUNT ===
+async function deleteUser(id, name){
+  if(!confirm('⚠️ Uko sure unataka KUFUTA account ya:\n\n'+name+'\n\nAccount na michango yake yote yatafutwa! Hii hairudishwi.')) return;
+  const typed = prompt('Ili kuthibitisha, andika FUTA hapa chini:');
+  if(!typed || typed.trim().toUpperCase() !== 'FUTA'){ alert('Ume ghairi. Account haijafutwa.'); return; }
+  // Jaribu endpoint ya Admin kwanza, halafu za kawaida
+  const urls = [
+    API+'/api/admin/users/'+id,
+    API+'/api/auth/users/'+id,
+    API+'/api/auth/members/'+id
+  ];
+  let ok = false;
+  for(const url of urls){
+    try{
+      const r = await fetch(url, {method:'DELETE', headers:{Authorization:'Bearer '+token}});
+      if(r.ok){ ok = true; break; }
+    }catch(e){}
+  }
+  if(ok){ alert('✅ Account ya '+name+' imefutwa!'); load(); }
+  else{
+    // Kama Backend haina DELETE, muulize azime tu
+    if(confirm('Backend haina DELETE bado. Nizime account ya '+name+' badala yake? Hataweza kuingia tena.')){
+      await toggle(id, false);
+    }
+  }
+}
 load();
 </script></body></html>
