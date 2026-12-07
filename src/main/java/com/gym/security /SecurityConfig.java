@@ -30,8 +30,7 @@ public class SecurityConfig {
       .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
       .authorizeHttpRequests(auth -> auth
         .requestMatchers("/api/auth/**").permitAll()
-        // === FIX YA MWISHO: Spring asiaangalie role, Controller ndo ataangalia ===
-        .requestMatchers("/api/admin/**").permitAll()
+        .requestMatchers("/api/admin/**").permitAll() // Ukaguzi unafanywa na AdminController
         .anyRequest().authenticated()
       )
       .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
@@ -42,7 +41,7 @@ public class SecurityConfig {
   public CorsConfigurationSource corsConfigurationSource() {
     CorsConfiguration c = new CorsConfiguration();
     c.setAllowedOriginPatterns(List.of("*"));
-    c.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+    c.setAllowedMethods(List.of("GET","POST","PUT","DELETE","OPTIONS"));
     c.setAllowedHeaders(List.of("*"));
     c.setAllowCredentials(true);
     UrlBasedCorsConfigurationSource s = new UrlBasedCorsConfigurationSource();
