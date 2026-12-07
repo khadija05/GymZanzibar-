@@ -1,126 +1,153 @@
-<!DOCTYPE html><html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Muhasibu - GYM Zanzibar</title>
+<!DOCTYPE html><html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mwanachama - GYM Zanzibar</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#f0fdff;color:#164e63;padding-bottom:calc(70px + env(safe-area-inset-bottom));overflow-x:hidden}
-header{background:linear-gradient(135deg,#06b6d4,#0891b2);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:20;box-shadow:0 4px 18px rgba(8,145,178,.3)}
+body{background:#f0fdf4;color:#14532d;padding-bottom:calc(70px + env(safe-area-inset-bottom));overflow-x:hidden}
+header{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:20;box-shadow:0 4px 18px rgba(22,163,74,.3)}
 header .l{font-weight:900;font-size:clamp(15px,4.5vw,19px);line-height:1.2}
 header .l small{font-weight:600;font-size:11px;background:rgba(255,255,255,.25);padding:3px 8px;border-radius:999px;display:inline-block;margin-top:4px}
-.out{background:#fff;color:#0891b2;border:0;padding:9px 14px;border-radius:999px;font-weight:800;font-size:13px;cursor:pointer;flex-shrink:0}
+.out{background:#fff;color:#16a34a;border:0;padding:9px 14px;border-radius:999px;font-weight:800;font-size:13px;cursor:pointer;flex-shrink:0}
 .wrap{max-width:960px;margin:0 auto;padding:12px;width:100%}
 .top{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
 .stat{background:#fff;padding:13px;border-radius:16px;display:flex;gap:10px;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.05)}
-.stat b{font-size:clamp(13px,4vw,20px);color:#0891b2;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stat small{color:#64748b;font-size:11px}
+.stat b{font-size:clamp(13px,4vw,20px);color:#16a34a;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stat small{color:#64748b;font-size:11px}
 .card{background:#fff;padding:clamp(14px,4vw,22px);border-radius:18px;margin-bottom:12px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
 .card h3{font-size:clamp(14px,4vw,17px);margin-bottom:10px}
 label{font-size:12px;font-weight:700;color:#334155;display:block;margin:10px 0 5px}
 input,select{width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:12px;font-size:16px;outline:none;background:#fff}
-input:focus,select:focus{border-color:#06b6d4}
-.btn{width:100%;padding:14px;border:0;border-radius:12px;background:#06b6d4;color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin-top:14px}
+input:focus,select:focus{border-color:#22c55e}
+.btn{width:100%;padding:14px;border:0;border-radius:12px;background:#22c55e;color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin-top:14px}
 .btn:active{transform:scale(.98)}
-.row{display:flex;gap:10px;align-items:center;padding:11px;border:1px solid #f1f5f9;background:#f8feff;border-radius:13px;margin-bottom:8px;flex-wrap:wrap}
+.row{display:flex;gap:10px;align-items:center;padding:11px;border:1px solid #f1f5f9;background:#f8fefc;border-radius:13px;margin-bottom:8px;flex-wrap:wrap}
 .row .info{flex:1;min-width:140px}.row .info b{font-size:14px;display:block}.row .info small{color:#64748b;font-size:11px;display:block}
 .row .amt{font-weight:900;color:#059669;font-size:13px}
-.row .btns{display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap}
-.del,.edit{border:0;padding:7px 10px;border-radius:999px;font-weight:700;font-size:12px;cursor:pointer}.del{background:#fee2e2;color:#dc2626}.edit{background:#e0f2fe;color:#0369a1}.print{background:#dcfce7;color:#166534}
+.badge{padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800}.badge.pending{background:#fef3c7;color:#92400e}.badge.verified{background:#dcfce7;color:#166534}
 .empty{text-align:center;color:#94a3b8;padding:18px;font-size:13px}
 #msg{text-align:center;font-size:13px;margin-top:10px;font-weight:700;min-height:18px}
+.hint{font-size:12px;color:#64748b;margin-top:4px}
 .bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;padding:9px 0 calc(9px + env(safe-area-inset-bottom));z-index:20}
-.bottom a{text-decoration:none;color:#64748b;font-size:11px;text-align:center;font-weight:700;display:flex;flex-direction:column;gap:1px;flex:1}.bottom a.active{color:#0891b2}.bottom span{font-size:20px}
+.bottom a{text-decoration:none;color:#64748b;font-size:11px;text-align:center;font-weight:700;display:flex;flex-direction:column;gap:1px;flex:1}.bottom a.active{color:#16a34a}.bottom span{font-size:20px}
 @media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:absolute;left:0;top:0;width:100%;border:none!important;padding:0!important}}
-@media(max-width:480px){.wrap{padding:8px}.top{gap:8px}.stat{padding:10px}.card{padding:13px}.row{flex-direction:column;align-items:flex-start}.row .btns{width:100%}.row .btns button{flex:1}}
+@media(max-width:480px){.wrap{padding:8px}.top{gap:8px}.stat{padding:10px}.card{padding:13px}}
 </style></head>
-<body><header><div class="l">💰 GYM Zanzibar<br><small id="gName">Kikundi</small></div><button class="out" onclick="logout()">Toka →</button></header>
-<div class="wrap"><div class="top"><div class="stat"><div>💰</div><div><small>Jumla ya Michango</small><b id="total">TZS 0</b></div></div><div class="stat"><div>🧾</div><div><small>Michango Yote</small><b id="cnt">0</b></div></div><div class="stat" style="border:2px solid #fee2e2;background:#fef2f2"><div>⚠️</div><div><small style="color:#dc2626">Wanadaiwa (Kikundi)</small><b id="totalOwed" style="color:#dc2626">TZS 0</b></div></div><div class="stat"><div>🎯</div><div><small>Anayotakiwa / Mwaka</small><b id="totalExpected">TZS 0</b></div></div></div>
-<div class="card"><h3 id="typeTitle">➕ Aina Mpya ya Mchango</h3><div><label>Jina la Mchango</label><input id="tName" placeholder="Mf: Mchango wa Wiki"></div><div><label>Kiasi (TZS)</label><input id="tAmount" type="number" placeholder="10000"></div><div><label>Mara ngapi kwa Mwaka</label><input id="tTimes" type="number" placeholder="52"></div><button class="btn" id="typeBtn" onclick="saveType(this)">Sajili Aina →</button><div id="typeList" style="margin-top:12px"></div></div>
-<div class="card"><h3 id="contTitle">💵 Sajili Mchango wa Mwanachama</h3><div><label>Chagua Mwanachama</label><select id="memberId"><option>Inapakia...</option></select></div><div><label>Chagua Aina ya Mchango</label><select id="typeId"><option>Inapakia...</option></select></div><div><label>Kiasi Kilicholipwa (TZS)</label><input id="amountPaid" type="number" placeholder="10000"></div><button class="btn" id="contBtn" onclick="saveCont(this)">Sajili Mchango →</button><button class="btn" id="cancelCont" onclick="cancelContEdit()" style="display:none;background:#94a3b8">Ghairi Kuhariri</button><div id="msg"></div></div>
-<div class="card"><h3>📋 Michango ya Hivi Karibuni</h3><div id="list"><div class="empty">Inapakia...</div></div></div>
-<div class="card"><h3>👥 Wanachama na Madeni Yao</h3><div id="memberOwedList"><div class="empty">Inapakia...</div></div></div>
-<div class="card"><h3>🖨️ Ripoti ya Muhasibu</h3>
-<label>Ripoti ya Nani?</label><select id="reportWho" onchange="updateReport()"><option value="all">Kikundi Kizima</option><option value="one">Mwanachama Mmoja</option></select>
-<div id="oneRow" style="display:none"><label>Chagua Mwanachama</label><select id="reportMember" onchange="updateReport()"></select></div>
+<body><header><div class="l">🏋️ GYM Zanzibar<br><small id="gName">Kikundi</small></div><button class="out" onclick="logout()">Toka →</button></header>
+<div class="wrap">
+<div style="background:#fff;padding:14px;border-radius:16px;margin-bottom:12px;box-shadow:0 4px 14px rgba(0,0,0,.05)"><b style="font-size:18px">Karibu, <span id="uName">-</span> 👋</b><br><small style="color:#64748b">MWANACHAMA • Kikundi: <span id="uGroup">-</span></small><br><small style="color:#64748b">📞 <span id="uPhone">-</span></small></div>
+<div class="top">
+<div class="stat"><div>✅</div><div><small>Jumla Niliolipa</small><b id="totalPaid">TZS 0</b></div></div>
+<div class="stat" style="border:2px solid #fee2e2;background:#fef2f2"><div>⚠️</div><div><small style="color:#dc2626">Anadaiwa</small><b id="owed" style="color:#dc2626">TZS 0</b></div></div>
+<div class="stat"><div>⏳</div><div><small>Inasubiri</small><b id="pending">TZS 0</b></div></div>
+<div class="stat"><div>🧾</div><div><small>Michango Yangu</small><b id="cnt">0</b></div></div>
+<div class="stat"><div>🎯</div><div><small>Anayotakiwa / Mwaka</small><b id="expected">TZS 0</b></div></div>
+<div class="stat"><div>💰</div><div><small>Wa Mwisho</small><b id="lastPaid">TZS 0</b></div></div>
+</div>
+<div class="card"><h3>👤 Taarifa Zangu</h3><div id="profileInfo" style="font-size:13px;color:#334155;line-height:1.8"></div></div>
+
+<!-- === TOA MCHANGO === -->
+<div class="card"><h3>💰 Toa Mchango Sasa</h3><p style="font-size:13px;color:#475569;line-height:1.6">Lipa kwanza, kisha jaza hapa chini:<br>📱 PBZ: 0887387001 - Khadija Denge<br>📱 M-Pesa: 077... - Khadija Denge<br>Baada ya kulipa, weka Ref hapo chini.</p>
+<div><label>1️⃣ Chagua Aina ya Mchango Unaolipia</label><select id="typeSelect" onchange="onTypeChange()"><option>Inapakia...</option></select><div class="hint" id="typeHint"></div></div>
+<div><label>2️⃣ Kiasi (TZS) — Kimejiset Kiotomatiki, Unaweza Kubadilisha</label><input id="amount" type="number" inputmode="numeric" placeholder="Mf: 10000"><div class="hint">👆 Kiasi cha Aina kimejaza hapa. Kama umelipa tofauti, badilisha hapa kuweka kiwango chako halisi.</div></div>
+<div><label>3️⃣ Njia Uliyolipia</label><select id="method"><option value="PBZ">PBZ</option><option value="M-PESA">M-PESA</option><option value="CASH">CASH</option></select></div>
+<div><label>4️⃣ Ref / Namba ya Muamala</label><input id="ref" placeholder="Mf: PBZ123456"></div>
+<button class="btn" id="sendBtn" onclick="sendCont(this)">📤 Tuma Mchango — Subiri Uthibitisho</button><div id="msg"></div></div>
+
+<div class="card"><h3>🧾 Historia ya Michango Yangu</h3><div id="list"><div class="empty">Inapakia...</div></div></div>
+
+<!-- === RIPOTI === -->
+<div class="card"><h3>🖨️ Ripoti ya Michango Yangu</h3>
 <label>Chagua Aina ya Ripoti</label><select id="reportType" onchange="updateReport()"><option value="month">Kwa Mwezi</option><option value="year">Kwa Mwaka</option><option value="all">Michango Yote</option></select>
 <div id="monthRow"><label>Chagua Mwezi</label><input id="reportMonth" type="month" onchange="updateReport()"></div>
 <div id="yearRow" style="display:none"><label>Chagua Mwaka</label><select id="reportYear" onchange="updateReport()"><option value="2026">2026</option><option value="2025">2025</option></select></div>
 <button class="btn" onclick="printReport()" style="background:#059669">🖨️ Print Ripoti</button>
 <div id="printArea" style="margin-top:14px;border:1px solid #e2e8f0;border-radius:12px;padding:14px">
-<div style="text-align:center"><b style="font-size:18px">GYM Zanzibar</b><br><small>Ripoti ya Michango - Kikundi: <span id="rGroup">-</span></small><br><small id="rWho" style="font-weight:800">-</small><br><small id="rPeriod" style="font-weight:800;color:#0891b2">-</small></div><hr style="margin:10px 0">
-<table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr style="background:#f0fdff"><th style="text-align:left;padding:8px;border:1px solid #e2e8f0">Tarehe</th><th style="text-align:left;padding:8px;border:1px solid #e2e8f0">Mwanachama</th><th style="text-align:left;padding:8px;border:1px solid #e2e8f0">Aina</th><th style="text-align:left;padding:8px;border:1px solid #e2e8f0">Njia</th><th style="text-align:left;padding:8px;border:1px solid #e2e8f0">Ref</th><th style="text-align:right;padding:8px;border:1px solid #e2e8f0">Kiasi</th><th style="text-align:center;padding:8px;border:1px solid #e2e8f0">Hali</th></tr></thead><tbody id="rBody"></tbody></table>
-<div style="display:flex;justify-content:space-between;margin-top:12px;font-weight:900;flex-wrap:wrap;gap:8px"><span>Jumla Iliyothibitishwa: <span id="rTotal" style="color:#059669">TZS 0</span></span><span>Inasubiri: <span id="rPending" style="color:#f59e0b">TZS 0</span></span><span>Anadaiwa: <span id="rOwed" style="color:#dc2626">TZS 0</span></span></div>
-<div style="margin-top:14px;display:flex;justify-content:space-between;font-size:12px;color:#64748b"><span>Sahihi ya Muhasibu: ___________</span><span>Sahihi ya Mwenyekiti: ___________</span></div>
-<small style="color:#94a3b8">Imetolewa: <span id="rDate"></span> • Na: <span id="rBy">-</span></small>
+<div style="text-align:center"><b style="font-size:18px">GYM Zanzibar</b><br><small>Ripoti ya Michango - <span id="rName">-</span></small><br><small>Kikundi: <span id="rGroup">-</span> • Simu: <span id="rPhone">-</span></small><br><small id="rPeriod" style="font-weight:800;color:#16a34a">-</small></div><hr style="margin:10px 0">
+<table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr style="background:#f0fdf4"><th style="text-align:left;padding:8px;border:1px solid #e2e8f0">Tarehe</th><th style="text-align:left;padding:8px;border:1px solid #e2e8f0">Aina</th><th style="text-align:left;padding:8px;border:1px solid #e2e8f0">Njia</th><th style="text-align:left;padding:8px;border:1px solid #e2e8f0">Ref</th><th style="text-align:right;padding:8px;border:1px solid #e2e8f0">Kiasi</th><th style="text-align:center;padding:8px;border:1px solid #e2e8f0">Hali</th></tr></thead><tbody id="rBody"></tbody></table>
+<div style="display:flex;justify-content:space-between;margin-top:12px;font-weight:900;flex-wrap:wrap;gap:8px"><span>Jumla Iliyothibitishwa: <span id="rTotal" style="color:#059669">TZS 0</span></span><span>Inasubiri: <span id="rPending" style="color:#f59e0b">TZS 0</span></span></div>
+<div style="margin-top:14px;display:flex;justify-content:space-between;font-size:12px;color:#64748b"><span>Sahihi ya Mwanachama: ___________</span><span>Sahihi ya Muhasibu: ___________</span></div>
+<small style="color:#94a3b8">Imetolewa: <span id="rDate"></span></small>
 </div></div>
 </div>
-<div class="bottom"><a href="muhasibu.html" class="active"><span>💰</span>Michango</a><a href="login.html"><span>🔄</span>Badili Akaunti</a><a href="#" onclick="logout()"><span>🚪</span>Toka</a></div>
+<div class="bottom"><a href="mwanachama.html" class="active"><span>🏠</span>Nyumbani</a><a href="login.html"><span>🔄</span>Badili Akaunti</a><a href="#" onclick="logout()"><span>🚪</span>Toka</a></div>
 <script>
 const API='https://gymzanzibar-3.onrender.com';const token=localStorage.getItem('token');const user=JSON.parse(localStorage.getItem('user')||'{}');
-if(!token) location.href='login.html'; if(!['MUHASIBU','NAIBU_MUHASIBU','ADMIN'].includes(user.role)){alert('Huu ukurasa ni wa Muhasibu tu');location.href='login.html';}
-document.getElementById('gName').textContent=user.groupName||'Kikundi';function logout(){localStorage.clear();location.href='login.html';}
-let editTypeId=null,editContId=null;function cancelContEdit(){editContId=null;document.getElementById('contTitle').textContent='💵 Sajili Mchango wa Mwanachama';document.getElementById('contBtn').textContent='Sajili Mchango →';document.getElementById('cancelCont').style.display='none';document.getElementById('amountPaid').value='';}
+if(!token) location.href='login.html';
+document.getElementById('gName').textContent=user.groupName||'Kikundi';
+document.getElementById('uName').textContent=user.fullName||'-';document.getElementById('uGroup').textContent=user.groupName||'-';document.getElementById('uPhone').textContent=user.phone||'-';
+document.getElementById('profileInfo').innerHTML=`🎂 Tarehe: ${user.dob||user.birthDate||'-'}<br>📍 Anuani: ${user.address||'-'}<br>🏋️ Sababu: ${user.reason||user.goal||'-'}`;
+function logout(){localStorage.clear();location.href='login.html';}
 async function safeJson(url){try{const r=await fetch(url,{headers:{Authorization:'Bearer '+token}});const t=await r.text();if(!t) return [];try{return JSON.parse(t);}catch(e){return [];}}catch(e){return [];}}
 async function loadAll(){
   const group=user.groupName||'Kwezi';
-  let m=await safeJson(API+'/api/auth/members/'+encodeURIComponent(group)); if(!Array.isArray(m)||m.length===0) m=await safeJson(API+'/api/auth/members/ALL'); if(!Array.isArray(m)) m=[];
-  let t=await safeJson(API+'/api/contribution-types?group='+encodeURIComponent(group)); if(!Array.isArray(t)) t=[];
-  let c=await safeJson(API+'/api/contributions/all'); if(!Array.isArray(c)) c=[];
-  let mine=c.filter(x=>((x.groupName||'').trim().toLowerCase()===group.trim().toLowerCase())); if(mine.length===0) mine=c;
-  window._m=m;window._t=t;window._c=mine;
-  const activeM=m.filter(x=>x.active!==false);
-  document.getElementById('memberId').innerHTML=activeM.length?activeM.map(x=>`<option value="${x.id}">${x.fullName} - ${x.phone||''}</option>`).join(''):'<option>Hakuna mwanachama ACTIVE</option>';
-  document.getElementById('reportMember').innerHTML=activeM.map(x=>`<option value="${x.id}">${x.fullName}</option>`).join('');
-  document.getElementById('typeId').innerHTML=t.length?t.map(x=>`<option value="${x.id}" data-amount="${x.amount}" data-name="${x.name}">${x.name} - TZS ${Number(x.amount||0).toLocaleString()}</option>`).join(''):'<option>Tengeneza aina kwanza</option>';
-  const tot=mine.filter(x=>(x.status||'').toUpperCase()==='VERIFIED').reduce((s,x)=>s+Number(x.amount??x.amountPaid??0),0);
-  document.getElementById('total').textContent='TZS '+tot.toLocaleString();document.getElementById('cnt').textContent=mine.length;
-  document.getElementById('typeList').innerHTML=t.length?t.map(x=>`<div class="row"><div class="info"><b>${x.name}</b><small>TZS ${Number(x.amount||0).toLocaleString()} • ${x.timesPerYear} / mwaka</small></div><div class="btns"><button class="edit" onclick="editType(${x.id})">Hariri</button><button class="del" onclick="delType(${x.id})">Futa</button></div></div>`).join(''):'<div class="empty">Hakuna aina bado</div>';
-  document.getElementById('list').innerHTML=mine.length?mine.slice().reverse().map(x=>`<div class="row"><div class="info"><b>${x.fullName||x.memberName||'-'}</b><small>${x.type||x.contributionTypeName||'-'} • ${x.datePaid||(x.createdAt?new Date(x.createdAt).toLocaleDateString('sw-TZ'):'')}</small></div><div class="amt">TZS ${Number(x.amount??x.amountPaid??0).toLocaleString()}</div><div class="btns"><button class="edit" onclick="editCont(${x.id})">Hariri</button><button class="del" onclick="delCont(${x.id})">Futa</button><button class="print" onclick="printOneMember(${x.userId||x.memberId})">🖨️ Ripoti</button></div></div>`).join(''):'<div class="empty">Hakuna mchango bado.</div>';
-  // MADENI KWA KILA MWANACHAMA
-  const expectedPerMember=t.reduce((s,tt)=>s+(Number(tt.amount||0)*Number(tt.timesPerYear||0)),0);
-  let totalOwed=0;let totalExpected=0;
-  const owedHtml=activeM.map(mem=>{
-    const paid=mine.filter(x=>((x.userId||x.memberId)==mem.id)&&(x.status||'').toUpperCase()==='VERIFIED').reduce((s,x)=>s+Number(x.amount??x.amountPaid??0),0);
-    const owed=Math.max(0,expectedPerMember-paid); totalOwed+=owed; totalExpected+=expectedPerMember;
-    return `<div class="row"><div class="info"><b>${mem.fullName}</b><small>Amelipa: TZS ${paid.toLocaleString()} • Anayotakiwa: TZS ${expectedPerMember.toLocaleString()}</small></div><div class="amt" style="color:${owed>0?'#dc2626':'#059669'}">${owed>0?'⚠️ Anadaiwa: TZS '+owed.toLocaleString():'✅ Amemaliza'}</div><div class="btns"><button class="print" onclick="printOneMember(${mem.id})">🖨️ Ripoti</button></div></div>`;
-  }).join('');
-  document.getElementById('memberOwedList').innerHTML=owedHtml||'<div class="empty">Hakuna wanachama</div>';
-  document.getElementById('totalOwed').textContent='TZS '+totalOwed.toLocaleString();
-  document.getElementById('totalExpected').textContent='TZS '+totalExpected.toLocaleString();
-  const sel=document.getElementById('typeId');sel.onchange=()=>{const o=sel.options[sel.selectedIndex];if(o&&o.dataset.amount) document.getElementById('amountPaid').value=o.dataset.amount;};
+  let types=await safeJson(API+'/api/contribution-types?group='+encodeURIComponent(group));
+  if(!Array.isArray(types)) types=[];
+  let mine=await safeJson(API+'/api/contributions/mine/'+user.id);
+  if(!Array.isArray(mine)) mine=[];
+  window._types=types; window._myContributions=mine;
+  const sel=document.getElementById('typeSelect');
+  if(sel){
+    if(types.length===0){ sel.innerHTML='<option value="">Hakuna aina - Mwambie Muhasibu atengeneze kwanza</option>'; document.getElementById('typeHint').textContent=''; }
+    else{
+      sel.innerHTML=types.map(x=>`<option value="${x.id}" data-name="${x.name}" data-amount="${x.amount}">${x.name} - ${Number(x.amount||0).toLocaleString()} TZS</option>`).join('');
+      onTypeChange(); // <-- Jaza kiasi kiotomatiki mara ya kwanza
+    }
+  }
+  const expectedYear=types.reduce((s,t)=>s+(Number(t.amount||0)*Number(t.timesPerYear||0)),0);
+  const paidVerified=mine.filter(c=>(c.status||'').toUpperCase()==='VERIFIED').reduce((s,c)=>s+Number(c.amount??c.amountPaid??0),0);
+  const pending=mine.filter(c=>(c.status||'').toUpperCase()==='PENDING').reduce((s,c)=>s+Number(c.amount??c.amountPaid??0),0);
+  const owed=Math.max(0,expectedYear-paidVerified);
+  const last=mine.length?Number(mine[0].amount??mine[0].amountPaid??0):0;
+  document.getElementById('totalPaid').textContent='TZS '+paidVerified.toLocaleString();
+  document.getElementById('owed').textContent='TZS '+owed.toLocaleString();
+  document.getElementById('pending').textContent='TZS '+pending.toLocaleString();
+  document.getElementById('cnt').textContent=mine.length;
+  document.getElementById('expected').textContent='TZS '+expectedYear.toLocaleString();
+  document.getElementById('lastPaid').textContent='TZS '+last.toLocaleString();
+  document.getElementById('list').innerHTML=mine.length?mine.map(c=>`<div class="row"><div class="info"><b>${c.type||c.contributionTypeName||'-'} - ${Number(c.amount??c.amountPaid??0).toLocaleString()} TZS</b><small>${c.method||'PBZ'} • Ref: ${c.ref||'-'} • ${c.datePaid||(c.createdAt?c.createdAt.slice(0,10):'')}</small></div><div><span class="badge ${(c.status||'').toUpperCase()==='VERIFIED'?'verified':'pending'}">${(c.status||'').toUpperCase()==='VERIFIED'?'✅ THIBITISHWA':'⏳ INASUBIRI - Muhasibu athibitishe'}</span></div></div>`).join(''):'<div class="empty">Hakuna mchango bado.</div>';
   updateReport();
 }
-function editType(id){const x=window._t.find(v=>v.id===id);if(!x)return;editTypeId=id;document.getElementById('typeTitle').textContent='✏️ Hariri Aina: '+x.name;document.getElementById('tName').value=x.name;document.getElementById('tAmount').value=x.amount;document.getElementById('tTimes').value=x.timesPerYear;document.getElementById('typeBtn').textContent='Hifadhi →';window.scrollTo({top:0,behavior:'smooth'});}
-async function saveType(btn){if(!document.getElementById('tName').value.trim()){alert('Weka jina la mchango');return;}btn.disabled=true;const b={name:document.getElementById('tName').value,amount:Number(document.getElementById('tAmount').value||0),timesPerYear:Number(document.getElementById('tTimes').value||52),groupName:user.groupName||'Kwezi'};const url=editTypeId?API+'/api/contribution-types/'+editTypeId:API+'/api/contribution-types';const r=await fetch(url,{method:editTypeId?'PUT':'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(b)});if(r.ok){document.getElementById('tName').value='';document.getElementById('tAmount').value='';document.getElementById('tTimes').value='';editTypeId=null;document.getElementById('typeTitle').textContent='➕ Aina Mpya ya Mchango';document.getElementById('typeBtn').textContent='Sajili Aina →';loadAll();}else{alert('Imeshindwa: '+(await r.text()).slice(0,200));}btn.disabled=false;}
-async function delType(id){if(!confirm('Futa aina hii?'))return;await fetch(API+'/api/contribution-types/'+id,{method:'DELETE',headers:{Authorization:'Bearer '+token}});loadAll();}
-function editCont(id){const x=window._c.find(v=>v.id===id);if(!x)return;editContId=id;document.getElementById('contTitle').textContent='✏️ Hariri Mchango: '+(x.fullName||x.memberName);document.getElementById('memberId').value=x.userId||x.memberId;document.getElementById('amountPaid').value=x.amount??x.amountPaid;document.getElementById('contBtn').textContent='Hifadhi Mabadiliko →';document.getElementById('cancelCont').style.display='block';}
-async function saveCont(btn){const mid=document.getElementById('memberId').value;const tid=document.getElementById('typeId').value;const amt=document.getElementById('amountPaid').value;if(!mid){alert('Chagua Mwanachama');return;}if(!amt){alert('Weka kiasi');return;}btn.disabled=true;btn.textContent='Inasajili...';const typeSel=document.getElementById('typeId');const typeName=typeSel.options[typeSel.selectedIndex]?.dataset.name||typeSel.options[typeSel.selectedIndex]?.text.split(' - ')[0]||'MCHANGO';const b={userId:Number(mid),memberId:Number(mid),type:typeName,contributionTypeName:typeName,contributionTypeId:Number(tid||0),amount:Number(amt),amountPaid:Number(amt),method:'CASH',ref:'MHASIBU',status:'VERIFIED'};const url=editContId?API+'/api/contributions/'+editContId:API+'/api/contributions';const r=await fetch(url,{method:editContId?'PUT':'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(b)});const tx=await r.text();let d={};try{d=tx?JSON.parse(tx):{};}catch(e){}document.getElementById('msg').textContent=r.ok?'✅ Mchango umehifadhiwa!':'❌ '+(d.error||'Imeshindwa');document.getElementById('msg').style.color=r.ok?'#059669':'#dc2626';if(r.ok){document.getElementById('amountPaid').value='';cancelContEdit();loadAll();}btn.disabled=false;btn.textContent='Sajili Mchango →';}
-async function delCont(id){if(!confirm('Futa mchango huu?'))return;await fetch(API+'/api/contributions/'+id,{method:'DELETE',headers:{Authorization:'Bearer '+token}});loadAll();}
+// === MUHIMU: Ukichagua Aina, pesa inajiset ===
+function onTypeChange(){
+  const sel=document.getElementById('typeSelect');
+  const o=sel.options[sel.selectedIndex];
+  if(!o || !o.dataset.amount) return;
+  document.getElementById('amount').value=o.dataset.amount;
+  document.getElementById('typeHint').textContent='✅ Kiasi cha "'+(o.dataset.name||'')+'" ni TZS '+Number(o.dataset.amount).toLocaleString()+' - kimejaza hapa chini. Unaweza kukibadilisha kama umelipa tofauti.';
+}
+// === TUMA: PENDING - Muhasibu athibitishe ===
+async function sendCont(btn){
+  const sel=document.getElementById('typeSelect');const opt=sel.options[sel.selectedIndex];
+  const typeName=opt?(opt.dataset.name||opt.text.split(' - ')[0]):'';
+  const typeId=sel.value;const amount=document.getElementById('amount').value;const method=document.getElementById('method').value;const ref=document.getElementById('ref').value.trim();
+  if(!typeId||typeName.includes('Tengeneza aina')||typeName.includes('Hakuna aina')){alert('Hakuna Aina ya Mchango - Mwambie Muhasibu atengeneze kwanza');return;}
+  if(!amount||Number(amount)<=0){alert('Weka kiasi chako - mfano 20000');return;}
+  if(!ref){alert('Weka Ref / Namba ya Muamala');return;}
+  btn.disabled=true;btn.textContent='⏳ Inatuma...';
+  const r=await fetch(API+'/api/contributions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({userId:Number(user.id),memberId:Number(user.id),type:typeName,contributionTypeName:typeName,contributionTypeId:Number(typeId),amount:Number(amount),amountPaid:Number(amount),method:method,ref:ref,status:'PENDING'})});
+  const tx=await r.text();let d={};try{d=tx?JSON.parse(tx):{};}catch(e){}
+  document.getElementById('msg').textContent=r.ok?'✅ Mchango umetumwa! Subiri Muhasibu athibitishe.':'❌ '+(d.error||'Imeshindwa');
+  document.getElementById('msg').style.color=r.ok?'#059669':'#dc2626';
+  if(r.ok){document.getElementById('ref').value='';loadAll();}
+  btn.disabled=false;btn.textContent='📤 Tuma Mchango — Subiri Uthibitisho';
+}
 function updateReport(){
-  const who=document.getElementById('reportWho').value;const type=document.getElementById('reportType').value;
-  document.getElementById('oneRow').style.display=who==='one'?'block':'none';
+  const type=document.getElementById('reportType').value;
   document.getElementById('monthRow').style.display=type==='month'?'block':'none';
   document.getElementById('yearRow').style.display=type==='year'?'block':'none';
-  let all=window._c||[];let filtered=[...all];let label='';let whoLabel='Kikundi Kizima';
-  if(who==='one'){
-    const mid=document.getElementById('reportMember').value;
-    const mem=(window._m||[]).find(m=>String(m.id)===String(mid));
-    whoLabel=mem?('Mwanachama: '+mem.fullName+' • '+ (mem.phone||'')):'Mwanachama Mmoja';
-    filtered=filtered.filter(c=>String(c.userId||c.memberId)===String(mid));
-  }
+  let mine=window._myContributions||[];let filtered=[...mine];let label='';
   if(type==='month'){
-    let m=document.getElementById('reportMonth').value;if(!m){const n=new Date();m=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0');document.getElementById('reportMonth').value=m;}
-    filtered=filtered.filter(c=>{const d=(c.datePaid||'').slice(0,7)||(c.createdAt?c.createdAt.slice(0,7):'');return d===m;});label='Ripoti ya Mwezi: '+m;
-  }else if(type==='year'){const y=document.getElementById('reportYear').value;filtered=filtered.filter(c=>{const d=(c.datePaid||'')||(c.createdAt?c.createdAt.slice(0,10):'');return d.startsWith(y);});label='Ripoti ya Mwaka: '+y;}
-  else{label='Ripoti ya Michango Yote';}
-  document.getElementById('rGroup').textContent=user.groupName||'-';document.getElementById('rWho').textContent=whoLabel;document.getElementById('rPeriod').textContent=label;document.getElementById('rDate').textContent=new Date().toLocaleDateString('sw-TZ');document.getElementById('rBy').textContent=user.fullName||'-';
+    let m=document.getElementById('reportMonth').value;
+    if(!m){const n=new Date();m=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0');document.getElementById('reportMonth').value=m;}
+    filtered=mine.filter(c=>{const d=(c.datePaid||'').slice(0,7)||(c.createdAt?c.createdAt.slice(0,7):'');return d===m;});
+    label='Ripoti ya Mwezi: '+m;
+  } else if(type==='year'){
+    const y=document.getElementById('reportYear').value;
+    filtered=mine.filter(c=>{const d=(c.datePaid||'')||(c.createdAt?c.createdAt.slice(0,10):'');return d.startsWith(y);});
+    label='Ripoti ya Mwaka: '+y;
+  } else { label='Ripoti ya Michango Yote'; }
+  document.getElementById('rName').textContent=user.fullName||'-';document.getElementById('rGroup').textContent=user.groupName||'-';document.getElementById('rPhone').textContent=user.phone||'-';document.getElementById('rPeriod').textContent=label;document.getElementById('rDate').textContent=new Date().toLocaleDateString('sw-TZ');
   const total=filtered.filter(c=>(c.status||'').toUpperCase()==='VERIFIED').reduce((s,c)=>s+Number(c.amount??c.amountPaid??0),0);
   const pending=filtered.filter(c=>(c.status||'').toUpperCase()==='PENDING').reduce((s,c)=>s+Number(c.amount??c.amountPaid??0),0);
-  const types=window._t||[];const expected=types.reduce((s,t)=>s+(Number(t.amount||0)*Number(t.timesPerYear||0)),0);
-  const owed=who==='one'?Math.max(0,expected-total):Math.max(0,(expected*(window._m||[]).filter(x=>x.active!==false).length)-total);
-  document.getElementById('rTotal').textContent='TZS '+total.toLocaleString();document.getElementById('rPending').textContent='TZS '+pending.toLocaleString();document.getElementById('rOwed').textContent='TZS '+owed.toLocaleString();
-  document.getElementById('rBody').innerHTML=filtered.length?filtered.map(c=>`<tr><td style="padding:8px;border:1px solid #e2e8f0">${c.datePaid||(c.createdAt?c.createdAt.slice(0,10):'-')}</td><td style="padding:8px;border:1px solid #e2e8f0">${c.fullName||c.memberName||'-'}</td><td style="padding:8px;border:1px solid #e2e8f0">${c.type||c.contributionTypeName||'-'}</td><td style="padding:8px;border:1px solid #e2e8f0">${c.method||'-'}</td><td style="padding:8px;border:1px solid #e2e8f0">${c.ref||'-'}</td><td style="padding:8px;border:1px solid #e2e8f0;text-align:right">${Number(c.amount??c.amountPaid??0).toLocaleString()}</td><td style="padding:8px;border:1px solid #e2e8f0;text-align:center">${(c.status||'').toUpperCase()==='VERIFIED'?'✅ THIBITISHWA':'⏳ INASUBIRI'}</td></tr>`).join(''):'<tr><td colspan="7" style="text-align:center;padding:14px;color:#94a3b8">Hakuna mchango kwenye kipindi hiki</td></tr>';
-}
-function printOneMember(memberId){
-  document.getElementById('reportWho').value='one';document.getElementById('reportType').value='all';
-  document.getElementById('reportMember').value=memberId;updateReport();
-  document.getElementById('printArea').scrollIntoView({behavior:'smooth'});setTimeout(()=>window.print(),400);
+  document.getElementById('rTotal').textContent='TZS '+total.toLocaleString();document.getElementById('rPending').textContent='TZS '+pending.toLocaleString();
+  document.getElementById('rBody').innerHTML=filtered.length?filtered.map(c=>`<tr><td style="padding:8px;border:1px solid #e2e8f0">${c.datePaid||(c.createdAt?c.createdAt.slice(0,10):'-')}</td><td style="padding:8px;border:1px solid #e2e8f0">${c.type||c.contributionTypeName||'-'}</td><td style="padding:8px;border:1px solid #e2e8f0">${c.method||'-'}</td><td style="padding:8px;border:1px solid #e2e8f0">${c.ref||'-'}</td><td style="padding:8px;border:1px solid #e2e8f0;text-align:right">${Number(c.amount??c.amountPaid??0).toLocaleString()}</td><td style="padding:8px;border:1px solid #e2e8f0;text-align:center">${(c.status||'').toUpperCase()==='VERIFIED'?'✅ THIBITISHWA':'⏳ INASUBIRI'}</td></tr>`).join(''):'<tr><td colspan="6" style="text-align:center;padding:14px;color:#94a3b8">Hakuna mchango kwenye kipindi hiki</td></tr>';
 }
 function printReport(){updateReport();window.print();}
 loadAll();
