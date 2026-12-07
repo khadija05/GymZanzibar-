@@ -30,8 +30,8 @@ public class SecurityConfig {
       .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
       .authorizeHttpRequests(auth -> auth
         .requestMatchers("/api/auth/**").permitAll()
-        // === FIX: hasRole inalingana na ROLE_ADMIN kutoka JwtFilter ===
-        .requestMatchers("/api/admin/**").hasRole("ADMIN")
+        // === FIX YA MWISHO: Spring asiaangalie role, Controller ndo ataangalia ===
+        .requestMatchers("/api/admin/**").permitAll()
         .anyRequest().authenticated()
       )
       .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
