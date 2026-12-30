@@ -38,7 +38,7 @@ nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;
 .slider{overflow:hidden;padding:16px 0;background:#000;border-block:1px solid rgba(34,211,238,.3)}
 .slider-track{display:flex;gap:12px;width:max-content;animation:slide 22s linear infinite}
 .slider-track div{position:relative}
-.slider-track img{width:265px;height:175px;object-fit:cover;border-radius:20px;border:2px solid rgba(34,211,238,.7)}
+.slider-track img{width:265px;height:175px;object-fit:cover;border-radius:20px;border:2px solid rgba(34,211,238,.7);background:#0f172a}
 .slider-track span{position:absolute;bottom:11px;left:11px;background:rgba(0,0,0,.72);padding:6px 11px;border-radius:999px;font-size:12px;font-weight:800}
 @keyframes slide{to{transform:translateX(-50%)}}
 .sec{padding:40px 16px;max-width:1100px;margin:auto}
@@ -47,7 +47,7 @@ nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;
 .sec>p{text-align:center;color:#94a3b8;margin:11px auto 24px;max-width:620px;line-height:1.65;font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px}
 .card{background:linear-gradient(180deg,#0f172a,#020617);border:1px solid #1e3a4c;border-radius:22px;overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,.35)}
-.card img{width:100%;height:150px;object-fit:cover}
+.card img{width:100%;height:150px;object-fit:cover;background:#0f172a}
 .card div{padding:14px}
 .card p{font-size:12px;color:#94a3b8;line-height:1.55;margin:6px 0 11px}
 .card a{color:#facc15;font-weight:900;font-size:13px}
@@ -76,7 +76,7 @@ footer b{color:#fff}
 </nav>
 
 <section class="hero">
-  <img class="bg" src="https://www.planetfitness.co.tz/images/foound.jpeg" alt="GYM Zanzibar">
+  <img class="bg" src="https://www.planetfitness.co.tz/images/foound.jpeg" onerror="this.src='https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1000'" alt="GYM Zanzibar">
   <div class="hero-content">
     <span class="badge">🔥 GYM BORA ZANZIBAR — SASA IPO WAZI</span>
     <h1>JENGA MWILI<span>💪 JENGA MAISHA</span><i>Zanzibar!</i></h1>
@@ -94,26 +94,26 @@ footer b{color:#fff}
 </section>
 
 <div class="slider"><div class="slider-track">
-  <div><img src="https://www.planetfitness.co.tz/images/foound.jpeg"><span>🏋️ Weights Zone</span></div>
-  <div><img src="https://www.usariverfitness.co.tz/images/usa-gym-5.jpg.jpeg"><span>💪 Training</span></div>
-  <div><img src="https://www.mwanaspoti.co.tz/resource/image/4250212/portrait_ratio1x1/1290/1290/e70af4c4775c93af767f36d4bd0b44ee/uo/bdlmyrafitnessf.jpg"><span>🔥 Wanawake Gym</span></div>
-  <div><img src="https://www.kuringegymmoshi.com/images/IMG_3900.jpg"><span>🏃 Mazoezi</span></div>
-  <div><img src="https://kibaofitness.co.tz/assets/images/gym/gym-05.webp"><span>💪 Nguvu</span></div>
-  <div><img src="https://www.planetfitness.co.tz/images/foound.jpeg"><span>🏋️ Weights Zone</span></div>
-  <div><img src="https://www.usariverfitness.co.tz/images/usa-gym-5.jpg.jpeg"><span>💪 Training</span></div>
-  <div><img src="https://www.mwanaspoti.co.tz/resource/image/4250212/portrait_ratio1x1/1290/1290/e70af4c4775c93af767f36d4bd0b44ee/uo/bdlmyrafitnessf.jpg"><span>🔥 Wanawake Gym</span></div>
-  <div><img src="https://www.kuringegymmoshi.com/images/IMG_3900.jpg"><span>🏃 Mazoezi</span></div>
-  <div><img src="https://kibaofitness.co.tz/assets/images/gym/gym-05.webp"><span>💪 Nguvu</span></div>
+  <div><img src="https://www.planetfitness.co.tz/images/foound.jpeg" onerror="this.src='https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600'"><span>🏋️ Weights Zone</span></div>
+  <div><img src="https://goplacesdigital.com/wp-content/uploads/2026/09/bigstock-Black-African-American-Young-293957266-1024x683.jpg" onerror="this.src='https://www.planetfitness.co.tz/images/foound.jpeg'"><span>💪 Training</span></div>
+  <div><img src="https://images-pw.pixieset.com/elementfield/898683821/Ciara_Fitness_7-99942d3c.jpg" onerror="this.src='https://images.unsplash.com/photo-1571731956672-f2b94d7dd0cb?w=600'"><span>🔥 Wanawake Gym</span></div>
+  <div><img src="https://static.vecteezy.com/system/resources/thumbnails/022/469/269/small/african-american-fitness-man-lifting-weights-in-gym-fitness-muscular-man-working-out-in-gym-doing-exercises-with-barbell-weight-photo.jpg" onerror="this.src='https://www.planetfitness.co.tz/images/foound.jpeg'"><span>🏃 Mazoezi</span></div>
+  <div><img src="https://thechronicle.com.gh/wp-content/uploads/2026/12/1-12.jpg" onerror="this.src='https://images.unsplash.com/photo-1594381898411-846e7d193883?w=600'"><span>💪 Nguvu</span></div>
+  <div><img src="https://www.planetfitness.co.tz/images/foound.jpeg" onerror="this.src='https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600'"><span>🏋️ Weights Zone</span></div>
+  <div><img src="https://goplacesdigital.com/wp-content/uploads/2026/09/bigstock-Black-African-American-Young-293957266-1024x683.jpg" onerror="this.src='https://www.planetfitness.co.tz/images/foound.jpeg'"><span>💪 Training</span></div>
+  <div><img src="https://images-pw.pixieset.com/elementfield/898683821/Ciara_Fitness_7-99942d3c.jpg" onerror="this.src='https://images.unsplash.com/photo-1571731956672-f2b94d7dd0cb?w=600'"><span>🔥 Wanawake Gym</span></div>
+  <div><img src="https://static.vecteezy.com/system/resources/thumbnails/022/469/269/small/african-american-fitness-man-lifting-weights-in-gym-fitness-muscular-man-working-out-in-gym-doing-exercises-with-barbell-weight-photo.jpg" onerror="this.src='https://www.planetfitness.co.tz/images/foound.jpeg'"><span>🏃 Mazoezi</span></div>
+  <div><img src="https://thechronicle.com.gh/wp-content/uploads/2026/12/1-12.jpg" onerror="this.src='https://images.unsplash.com/photo-1594381898411-846e7d193883?w=600'"><span>💪 Nguvu</span></div>
 </div></div>
 
 <section class="sec" id="huduma">
   <h2>Kwa Nini Watu <span>500+</span><br>Wanatuchagua Sisi?</h2>
   <p>Hatuuzi Gym tu, tunakupa <b>matokeo</b>. Angalia utakachopata ukijiunga leo:</p>
   <div class="grid">
-    <div class="card"><img src="https://www.planetfitness.co.tz/images/foound.jpeg"><div><b>🏋️ Vifaa Vya Kisasa</b><p>Mashine mpya, dumbbells, na vifaa vyote unavyohitaji.</p><a href="login.html">Anza →</a></div></div>
-    <div class="card"><img src="https://www.usariverfitness.co.tz/images/usa-gym-5.jpg.jpeg"><div><b>💪 Mazoezi ya Nguvu</b><p>Jenga misuli na nguvu hatua kwa hatua.</p><a href="login.html">Anza →</a></div></div>
-    <div class="card"><img src="https://www.mwanaspoti.co.tz/resource/image/4250212/portrait_ratio1x1/1290/1290/e70af4c4775c93af767f36d4bd0b44ee/uo/bdlmyrafitnessf.jpg"><div><b>🔥 Wanawake Gym</b><p>Mazoezi ya wanawake, punguza uzito na jenga mwili.</p><a href="login.html">Anza →</a></div></div>
-    <div class="card"><img src="https://kibaofitness.co.tz/assets/images/gym/gym-05.webp"><div><b>🥗 Mpango wa Chakula</b><p>Chakula cha kukusaidia kupunguza au kuongeza uzito.</p><a href="login.html">Anza →</a></div></div>
+    <div class="card"><img src="https://www.planetfitness.co.tz/images/foound.jpeg" onerror="this.src='https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600'"><div><b>🏋️ Vifaa Vya Kisasa</b><p>Mashine mpya, dumbbells, na vifaa vyote unavyohitaji.</p><a href="login.html">Anza →</a></div></div>
+    <div class="card"><img src="https://goplacesdigital.com/wp-content/uploads/2026/09/bigstock-Black-African-American-Young-293957266-1024x683.jpg" onerror="this.src='https://www.planetfitness.co.tz/images/foound.jpeg'"><div><b>💪 Mazoezi ya Nguvu</b><p>Jenga misuli na nguvu hatua kwa hatua.</p><a href="login.html">Anza →</a></div></div>
+    <div class="card"><img src="https://images-pw.pixieset.com/elementfield/898683821/Ciara_Fitness_7-99942d3c.jpg" onerror="this.src='https://images.unsplash.com/photo-1571731956672-f2b94d7dd0cb?w=600'"><div><b>🔥 Wanawake Gym</b><p>Mazoezi ya wanawake, punguza uzito na jenga mwili.</p><a href="login.html">Anza →</a></div></div>
+    <div class="card"><img src="https://thechronicle.com.gh/wp-content/uploads/2026/12/1-12.jpg" onerror="this.src='https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=600'"><div><b>🥗 Mpango wa Chakula</b><p>Chakula cha kukusaidia kupunguza au kuongeza uzito.</p><a href="login.html">Anza →</a></div></div>
   </div>
 </section>
 
