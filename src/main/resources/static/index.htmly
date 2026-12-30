@@ -51,12 +51,6 @@ nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;
 .card div{padding:14px}
 .card p{font-size:12px;color:#94a3b8;line-height:1.55;margin:6px 0 11px}
 .card a{color:#facc15;font-weight:900;font-size:13px}
-.coach{display:flex;gap:13px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}
-.coach::-webkit-scrollbar{display:none}
-.coach div{min-width:175px;background:#0f172a;border:1px solid #1e3a4c;border-radius:20px;overflow:hidden;text-align:center;padding-bottom:13px;scroll-snap-align:start}
-.coach img{width:100%;height:165px;object-fit:cover}
-.coach b{display:block;margin-top:9px}
-.coach small{color:#22d3ee;font-size:12px}
 .testi{background:linear-gradient(135deg,#0f172a,#111827);border:1px solid #1e3a4c;border-left:5px solid #facc15;border-radius:20px;padding:19px;margin-top:13px}
 .testi p{font-size:14px;line-height:1.65;font-style:italic;color:#e2e8f0}
 .testi b{color:#facc15;display:block;margin-top:11px;font-size:13px}
@@ -88,7 +82,7 @@ footer b{color:#fff}
   <div class="hero-content">
     <span class="badge">🔥 GYM BORA ZANZIBAR — SASA IPO WAZI</span>
     <h1>JENGA MWILI<span>💪 JENGA MAISHA</span><i>Zanzibar!</i></h1>
-    <p>Umechoka kuwa na mwili unaokuchosha? Karibu GYM Zanzibar, mahali ambapo watu wa kawaida wanabadilika kuwa <b style="color:#facc15">MABINGWA</b>. Kocha, chakula, na mpango kamili, yote sehemu moja.</p>
+    <p>Umechoka kuwa na mwili unaokuchosha? Karibu GYM Zanzibar, mahali ambapo watu wa kawaida wanabadilika kuwa <b style="color:#facc15">MABINGWA</b>.</p>
     <div class="hero-btns">
       <a class="btn1" href="login.html">🚀 ANZA LEO</a>
       <a class="btn2" href="#huduma">🔥 Angalia Huduma ↓</a>
@@ -119,33 +113,22 @@ footer b{color:#fff}
   <p>Hatuuzi Gym tu, tunakupa <b>matokeo</b>. Angalia utakachopata ukijiunga leo:</p>
   <div class="grid">
     <div class="card"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500"><div><b>🏋️ Vifaa Vya Kisasa</b><p>Mashine mpya, dumbbells, na vifaa vyote unavyohitaji.</p><a href="login.html">Anza →</a></div></div>
-    <div class="card"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=500"><div><b>👨‍🏫 Kocha Binafsi</b><p>Kocha atakufuatilia kila siku hadi ufikie lengo lako.</p><a href="login.html">Anza →</a></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=500"><div><b>💪 Mazoezi ya Nguvu</b><p>Jenga misuli na nguvu hatua kwa hatua.</p><a href="login.html">Anza →</a></div></div>
     <div class="card"><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=500"><div><b>🧘 Yoga &amp; Stretch</b><p>Punguza stress, lala vizuri, mwili uwe mwepesi.</p><a href="login.html">Anza →</a></div></div>
     <div class="card"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=500"><div><b>🥗 Mpango wa Chakula</b><p>Chakula cha kukusaidia kupunguza au kuongeza uzito.</p><a href="login.html">Anza →</a></div></div>
   </div>
 </section>
 
 <section class="sec">
-  <h2>Meet <span>Kocha Wetu</span> 🔥</h2>
-  <p>Sogeza pembeni kuona wote, wako tayari kukubadilisha:</p>
-  <div class="coach">
-    <div><img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=400"><b>Kocha Ramadhan</b><small>Head Coach • Strength</small></div>
-    <div><img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=400"><b>Kocha Khadija</b><small>Yoga • Flexibility</small></div>
-    <div><img src="https://images.unsplash.com/photo-1571731956672-f2b94d7dd0cb?w=400"><b>Kocha Aisha</b><small>Cardio • Fat Loss</small></div>
-    <div><img src="https://images.unsplash.com/photo-1611672585731-fa10603fb9e0?w=400"><b>Kocha Omar</b><small>Boxing • CrossFit</small></div>
-  </div>
-</section>
-
-<section class="sec">
   <h2>Wateja <span>Wanasema Nini?</span> ❤️</h2>
-  <div class="testi"><div class="stars">★★★★★</div><p>"Nilianza na kilo 95, sasa niko 78! Kocha alinifuatilia kila siku. Hii si Gym tu, ni familia!"</p><b>— Khadija, Mwanachama</b></div>
+  <div class="testi"><div class="stars">★★★★★</div><p>"Nilianza na kilo 95, sasa niko 78! Hii si Gym tu, ni familia!"</p><b>— Khadija, Mwanachama</b></div>
   <div class="testi"><div class="stars">★★★★★</div><p>"Nilikuwa na maumivu ya mgongo, sasa naweza kukimbia! Vifaa ni vipya na mazingira ni mazuri."</p><b>— Juma, Mwanachama</b></div>
   <div class="testi"><div class="stars">★★★★★</div><p>"Nilianza polepole, sasa siwezi kuacha. Asante GYM Zanzibar!"</p><b>— Fatma, Mwanachama Mpya</b></div>
 </section>
 
 <section class="sec">
   <h2>Maswali <span>Yanayoulizwa Sana</span></h2>
-  <details open><summary>❓ Sijawahi kwenda Gym, nitaweza?</summary><p>Ndio 100%! Kocha atakufundisha kila kitu hatua kwa hatua.</p></details>
+  <details open><summary>❓ Sijawahi kwenda Gym, nitaweza?</summary><p>Ndio 100%! Utafundishwa kila kitu hatua kwa hatua.</p></details>
   <details><summary>❓ Gym inafunguliwa saa ngapi?</summary><p>Kila siku 6:00 asubuhi hadi 22:00 usiku. Hata Jumapili tupo.</p></details>
   <details><summary>❓ Naanzaje kujiunga?</summary><p>Bonyeza Ingia / Jisajili, jaza taarifa zako, kisha subiri uthibitisho wa Admin.</p></details>
 </section>
