@@ -131,7 +131,7 @@ ${auth=='register'?`<div class="card"><h2>✨ Sajili Kikao Chako</h2>
 <div class="plan"><h4>KIKUNDI KIKUBWA</h4><p>Wanachama 31+</p><div class="amount">${C().cur} ${C().price.toLocaleString()}</div><p>kwa mwanachama / mwezi</p><ul><li>Huduma Zote</li><li>Ripoti za Michango</li></ul><button onclick="goRegister()">Chagua Hii</button></div>
 <div class="plan"><h4>JARIBIO BURE</h4><p>Kwa kikundi kipya</p><div class="amount">BURE</div><p>Siku 14 za kwanza</p><ul><li>Huduma Zote</li><li>Hakuna Malipo</li></ul><button onclick="goRegister()">Anza Bure</button></div></div>
 <div class="card" style="margin-top:30px"><h2 style="text-align:center">Maswali Yanayoulizwa Sana</h2>
-<details><summary>Nahitaji kupakua app?</summary><p>Hapana, inafunguka kwenye browser, au bonyeza Install app.</p></details>
+<details><summary>Nahitaji kupakua app?</summary><p>Hapana, bonyeza button ya Install itakayojitokeza.</p></details>
 <details><summary>Nalipaje?</summary><p>Kwa simu kwenda namba iliyo kwenye mfumo, tuma screenshot WhatsApp.</p></details>
 <details><summary>Wanachama wataona nini?</summary><p>Vikao, ujumbe na deni lao wenyewe.</p></details></div>
 </div><div class="footer"><b>Kikao<span>Hub</span></b><br>Vikao, michango na madeni sehemu moja.<br>📞 0778 709 707<br>© KikaoHub</div>`}
@@ -316,4 +316,19 @@ auth='landing';landing();
 if('serviceWorker' in navigator){
 window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js'));
 }
+let installPrompt=null;
+let installBtn=document.createElement('button');
+installBtn.innerText='📲 Install KikaoHub kwenye Simu';
+installBtn.style.cssText='position:fixed;bottom:100px;left:50%;transform:translateX(-50%);width:88%;max-width:420px;z-index:99;background:#4154f1;box-shadow:0 12px 30px #01297066;display:none';
+document.body.appendChild(installBtn);
+window.addEventListener('beforeinstallprompt',e=>{
+e.preventDefault();installPrompt=e;installBtn.style.display='block';
+});
+installBtn.onclick=async()=>{
+if(!installPrompt)return;
+installPrompt.prompt();
+await installPrompt.userChoice;
+installPrompt=null;installBtn.style.display='none';
+};
+window.addEventListener('appinstalled',()=>{installBtn.style.display='none'});
 </script></body></html>
